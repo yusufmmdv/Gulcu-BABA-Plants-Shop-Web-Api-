@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PlantsShop.API/PlantsShop.API.csproj" />
+    <Project Path="src/PlantsShop.Application/PlantsShop.Application.csproj" />
+    <Project Path="src/PlantsShop.Domain/PlantsShop.Domain.csproj" />
+    <Project Path="src/PlantsShop.Infrastructure/PlantsShop.Infrastructure.csproj" />
+  </Folder>
+</Solution>

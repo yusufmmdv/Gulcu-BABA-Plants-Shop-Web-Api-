@@ -1,0 +1,9 @@
+﻿using Microsoft.AspNetCore.Identity;
+
+namespace PlantsShop.Domain.Identity
+{
+    public class ApplicationUser : IdentityUser
+    {
+        // ????? ????????? ?????: FirstName, LastName, Address ? ?.?.
+    }
+}

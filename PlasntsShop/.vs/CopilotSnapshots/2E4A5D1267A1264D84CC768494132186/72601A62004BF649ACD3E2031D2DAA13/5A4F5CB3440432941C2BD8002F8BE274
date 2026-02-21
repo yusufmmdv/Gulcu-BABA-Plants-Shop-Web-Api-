@@ -1,0 +1,12 @@
+﻿namespace PlantsShop.Application.DTOs
+{
+    public class ProductDto
+    {
+        public int Id { get; set; } // для обновления
+        public string Name { get; set; }
+        public decimal Price { get; set; }
+
+        // ✅ Добавляем CategoryId
+        public int CategoryId { get; set; }
+    }
+}

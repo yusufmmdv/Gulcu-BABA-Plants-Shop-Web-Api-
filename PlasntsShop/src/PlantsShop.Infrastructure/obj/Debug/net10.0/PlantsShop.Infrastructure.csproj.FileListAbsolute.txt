@@ -1,0 +1,17 @@
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\bin\Debug\net10.0\PlantsShop.Infrastructure.deps.json
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\bin\Debug\net10.0\PlantsShop.Infrastructure.runtimeconfig.json
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\bin\Debug\net10.0\PlantsShop.Infrastructure.dll
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\bin\Debug\net10.0\PlantsShop.Infrastructure.pdb
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\bin\Debug\net10.0\PlantsShop.Domain.dll
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\bin\Debug\net10.0\PlantsShop.Domain.pdb
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\obj\Debug\net10.0\PlantsShop.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\obj\Debug\net10.0\PlantsShop.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\obj\Debug\net10.0\PlantsShop.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\obj\Debug\net10.0\PlantsShop.Infrastructure.AssemblyInfo.cs
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\obj\Debug\net10.0\PlantsShop.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\obj\Debug\net10.0\PlantsSh.1020489D.Up2Date
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\obj\Debug\net10.0\PlantsShop.Infrastructure.dll
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\obj\Debug\net10.0\refint\PlantsShop.Infrastructure.dll
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\obj\Debug\net10.0\PlantsShop.Infrastructure.pdb
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\obj\Debug\net10.0\PlantsShop.Infrastructure.genruntimeconfig.cache
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\obj\Debug\net10.0\ref\PlantsShop.Infrastructure.dll

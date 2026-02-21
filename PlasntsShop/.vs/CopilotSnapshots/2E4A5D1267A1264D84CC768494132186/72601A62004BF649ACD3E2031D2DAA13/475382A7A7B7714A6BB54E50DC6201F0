@@ -1,0 +1,46 @@
+﻿using AutoMapper;
+using PlantsShop.Application.DTOs;
+using PlantsShop.Domain.Interfaces;
+
+namespace PlantsShop.Application.Services
+{
+    public class ProductService
+    {
+        private readonly IProductRepository _repo;
+        private readonly IMapper _mapper;
+
+        public ProductService(IProductRepository repo, IMapper mapper)
+        {
+            _repo = repo;
+            _mapper = mapper;
+        }
+
+        public async Task<IEnumerable<ProductDto>> GetAllAsync()
+        {
+            var products = await _repo.GetAllAsync();
+            return _mapper.Map<IEnumerable<ProductDto>>(products);
+        }
+
+        public async Task<ProductDto?> GetByIdAsync(int id)
+        {
+            var product = await _repo.GetByIdAsync(id);
+            return product == null ? null : _mapper.Map<ProductDto>(product);
+        }
+
+        public async Task<ProductDto> AddAsync(ProductDto dto)
+        {
+            var entity = _mapper.Map<Domain.Entities.Product>(dto);
+            var created = await _repo.AddAsync(entity);
+            return _mapper.Map<ProductDto>(created);
+        }
+
+        public async Task UpdateAsync(ProductDto dto)
+        {
+            var entity = _mapper.Map<Domain.Entities.Product>(dto);
+            await _repo.UpdateAsync(entity);
+        }
+
+        public Task DeleteAsync(int id)
+            => _repo.DeleteAsync(id);
+    }
+}

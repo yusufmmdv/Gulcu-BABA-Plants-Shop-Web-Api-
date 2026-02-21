@@ -1,0 +1,18 @@
+﻿using AutoMapper;
+using PlantsShop.Application.DTOs;
+using PlantsShop.Domain.Entities;
+
+namespace PlantsShop.Application.Mapping
+{
+    public class ProductProfile : Profile
+    {
+        public ProductProfile()
+        {
+            // Entity → DTO
+            CreateMap<Product, ProductDto>();
+
+            // DTO → Entity
+            CreateMap<ProductDto, Product>();
+        }
+    }
+}

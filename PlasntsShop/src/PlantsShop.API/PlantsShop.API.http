@@ -1,0 +1,6 @@
+@PlantsShop.API_HostAddress = http://localhost:5001
+
+GET {{PlantsShop.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
