@@ -13,3 +13,4 @@ C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Application\obj\
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Application\obj\Debug\net10.0\refint\PlantsShop.Application.dll
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Application\obj\Debug\net10.0\PlantsShop.Application.pdb
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Application\obj\Debug\net10.0\ref\PlantsShop.Application.dll
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Application\obj\Debug\net10.0\PlantsShop.Application.sourcelink.json

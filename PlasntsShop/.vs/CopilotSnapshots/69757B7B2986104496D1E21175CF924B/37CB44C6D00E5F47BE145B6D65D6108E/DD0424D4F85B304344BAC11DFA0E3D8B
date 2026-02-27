@@ -1,0 +1,396 @@
+﻿const API_CONFIG = {
+    baseURL: 'http://localhost:5000/api',
+    timeout: 10000
+};
+
+const API = {
+    getToken() {
+        return localStorage.getItem('authToken');
+    },
+
+    setToken(token) {
+        localStorage.setItem('authToken', token);
+    },
+
+    getUserData() {
+        const userData = localStorage.getItem('userData');
+        return userData ? JSON.parse(userData) : null;
+    },
+
+    setUserData(data) {
+        localStorage.setItem('userData', JSON.stringify(data));
+    },
+
+    clearAuth() {
+        localStorage.removeItem('authToken');
+        localStorage.removeItem('userData');
+    },
+
+    isAuthenticated() {
+        return !!this.getToken();
+    },
+
+    isAdmin() {
+        const userData = this.getUserData();
+        return userData && userData.roles && userData.roles.includes('Admin');
+    },
+
+    async request(endpoint, options = {}) {
+        const url = `${API_CONFIG.baseURL}${endpoint}`;
+
+        const headers = {
+            'Content-Type': 'application/json',
+            ...options.headers
+        };
+
+        const token = this.getToken();
+        if (token) {
+            headers['Authorization'] = `Bearer ${token}`;
+        }
+
+        const config = { ...options, headers };
+
+        try {
+            const response = await fetch(url, config);
+
+            if (response.status === 401) {
+                this.clearAuth();
+                if (!window.location.pathname.includes('login.html')) {
+                    window.location.href = 'login.html';
+                }
+                throw new Error('Unauthorized - please login');
+            }
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.error || data.message || `Request failed with status ${response.status}`);
+            }
+
+            return data;
+        } catch (error) {
+            console.error('API Request Error:', error);
+            throw error;
+        }
+    },
+
+    // AUTH
+    async login(email, password) {
+        const response = await this.request('/auth/login', {
+            method: 'POST',
+            body: JSON.stringify({ email, password })
+        });
+
+        this.setToken(response.token);
+        this.setUserData({
+            email: response.email,
+            roles: response.roles,
+            expireAt: response.expireAt
+        });
+
+        return response;
+    },
+
+    async register(firstName, lastName, email, password) {
+        const response = await this.request('/auth/register', {
+            method: 'POST',
+            body: JSON.stringify({ firstName, lastName, email, password })
+        });
+
+        this.setToken(response.token);
+        this.setUserData({
+            email: response.email,
+            roles: response.roles,
+            expireAt: response.expireAt
+        });
+
+        return response;
+    },
+
+    logout() {
+        this.clearAuth();
+        window.location.href = 'login.html';
+    },
+
+    // PRODUCTS
+    async getProducts() {
+        return await this.request('/products');
+    },
+
+    async getProduct(id) {
+        return await this.request(`/products/${id}`);
+    },
+
+    async createProduct(productData) {
+        return await this.request('/products', {
+            method: 'POST',
+            body: JSON.stringify(productData)
+        });
+    },
+
+    async updateProduct(id, productData) {
+        return await this.request(`/products/${id}`, {
+            method: 'PUT',
+            body: JSON.stringify(productData)
+        });
+    },
+
+    async deleteProduct(id) {
+        return await this.request(`/products/${id}`, {
+            method: 'DELETE'
+        });
+    },
+
+    async getProductsPaged(pageNumber = 1, pageSize = 12, filters = {}) {
+        const params = new URLSearchParams({
+            pageNumber: pageNumber.toString(),
+            pageSize: pageSize.toString(),
+            ...filters
+        });
+        return await this.request(`/products/paged?${params}`);
+    },
+
+    // CATEGORIES
+    async getCategories() {
+        return await this.request('/categories');
+    },
+
+    async createCategory(categoryData) {
+        return await this.request('/categories', {
+            method: 'POST',
+            body: JSON.stringify(categoryData)
+        });
+    },
+
+    async updateCategory(id, categoryData) {
+        return await this.request(`/categories/${id}`, {
+            method: 'PUT',
+            body: JSON.stringify(categoryData)
+        });
+    },
+
+    async deleteCategory(id) {
+        return await this.request(`/categories/${id}`, {
+            method: 'DELETE'
+        });
+    },
+
+    // CART
+    async getCart() {
+        return await this.request('/cart');
+    },
+
+    async addToCart(productId, quantity = 1) {
+        return await this.request('/cart/items', {
+            method: 'POST',
+            body: JSON.stringify({ productId, quantity })
+        });
+    },
+
+    async updateCartItem(cartItemId, quantity) {
+        return await this.request(`/cart/items/${cartItemId}`, {
+            method: 'PUT',
+            body: JSON.stringify({ quantity })
+        });
+    },
+
+    async removeFromCart(cartItemId) {
+        return await this.request(`/cart/items/${cartItemId}`, {
+            method: 'DELETE'
+        });
+    },
+
+    async clearCart() {
+        return await this.request('/cart/clear', {
+            method: 'DELETE'
+        });
+    },
+
+    // ORDERS
+    async getOrders() {
+        return await this.request('/orders');
+    },
+
+    async getUserOrders() {
+        return await this.request('/orders/user');
+    },
+
+    async getOrder(id) {
+        return await this.request(`/orders/${id}`);
+    },
+
+    async createOrder(shippingAddress, phoneNumber) {
+        return await this.request('/orders', {
+            method: 'POST',
+            body: JSON.stringify({ shippingAddress, phoneNumber })
+        });
+    },
+
+    async updateOrderStatus(id, status) {
+        return await this.request(`/orders/${id}/status`, {
+            method: 'PUT',
+            body: JSON.stringify({ status })
+        });
+    },
+
+    // WISHLIST
+    async getWishlist() {
+        const response = await this.request('/wishlist');
+        if (response && response.items) {
+            return response.items.map(item => ({
+                id: item.productId,
+                wishlistItemId: item.id,
+                name: item.productName,
+                description: item.productDescription,
+                price: item.productPrice,
+                image: item.productImageUrl || '/assets/images/placeholder.jpg',
+                imageUrl: item.productImageUrl || '/assets/images/placeholder.jpg',
+                category: item.categoryName,
+                rating: 4.5,
+                isAvailable: item.isAvailable
+            }));
+        }
+        return [];
+    },
+
+    async addToWishlist(productId) {
+        return await this.request(`/wishlist/add/${productId}`, {
+            method: 'POST'
+        });
+    },
+
+    async removeFromWishlist(wishlistItemId) {
+        return await this.request(`/wishlist/remove/${wishlistItemId}`, {
+            method: 'DELETE'
+        });
+    },
+
+    async clearWishlist() {
+        return await this.request('/wishlist/clear', {
+            method: 'DELETE'
+        });
+    },
+
+    // CONTACT
+    async sendContactMessage(name, email, subject, message) {
+        return await this.request('/contact', {
+            method: 'POST',
+            body: JSON.stringify({ name, email, subject, message })
+        });
+    },
+
+    async getContactMessages() {
+        return await this.request('/contact');
+    },
+
+    async markMessageAsRead(id) {
+        return await this.request(`/contact/${id}/read`, {
+            method: 'PUT'
+        });
+    },
+
+    // BLOG
+    async getBlogs() {
+        return await this.request('/blog');
+    },
+
+    async getBlog(id) {
+        return await this.request(`/blog/${id}`);
+    },
+
+    async createBlog(blogData) {
+        return await this.request('/blog', {
+            method: 'POST',
+            body: JSON.stringify(blogData)
+        });
+    },
+
+    async updateBlog(id, blogData) {
+        return await this.request(`/blog/${id}`, {
+            method: 'PUT',
+            body: JSON.stringify(blogData)
+        });
+    },
+
+    async deleteBlog(id) {
+        return await this.request(`/blog/${id}`, {
+            method: 'DELETE'
+        });
+    },
+
+    handleAPIError(error) {
+        console.error('API Error:', error);
+        if (error && error.message) {
+            if (error.message.includes('Unauthorized')) {
+                this.clearAuth();
+                window.location.href = 'login.html';
+                return;
+            }
+            this.showNotification(error.message, 'error');
+        } else {
+            this.showNotification('Something went wrong. Please try again.', 'error');
+        }
+    },
+
+    showNotification(message, type = 'info') {
+        const existing = document.getElementById('api-notification');
+        if (existing) existing.remove();
+
+        const colors = {
+            success: '#38a169',
+            error: '#e53e3e',
+            info: '#3182ce',
+            warning: '#d69e2e'
+        };
+
+        const notification = document.createElement('div');
+        notification.id = 'api-notification';
+        notification.textContent = message;
+        notification.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: ${colors[type] || colors.info};
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            z-index: 99999;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            max-width: 320px;
+            animation: slideIn 0.3s ease;
+        `;
+
+        const style = document.getElementById('notification-style');
+        if (!style) {
+            const s = document.createElement('style');
+            s.id = 'notification-style';
+            s.textContent = '@keyframes slideIn { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:translateX(0); } }';
+            document.head.appendChild(s);
+        }
+
+        document.body.appendChild(notification);
+        setTimeout(() => { if (notification.parentNode) notification.remove(); }, 3500);
+    }
+};
+
+function requireAuth() {
+    if (!API.isAuthenticated()) {
+        window.location.href = 'login.html';
+        return false;
+    }
+    return true;
+}
+
+function requireAdmin() {
+    if (!API.isAuthenticated()) {
+        window.location.href = 'login.html';
+        return false;
+    }
+    if (!API.isAdmin()) {
+        alert('Access denied. Admin privileges required.');
+        window.location.href = 'index.html';
+        return false;
+    }
+    return true;
+}

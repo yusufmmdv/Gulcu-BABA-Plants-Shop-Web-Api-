@@ -1,0 +1,177 @@
+﻿// Profile Page JavaScript
+document.addEventListener('DOMContentLoaded', async () => {
+  const token = localStorage.getItem('authToken');
+  
+  if (!token) {
+    window.location.href = 'login.html';
+    return;
+  }
+
+  await loadProfile();
+  setupEventListeners();
+});
+
+async function loadProfile() {
+  try {
+    const profile = await API.getProfile();
+    displayProfile(profile);
+    await loadOrders();
+  } catch (error) {
+    API.handleAPIError(error);
+  }
+}
+
+function displayProfile(profile) {
+  const profileName = document.querySelector('[data-profile-name]');
+  const profileEmail = document.querySelector('[data-profile-email]');
+  const profileAvatar = document.querySelector('.profile-avatar');
+
+  if (profileName) profileName.textContent = profile.name || 'İstifadəçi';
+  if (profileEmail) profileEmail.textContent = profile.email || '';
+  if (profileAvatar) {
+    profileAvatar.textContent = profile.name?.charAt(0).toUpperCase() || 'U';
+    profileAvatar.style.backgroundColor = generateColorFromEmail(profile.email);
+  }
+
+  // Save profile to localStorage
+  localStorage.setItem('userData', JSON.stringify(profile));
+}
+
+async function loadOrders() {
+  try {
+    const orders = await API.getOrders();
+    displayOrders(orders);
+  } catch (error) {
+    console.error('Sifarişlər yüklənə bilmədi:', error);
+  }
+}
+
+function displayOrders(orders) {
+  const ordersContainer = document.querySelector('[data-orders-list]');
+  if (!ordersContainer) return;
+
+  if (!orders || orders.length === 0) {
+    ordersContainer.innerHTML = '<p>Hələ sifarişiniz yoxdur</p>';
+    return;
+  }
+
+  ordersContainer.innerHTML = orders.map(order => `
+    <div class="order-card">
+      <div class="order-header">
+        <span class="order-id">Sifariş #${order.id}</span>
+        <span class="order-status status-${order.status}">${order.status}</span>
+      </div>
+      <div class="order-details">
+        <p><strong>Tarix:</strong> ${new Date(order.createdAt).toLocaleDateString('az-AZ')}</p>
+        <p><strong>Məbləğ:</strong> ₼${order.totalAmount?.toFixed(2) || '0.00'}</p>
+        <p><strong>Mövqe:</strong> ${order.shippingAddress || 'N/A'}</p>
+      </div>
+      <button class="btn btn-small" onclick="viewOrderDetails('${order.id}')">
+        Detalları Gör
+      </button>
+    </div>
+  `).join('');
+}
+
+async function viewOrderDetails(orderId) {
+  try {
+    const order = await API.getOrder(orderId);
+    showOrderModal(order);
+  } catch (error) {
+    API.handleAPIError(error);
+  }
+}
+
+function showOrderModal(order) {
+  const modal = document.createElement('div');
+  modal.className = 'modal';
+  modal.innerHTML = `
+    <div class="modal-content">
+      <button class="modal-close" onclick="this.closest('.modal').remove()">×</button>
+      <h2>Sifariş Detalları #${order.id}</h2>
+      <div class="order-items">
+        ${(order.items || []).map(item => `
+          <div class="order-item">
+            <img src="${item.image}" alt="${item.name}" style="width: 60px; height: 60px; object-fit: cover; border-radius: 4px;">
+            <div>
+              <strong>${item.name}</strong>
+              <p>Miqdar: ${item.quantity} | ₼${(item.price * item.quantity).toFixed(2)}</p>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="order-summary">
+        <p><strong>Cəmi:</strong> ₼${order.totalAmount?.toFixed(2) || '0.00'}</p>
+        <p><strong>Status:</strong> ${order.status}</p>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+}
+
+function setupEventListeners() {
+  // Edit Profile
+  const editProfileBtn = document.querySelector('[data-edit-profile-btn]');
+  if (editProfileBtn) {
+    editProfileBtn.addEventListener('click', openEditProfileModal);
+  }
+
+  // Logout
+  const logoutBtn = document.querySelector('[data-logout-btn]');
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', () => {
+      API.logout();
+      window.location.href = 'login.html';
+    });
+  }
+}
+
+async function openEditProfileModal() {
+  const profileData = JSON.parse(localStorage.getItem('userData') || '{}');
+  
+  const modal = document.createElement('div');
+  modal.className = 'modal';
+  modal.innerHTML = `
+    <div class="modal-content">
+      <button class="modal-close" onclick="this.closest('.modal').remove()">×</button>
+      <h2>Profili Redaktə Et</h2>
+      <form id="editProfileForm">
+        <label>Ad Soyad
+          <input type="text" name="name" value="${profileData.name || ''}" required>
+        </label>
+        <label>Email
+          <input type="email" name="email" value="${profileData.email || ''}" required>
+        </label>
+        <label>Telefon
+          <input type="tel" name="phone" value="${profileData.phone || ''}">
+        </label>
+        <label>Ünvan
+          <input type="text" name="address" value="${profileData.address || ''}">
+        </label>
+        <button type="submit" class="btn">Yadda Saxla</button>
+      </form>
+    </div>
+  `;
+  document.body.appendChild(modal);
+
+  document.getElementById('editProfileForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData);
+
+    try {
+      await API.updateProfile(data);
+      API.showNotification('Profil uğurla yeniləndi!', 'success');
+      modal.remove();
+      loadProfile();
+    } catch (error) {
+      API.handleAPIError(error);
+    }
+  });
+}
+
+function generateColorFromEmail(email) {
+  const colors = ['#3b82f6', '#8b5cf6', '#ec4899', '#06b6d4', '#10b981', '#f59e0b'];
+  const hash = email.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+  return colors[hash % colors.length];
+}

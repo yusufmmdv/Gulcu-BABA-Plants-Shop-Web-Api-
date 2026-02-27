@@ -1,0 +1,149 @@
+﻿// ============================================
+// AUTH NAVIGATION - Dynamic User Menu
+// ============================================
+
+(function() {
+  'use strict';
+
+  document.addEventListener('DOMContentLoaded', function() {
+    updateAuthNavigation();
+  });
+
+  function updateAuthNavigation() {
+    const isAuthenticated = API && API.isAuthenticated();
+    const isAdmin = API && API.isAdmin();
+    const userData = API && API.getUserData();
+
+    updateAccountIcon(isAuthenticated, isAdmin);
+    updateHeaderNav(isAuthenticated, isAdmin);
+    updateFooterNav(isAuthenticated, isAdmin);
+    updateMobileMenu(isAuthenticated, isAdmin);
+
+    if (isAuthenticated && userData) {
+      showUserInfo(userData, isAdmin);
+    }
+  }
+
+  function updateAccountIcon(isAuthenticated, isAdmin) {
+    const accountLink = document.querySelector('a[aria-label="Account"]') ||
+                        document.querySelector('a[href="login.html"]') ||
+                        document.querySelector('.btn-icon[href*="login"]');
+
+    if (accountLink) {
+      if (isAuthenticated) {
+        accountLink.href = isAdmin ? 'admin/dashboard.html' : 'profile.html';
+        accountLink.title = isAdmin ? 'Admin Dashboard' : 'My Profile';
+      } else {
+        accountLink.href = 'login.html';
+        accountLink.title = 'Login';
+      }
+    }
+  }
+
+  function updateHeaderNav(isAuthenticated, isAdmin) {
+    const headerNav = document.querySelector('.header-nav ul') ||
+                      document.querySelector('nav ul');
+    if (!headerNav) return;
+
+    headerNav.querySelectorAll('[data-auth-link]').forEach(l => l.remove());
+
+    if (isAuthenticated) {
+      const profileLi = document.createElement('li');
+      profileLi.setAttribute('data-auth-link', 'true');
+      profileLi.innerHTML = `<a href="${isAdmin ? 'admin/dashboard.html' : 'profile.html'}">${isAdmin ? 'Dashboard' : 'Profile'}</a>`;
+
+      const logoutLi = document.createElement('li');
+      logoutLi.setAttribute('data-auth-link', 'true');
+      logoutLi.innerHTML = '<a href="#" onclick="handleLogout(event)">Logout</a>';
+
+      headerNav.appendChild(profileLi);
+      headerNav.appendChild(logoutLi);
+    } else {
+      const loginLi = document.createElement('li');
+      loginLi.setAttribute('data-auth-link', 'true');
+      loginLi.innerHTML = '<a href="login.html">Login</a>';
+
+      const registerLi = document.createElement('li');
+      registerLi.setAttribute('data-auth-link', 'true');
+      registerLi.innerHTML = '<a href="register.html">Register</a>';
+
+      headerNav.appendChild(loginLi);
+      headerNav.appendChild(registerLi);
+    }
+  }
+
+  function updateFooterNav(isAuthenticated, isAdmin) {
+    const accountList = document.querySelector('.footer-nav-account ul') ||
+                        document.querySelector('footer ul');
+    if (!accountList) return;
+
+    accountList.querySelectorAll('[data-auth-link]').forEach(l => l.remove());
+
+    if (isAuthenticated) {
+      accountList.innerHTML = `
+        <li><a href="${isAdmin ? 'admin/dashboard.html' : 'profile.html'}">${isAdmin ? 'Dashboard' : 'My Profile'}</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="#" onclick="handleLogout(event)">Logout</a></li>
+      `;
+    } else {
+      accountList.innerHTML = `
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      `;
+    }
+  }
+
+  function updateMobileMenu(isAuthenticated, isAdmin) {
+    const mobileMenu = document.querySelector('.mobile-menu') ||
+                       document.querySelector('.mobile-nav');
+    if (!mobileMenu) return;
+
+    mobileMenu.querySelectorAll('[data-auth-link]').forEach(l => l.remove());
+
+    if (isAuthenticated) {
+      const profileLink = document.createElement('a');
+      profileLink.setAttribute('data-auth-link', 'true');
+      profileLink.href = isAdmin ? 'admin/dashboard.html' : 'profile.html';
+      profileLink.textContent = isAdmin ? 'Dashboard' : 'Profile';
+
+      const logoutLink = document.createElement('a');
+      logoutLink.setAttribute('data-auth-link', 'true');
+      logoutLink.href = '#';
+      logoutLink.textContent = 'Logout';
+      logoutLink.onclick = handleLogout;
+
+      mobileMenu.appendChild(profileLink);
+      mobileMenu.appendChild(logoutLink);
+    } else {
+      const loginLink = document.createElement('a');
+      loginLink.setAttribute('data-auth-link', 'true');
+      loginLink.href = 'login.html';
+      loginLink.textContent = 'Login';
+
+      const registerLink = document.createElement('a');
+      registerLink.setAttribute('data-auth-link', 'true');
+      registerLink.href = 'register.html';
+      registerLink.textContent = 'Register';
+
+      mobileMenu.appendChild(loginLink);
+      mobileMenu.appendChild(registerLink);
+    }
+  }
+
+  function showUserInfo(userData, isAdmin) {
+    // не показываем email/роль в шапке
+  }
+
+  window.handleLogout = function(event) {
+    if (event) event.preventDefault();
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('userData');
+    window.location.href = 'login.html';
+  };
+
+  window.updateAuthNavigation = updateAuthNavigation;
+
+})();

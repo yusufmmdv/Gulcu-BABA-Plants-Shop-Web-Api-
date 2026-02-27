@@ -1,0 +1,211 @@
+﻿// Products Page JavaScript
+let allProducts = [];
+let currentFilters = {};
+
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadProducts();
+  setupEventListeners();
+});
+
+async function loadProducts(filters = {}) {
+  setLoadingState(true);
+  try {
+    const products = await API.getProducts(filters);
+    allProducts = Array.isArray(products) ? products : (products.data || []);
+    const totalItems = typeof products?.totalItems === 'number'
+      ? products.totalItems
+      : allProducts.length;
+
+    displayProducts(allProducts);
+    updateResultsCount(allProducts.length, totalItems);
+    currentFilters = filters;
+  } catch (error) {
+    API.handleAPIError(error);
+  } finally {
+    setLoadingState(false);
+  }
+}
+
+function displayProducts(products) {
+  const productsGrid = document.querySelector('[data-products-grid]') || 
+                       document.querySelector('.products-grid') ||
+                       document.querySelector('.grid');
+  
+  if (!productsGrid) {
+    console.error('Products grid container not found');
+    return;
+  }
+
+  if (!products || products.length === 0) {
+    productsGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">Məhsul tapılmadı</p>';
+    updateResultsCount(0, 0);
+    return;
+  }
+
+  productsGrid.innerHTML = products.map(product => {
+    const imageUrl = product.imageUrl || product.image || 'assets/images/plant-1.jpg';
+    const category = product.category || 'Plant';
+    const price = product.price?.toFixed(2) || '0.00';
+    const badge = product.badge || product.status || '';
+
+    return `
+      <div class="product-card" data-product-id="${product.id}">
+        <a href="product.html?id=${product.id}">
+          <div class="product-card-image">
+            <img src="${imageUrl}" alt="${product.name}" loading="lazy">
+            ${badge ? `<span class="product-card-badge">${badge}</span>` : ''}
+            <button class="product-card-wishlist" aria-label="Add to wishlist" type="button">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </button>
+          </div>
+          <div class="product-card-body">
+            <h3>${product.name}</h3>
+            <div class="product-card-category">${category}</div>
+            <div class="product-card-footer">
+              <span class="product-card-price">$${price}</span>
+              <span class="btn btn-primary btn-sm">Add to Cart</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    `;
+  }).join('');
+}
+
+function setLoadingState(isLoading) {
+  const productsGrid = document.querySelector('[data-products-grid]') || 
+                       document.querySelector('.products-grid') ||
+                       document.querySelector('.grid');
+  const resultsCount = document.querySelector('[data-results-count]');
+
+  if (isLoading) {
+    if (resultsCount) {
+      resultsCount.textContent = 'Loading products...';
+    }
+    if (productsGrid) {
+      productsGrid.innerHTML = '<p style="grid-column: 1/-1; text-align: center;">Loading...</p>';
+    }
+  }
+}
+
+function updateResultsCount(visibleCount, totalCount) {
+  const resultsCount = document.querySelector('[data-results-count]');
+  if (!resultsCount) return;
+
+  if (totalCount === 0) {
+    resultsCount.textContent = 'Showing 0 results';
+    return;
+  }
+
+  resultsCount.textContent = `Showing ${visibleCount} of ${totalCount} results`;
+}
+
+function generateStars(rating) {
+  const fullStars = Math.floor(rating);
+  let stars = '';
+  for (let i = 0; i < 5; i++) {
+    if (i < fullStars) {
+      stars += '<span class="star filled">★</span>';
+    } else {
+      stars += '<span class="star">☆</span>';
+    }
+  }
+  return stars;
+}
+
+async function addToCartHandler(productId) {
+  try {
+    await API.addToCart(productId, 1);
+    API.showNotification('Məhsul səbətə əlavə edildi!', 'success');
+    updateCartCount();
+  } catch (error) {
+    API.handleAPIError(error);
+  }
+}
+
+async function toggleWishlist(productId) {
+  try {
+    const wishlist = await API.getWishlist();
+    const isInWishlist = wishlist.some(item => item.id === productId);
+
+    if (isInWishlist) {
+      await API.removeFromWishlist(productId);
+      API.showNotification('Buradan çıxarıldı', 'info');
+    } else {
+      await API.addToWishlist(productId);
+      API.showNotification('Buraya əlavə edildi!', 'success');
+    }
+
+    updateWishlistButton(productId, !isInWishlist);
+  } catch (error) {
+    API.handleAPIError(error);
+  }
+}
+
+function updateWishlistButton(productId, isFavorite) {
+  const btn = document.querySelector(`[data-wishlist-btn="${productId}"]`);
+  if (btn) {
+    btn.classList.toggle('active', isFavorite);
+    btn.style.fill = isFavorite ? 'currentColor' : 'none';
+  }
+}
+
+function setupEventListeners() {
+  // Search
+  const searchInput = document.querySelector('[data-search]') || 
+                      document.querySelector('input[type="search"]');
+  if (searchInput) {
+    searchInput.addEventListener('input', debounce(async (e) => {
+      if (e.target.value.length >= 2) {
+        try {
+          const results = await API.searchProducts(e.target.value);
+          displayProducts(results);
+        } catch (error) {
+          console.error('Axtarış xətası:', error);
+        }
+      } else if (e.target.value.length === 0) {
+        displayProducts(allProducts);
+      }
+    }, 300));
+  }
+
+  // Filters
+  const categorySelect = document.querySelector('[data-category-filter]');
+  if (categorySelect) {
+    categorySelect.addEventListener('change', (e) => {
+      loadProducts({ category: e.target.value });
+    });
+  }
+
+  const sortSelect = document.querySelector('[data-sort-filter]');
+  if (sortSelect) {
+    sortSelect.addEventListener('change', (e) => {
+      const [field, order] = e.target.value.split('_');
+      loadProducts({ ...currentFilters, sortBy: field, sortOrder: order });
+    });
+  }
+}
+
+function debounce(func, delay) {
+  let timeoutId;
+  return function (...args) {
+    clearTimeout(timeoutId);
+    timeoutId = setTimeout(() => func.apply(this, args), delay);
+  };
+}
+
+async function updateCartCount() {
+  try {
+    const cart = await API.getCart();
+    const count = (cart.items || []).length;
+    const cartCount = document.querySelector('[data-cart-count]');
+    if (cartCount) {
+      cartCount.textContent = count;
+    }
+  } catch (error) {
+    console.error('Səbət yenilənə bilmədi:', error);
+  }
+}
+
+// Load cart count on page load
+window.addEventListener('load', updateCartCount);

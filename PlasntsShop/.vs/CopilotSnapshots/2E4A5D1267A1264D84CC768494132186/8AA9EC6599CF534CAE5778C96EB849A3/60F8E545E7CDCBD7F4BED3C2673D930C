@@ -1,0 +1,171 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plantopia - Plant Shop</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #3a8f5c 0%, #2d6e44 100%);
+      min-height: 100vh;
+      color: white;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      text-align: center;
+    }
+    
+    h1 {
+      font-size: 4rem;
+      margin: 4rem 0 1rem;
+      animation: fadeIn 1s;
+    }
+    
+    p {
+      font-size: 1.5rem;
+      opacity: 0.9;
+      margin-bottom: 3rem;
+      animation: fadeIn 1s 0.3s both;
+    }
+    
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeIn 1s 0.6s both;
+    }
+    
+    .btn {
+      padding: 15px 40px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      transition: all 0.3s;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .btn-primary {
+      background: white;
+      color: #3a8f5c;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+    
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid white;
+    }
+    
+    .btn-secondary:hover {
+      background: white;
+      color: #3a8f5c;
+    }
+    
+    .btn-admin {
+      background: #ff9800;
+      color: white;
+    }
+    
+    .btn-admin:hover {
+      background: #f57c00;
+      transform: translateY(-3px);
+    }
+    
+    .user-info {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      display: inline-block;
+      animation: fadeIn 1s 0.9s both;
+    }
+    
+    .badge {
+      background: #ff9800;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    @media (max-width: 768px) {
+      h1 { font-size: 2.5rem; }
+      p { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="userInfoBox" style="display: none;"></div>
+    
+    <h1>🌿 Plantopia</h1>
+    <p>Your one-stop shop for beautiful plants</p>
+    
+    <div class="buttons" id="authButtons">
+      <a href="/login.html" class="btn btn-primary">🔐 Login</a>
+      <a href="/admin-panel/dashboard.html" class="btn btn-admin">⚙️ Admin Panel</a>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const userData = API.getUserData();
+      const userInfoBox = document.getElementById('userInfoBox');
+      const authButtons = document.getElementById('authButtons');
+
+      if (userData && API.isAuthenticated()) {
+        const isAdmin = API.isAdmin();
+        
+        // Show user info
+        userInfoBox.style.display = 'block';
+        userInfoBox.className = 'user-info';
+        userInfoBox.innerHTML = `
+          <div class="badge">${isAdmin ? '🔐 Admin' : '👤 User'}</div>
+          <div style="font-size: 1.2rem; margin-top: 0.5rem;">
+            Welcome, <strong>${userData.email}</strong>!
+          </div>
+        `;
+        
+        // Update buttons
+        authButtons.innerHTML = `
+          <a href="${isAdmin ? '/admin-panel/dashboard.html' : '/profile.html'}" class="btn ${isAdmin ? 'btn-admin' : 'btn-primary'}">
+            ${isAdmin ? '⚙️ Go to Admin Panel' : '👤 View Profile'}
+          </a>
+          <button onclick="handleLogout()" class="btn btn-secondary">
+            Logout
+          </button>
+        `;
+      }
+    });
+
+    function handleLogout() {
+      if (confirm('Are you sure you want to logout?')) {
+        API.logout();
+      }
+    }
+  </script>
+</body>
+</html>

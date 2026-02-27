@@ -1,0 +1,2 @@
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\test-admin-redirect.html
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\test-login.html

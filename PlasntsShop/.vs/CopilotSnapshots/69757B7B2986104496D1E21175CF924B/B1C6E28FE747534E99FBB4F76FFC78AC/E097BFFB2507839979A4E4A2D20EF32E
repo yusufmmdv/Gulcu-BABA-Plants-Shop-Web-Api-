@@ -1,0 +1,194 @@
+﻿// ============================================
+// AUTH NAVIGATION - Dynamic User Menu
+// ============================================
+
+(function() {
+  'use strict';
+
+  document.addEventListener('DOMContentLoaded', function() {
+    updateAuthNavigation();
+  });
+
+  function updateAuthNavigation() {
+    const isAuthenticated = API && API.isAuthenticated();
+    const isAdmin = API && API.isAdmin();
+    const userData = API && API.getUserData();
+
+    updateAccountIcon(isAuthenticated, isAdmin);
+    updateHeaderNav(isAuthenticated, isAdmin);
+    updateFooterNav(isAuthenticated, isAdmin);
+    updateMobileMenu(isAuthenticated, isAdmin);
+
+    if (isAuthenticated && userData) {
+      showUserInfo(userData, isAdmin);
+    }
+  }
+
+  function updateAccountIcon(isAuthenticated, isAdmin) {
+    const accountLink = document.querySelector('a[aria-label="Account"]') ||
+                        document.querySelector('a[href="login.html"]') ||
+                        document.querySelector('.btn-icon[href*="login"]');
+
+    if (!accountLink) return;
+
+    if (isAuthenticated) {
+      accountLink.href = '#';
+
+      // Убираем старый дропдаун если есть
+      const oldDropdown = document.getElementById('account-dropdown');
+      if (oldDropdown) oldDropdown.remove();
+
+      // Создаём дропдаун
+      const dropdown = document.createElement('div');
+      dropdown.id = 'account-dropdown';
+      dropdown.style.cssText = 'display:none;position:absolute;top:100%;right:0;background:white;border:1px solid #e2e8f0;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,0.1);min-width:160px;z-index:1000;overflow:hidden;';
+
+      const profileItem = document.createElement('a');
+      profileItem.href = isAdmin ? 'admin/dashboard.html' : 'profile.html';
+      profileItem.textContent = isAdmin ? 'Dashboard' : 'My Profile';
+      profileItem.style.cssText = 'display:block;padding:10px 16px;font-size:0.875rem;color:#2d3748;text-decoration:none;border-bottom:1px solid #f7fafc;';
+      profileItem.onmouseover = () => profileItem.style.background = '#f7fafc';
+      profileItem.onmouseout = () => profileItem.style.background = 'white';
+
+      const logoutItem = document.createElement('a');
+      logoutItem.href = '#';
+      logoutItem.textContent = 'Logout';
+      logoutItem.style.cssText = 'display:block;padding:10px 16px;font-size:0.875rem;color:#e53e3e;text-decoration:none;';
+      logoutItem.onmouseover = () => logoutItem.style.background = '#fff5f5';
+      logoutItem.onmouseout = () => logoutItem.style.background = 'white';
+      logoutItem.addEventListener('click', function(e) {
+        e.preventDefault();
+        localStorage.removeItem('authToken');
+        localStorage.removeItem('userData');
+        window.location.href = 'login.html';
+      });
+
+      dropdown.appendChild(profileItem);
+      dropdown.appendChild(logoutItem);
+
+      // Позиционируем относительно иконки
+      accountLink.style.position = 'relative';
+      accountLink.appendChild(dropdown);
+
+      // Открытие/закрытие дропдауна
+      accountLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        const isVisible = dropdown.style.display === 'block';
+        dropdown.style.display = isVisible ? 'none' : 'block';
+      });
+
+      // Закрытие при клике вне
+      document.addEventListener('click', function(e) {
+        if (!accountLink.contains(e.target)) {
+          dropdown.style.display = 'none';
+        }
+      });
+
+    } else {
+      accountLink.href = 'login.html';
+    }
+  }
+
+  function updateHeaderNav(isAuthenticated, isAdmin) {
+    const headerNav = document.querySelector('.header-nav');
+    if (!headerNav) return;
+
+    headerNav.querySelectorAll('[data-auth-link]').forEach(l => l.remove());
+
+    if (isAuthenticated) {
+      const profileLink = document.createElement('a');
+      profileLink.setAttribute('data-auth-link', 'true');
+      profileLink.href = isAdmin ? 'admin/dashboard.html' : 'profile.html';
+      profileLink.textContent = isAdmin ? 'Dashboard' : 'Profile';
+
+      const logoutLink = document.createElement('a');
+      logoutLink.setAttribute('data-auth-link', 'true');
+      logoutLink.href = '#';
+      logoutLink.textContent = 'Logout';
+      logoutLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        localStorage.removeItem('authToken');
+        localStorage.removeItem('userData');
+        window.location.href = 'login.html';
+      });
+
+      headerNav.appendChild(profileLink);
+      headerNav.appendChild(logoutLink);
+    }
+  }
+
+  function updateFooterNav(isAuthenticated, isAdmin) {
+    const accountList = document.querySelector('.footer-nav-account ul') ||
+                        document.querySelector('footer ul');
+    if (!accountList) return;
+
+    accountList.querySelectorAll('[data-auth-link]').forEach(l => l.remove());
+
+    if (isAuthenticated) {
+      accountList.innerHTML = `
+        <li><a href="${isAdmin ? 'admin/dashboard.html' : 'profile.html'}">${isAdmin ? 'Dashboard' : 'My Profile'}</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="#" onclick="handleLogout(event)">Logout</a></li>
+      `;
+    } else {
+      accountList.innerHTML = `
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html">Register</a></li>
+        <li><a href="wishlist.html">Wishlist</a></li>
+        <li><a href="cart.html">Cart</a></li>
+      `;
+    }
+  }
+
+  function updateMobileMenu(isAuthenticated, isAdmin) {
+    const mobileMenu = document.querySelector('.mobile-menu') ||
+                       document.querySelector('.mobile-nav');
+    if (!mobileMenu) return;
+
+    mobileMenu.querySelectorAll('[data-auth-link]').forEach(l => l.remove());
+
+    if (isAuthenticated) {
+      const profileLink = document.createElement('a');
+      profileLink.setAttribute('data-auth-link', 'true');
+      profileLink.href = isAdmin ? 'admin/dashboard.html' : 'profile.html';
+      profileLink.textContent = isAdmin ? 'Dashboard' : 'Profile';
+
+      const logoutLink = document.createElement('a');
+      logoutLink.setAttribute('data-auth-link', 'true');
+      logoutLink.href = '#';
+      logoutLink.textContent = 'Logout';
+      logoutLink.onclick = handleLogout;
+
+      mobileMenu.appendChild(profileLink);
+      mobileMenu.appendChild(logoutLink);
+    } else {
+      const loginLink = document.createElement('a');
+      loginLink.setAttribute('data-auth-link', 'true');
+      loginLink.href = 'login.html';
+      loginLink.textContent = 'Login';
+
+      const registerLink = document.createElement('a');
+      registerLink.setAttribute('data-auth-link', 'true');
+      registerLink.href = 'register.html';
+      registerLink.textContent = 'Register';
+
+      mobileMenu.appendChild(loginLink);
+      mobileMenu.appendChild(registerLink);
+    }
+  }
+
+  function showUserInfo(userData, isAdmin) {
+    // не показываем email/роль в шапке
+  }
+
+  window.handleLogout = function(event) {
+    if (event) event.preventDefault();
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('userData');
+    window.location.href = 'login.html';
+  };
+
+  window.updateAuthNavigation = updateAuthNavigation;
+
+})();

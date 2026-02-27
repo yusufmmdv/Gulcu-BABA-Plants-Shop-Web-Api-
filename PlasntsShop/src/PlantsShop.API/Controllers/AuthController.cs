@@ -22,7 +22,16 @@ namespace PlantsShop.API.Controllers
             try
             {
                 await _authService.RegisterAsync(dto);
-                return Ok(new { message = "User registered successfully" });
+
+                // Автоматически логиним пользователя после регистрации
+                var loginDto = new LoginDto
+                {
+                    Email = dto.Email,
+                    Password = dto.Password
+                };
+                var result = await _authService.LoginAsync(loginDto);
+
+                return Ok(result); // Возвращаем token
             }
             catch (Exception ex)
             {

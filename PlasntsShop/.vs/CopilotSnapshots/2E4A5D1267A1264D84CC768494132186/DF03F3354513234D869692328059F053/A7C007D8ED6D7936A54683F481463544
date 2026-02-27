@@ -1,0 +1,289 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#3a8f5c">
+  <title>Plantopia - Dashboard</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="dashboard.html" class="sidebar-logo">
+          <div class="sidebar-logo-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.9C15.5 4.9 17 3.5 17 3.5s2 2.5 2 6c0 3.5-2.5 6-5.5 7"/><path d="M11.7 13.2c.3-.5.8-1 1.3-1.3"/><path d="M12 20v-8.5c0-2 .5-3.5 1.5-5"/></svg>
+          </div>
+          <span>Plantopia</span>
+        </a>
+        <button class="sidebar-close" id="sidebar-close" aria-label="Close sidebar">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a href="dashboard.html" class="active">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            Dashboard
+          </a></li>
+          <li><a href="products.html">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
+            Products
+          </a></li>
+          <li><a href="orders.html">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            Orders
+          </a></li>
+          <li><a href="users.html">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Users
+          </a></li>
+          <li><a href="settings.html">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1.08 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1.08z"/></svg>
+            Settings
+          </a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+        <a href="login.html">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Logout
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="main-wrap">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="menu-btn" id="menu-btn" aria-label="Open sidebar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="search-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" placeholder="Search...">
+          </div>
+        </div>
+        <div class="header-right">
+          <button class="notif-btn" aria-label="Notifications">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="notif-dot"></span>
+          </button>
+          <div class="user-info">
+            <div class="avatar">A</div>
+            <div class="user-text">
+              <p>Admin User</p>
+              <p>admin@plantopia.com</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="page-content">
+        <div class="page-header">
+          <div>
+            <h1>Dashboard</h1>
+            <p>Welcome back! Here is your store overview.</p>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stat-grid">
+          <div class="card stat-card">
+            <div class="stat-card-top">
+              <div>
+                <div class="stat-label">Total Products</div>
+                <div class="stat-value">248</div>
+              </div>
+              <div class="stat-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
+              </div>
+            </div>
+            <div class="stat-change positive">+12 this month</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-card-top">
+              <div>
+                <div class="stat-label">Total Orders</div>
+                <div class="stat-value">1,849</div>
+              </div>
+              <div class="stat-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              </div>
+            </div>
+            <div class="stat-change positive">+18% from last month</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-card-top">
+              <div>
+                <div class="stat-label">Total Users</div>
+                <div class="stat-value">3,421</div>
+              </div>
+              <div class="stat-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+            </div>
+            <div class="stat-change positive">+86 new users</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-card-top">
+              <div>
+                <div class="stat-label">Revenue</div>
+                <div class="stat-value">$24,580</div>
+              </div>
+              <div class="stat-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+            </div>
+            <div class="stat-change positive">+22% from last month</div>
+          </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dash-grid">
+          <!-- Recent Orders -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Recent Orders</h2>
+              <a href="orders.html">
+                View all
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+              </a>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Customer</th>
+                    <th class="hide-md">Product</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="td-bold">#ORD-2481</td>
+                    <td class="td-muted">Sarah Johnson</td>
+                    <td class="td-muted hide-md">Monstera Deliciosa</td>
+                    <td class="td-bold">$45.99</td>
+                    <td><span class="badge badge-delivered">Delivered</span></td>
+                  </tr>
+                  <tr>
+                    <td class="td-bold">#ORD-2480</td>
+                    <td class="td-muted">Mike Chen</td>
+                    <td class="td-muted hide-md">Snake Plant Trio</td>
+                    <td class="td-bold">$89.50</td>
+                    <td><span class="badge badge-shipped">Shipped</span></td>
+                  </tr>
+                  <tr>
+                    <td class="td-bold">#ORD-2479</td>
+                    <td class="td-muted">Emily Davis</td>
+                    <td class="td-muted hide-md">Fiddle Leaf Fig</td>
+                    <td class="td-bold">$62.00</td>
+                    <td><span class="badge badge-processing">Processing</span></td>
+                  </tr>
+                  <tr>
+                    <td class="td-bold">#ORD-2478</td>
+                    <td class="td-muted">James Wilson</td>
+                    <td class="td-muted hide-md">Pothos Bundle</td>
+                    <td class="td-bold">$34.99</td>
+                    <td><span class="badge badge-delivered">Delivered</span></td>
+                  </tr>
+                  <tr>
+                    <td class="td-bold">#ORD-2477</td>
+                    <td class="td-muted">Lisa Anderson</td>
+                    <td class="td-muted hide-md">Peace Lily</td>
+                    <td class="td-bold">$28.50</td>
+                    <td><span class="badge badge-pending">Pending</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Top Products -->
+          <div class="card">
+            <div class="card-header">
+              <h2>Top Products</h2>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <div class="top-product-item">
+              <div class="top-product-left">
+                <div class="top-product-rank">1</div>
+                <div><div class="top-product-name">Monstera Deliciosa</div><div class="top-product-sales">142 sales</div></div>
+              </div>
+              <div class="top-product-revenue">$6,530</div>
+            </div>
+            <div class="top-product-item">
+              <div class="top-product-left">
+                <div class="top-product-rank">2</div>
+                <div><div class="top-product-name">Snake Plant</div><div class="top-product-sales">118 sales</div></div>
+              </div>
+              <div class="top-product-revenue">$3,540</div>
+            </div>
+            <div class="top-product-item">
+              <div class="top-product-left">
+                <div class="top-product-rank">3</div>
+                <div><div class="top-product-name">Fiddle Leaf Fig</div><div class="top-product-sales">95 sales</div></div>
+              </div>
+              <div class="top-product-revenue">$5,890</div>
+            </div>
+            <div class="top-product-item">
+              <div class="top-product-left">
+                <div class="top-product-rank">4</div>
+                <div><div class="top-product-name">Pothos Golden</div><div class="top-product-sales">87 sales</div></div>
+              </div>
+              <div class="top-product-revenue">$2,175</div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add API helper before admin.js -->
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+  
+  <!-- Protect admin page -->
+  <script>
+    // Check if user is authenticated and is admin
+    if (!requireAdmin()) {
+      // User will be redirected automatically if not admin
+    } else {
+      // Load user info
+      const userData = API.getUserData();
+      if (userData && userData.email) {
+        // Update user info in header
+        const userText = document.querySelector('.user-text');
+        if (userText) {
+          userText.innerHTML = `
+            <p>Admin User</p>
+            <p>${userData.email}</p>
+          `;
+        }
+      }
+    }
+    
+    // Handle logout
+    const logoutLink = document.querySelector('.sidebar-footer a');
+    if (logoutLink) {
+      logoutLink.addEventListener('click', function(e) {
+        e.preventDefault();
+        if (confirm('Are you sure you want to logout?')) {
+          API.logout();
+        }
+      });
+    }
+  </script>
+</body>
+</html>

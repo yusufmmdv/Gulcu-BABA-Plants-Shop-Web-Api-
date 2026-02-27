@@ -80,7 +80,9 @@ namespace PlantsShop.Application.Services
             return new AuthResponseDto
             {
                 Token = new JwtSecurityTokenHandler().WriteToken(token),
-                ExpireAt = token.ValidTo
+                ExpireAt = token.ValidTo,
+                Email = user.Email!,
+                Roles = roles.ToList()
             };
         }
     }

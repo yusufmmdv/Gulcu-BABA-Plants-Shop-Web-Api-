@@ -58,5 +58,6 @@ namespace PlantsShop.Infrastructure.Data
         public DbSet<Wishlist> Wishlists => Set<Wishlist>();
         public DbSet<WishlistItem> WishlistItems => Set<WishlistItem>();
         public DbSet<ContactMessage> ContactMessages => Set<ContactMessage>();
+        public DbSet<Blog> Blogs => Set<Blog>();
     }
 }

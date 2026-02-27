@@ -28,18 +28,32 @@ builder.Services.AddControllers();
 // ========================
 builder.Services.AddCors(options =>
 {
+    // Development: разрешить всё
     options.AddPolicy("AllowAll", policy =>
     {
         policy.AllowAnyOrigin()
               .AllowAnyMethod()
               .AllowAnyHeader();
     });
+
+    // Production: только конкретные origins
+    options.AddPolicy("Production", policy =>
+    {
+        policy.WithOrigins(
+                "http://localhost:3000",      // React dev
+                "http://localhost:4200",      // Angular dev
+                "https://yourdomain.com"      // Production frontend
+              )
+              .AllowAnyMethod()
+              .AllowAnyHeader()
+              .AllowCredentials();            // Для cookies/auth
+    });
 });
 
 // ========================
 // AutoMapper
 // ========================
-builder.Services.AddAutoMapper(typeof(ProductProfile), typeof(CartProfile), typeof(OrderProfile), typeof(WishlistProfile), typeof(ContactProfile));
+builder.Services.AddAutoMapper(typeof(ProductProfile), typeof(CartProfile), typeof(OrderProfile), typeof(WishlistProfile), typeof(ContactProfile), typeof(BlogProfile));
 
 // ========================
 // DbContext & Identity
@@ -95,6 +109,7 @@ builder.Services.AddScoped<ICartRepository, CartRepository>();
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IWishlistRepository, WishlistRepository>();
 builder.Services.AddScoped<IContactRepository, ContactRepository>();
+builder.Services.AddScoped<IBlogRepository, BlogRepository>();
 
 // ========================
 // Services
@@ -105,6 +120,7 @@ builder.Services.AddScoped<CartService>();
 builder.Services.AddScoped<OrderService>();
 builder.Services.AddScoped<WishlistService>();
 builder.Services.AddScoped<ContactService>();
+builder.Services.AddScoped<BlogService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
 
 // ========================
@@ -157,9 +173,15 @@ app.UseSwaggerUI(c =>
     c.RoutePrefix = string.Empty;
 });
 
-app.UseHttpsRedirection();
+// CORS должен быть первым
+var corsPolicy = app.Environment.IsDevelopment() ? "AllowAll" : "Production";
+app.UseCors(corsPolicy);
 
-app.UseCors("AllowAll");
+// HTTPS редирект только в Production
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 
 app.UseAuthentication();
 app.UseAuthorization();

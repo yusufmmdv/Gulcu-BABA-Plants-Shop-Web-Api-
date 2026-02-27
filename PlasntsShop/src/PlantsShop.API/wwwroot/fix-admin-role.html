@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fix Admin Role - PlantsShop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            max-width: 800px;
+            width: 100%;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .body {
+            padding: 40px 30px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .result-box {
+            background: white;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 15px;
+            margin-top: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .success {
+            background: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+
+        .error {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+
+        .info {
+            background: #d1ecf1;
+            border-color: #bee5eb;
+            color: #0c5460;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-color: #ffeaa7;
+            color: #856404;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border-left: 4px solid;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+            color: #0c5460;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d32f2f;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>?? Fix Admin Role Issue</h1>
+            <p>Diagnostic and repair tools for admin login</p>
+        </div>
+
+        <div class="body">
+            <div class="alert alert-info">
+                <strong>?? Problem:</strong> Login as <code>admin@plantsshop.com</code> redirects to user profile instead of admin dashboard.
+                <br><br>
+                <strong>?? Possible causes:</strong>
+                <ul style="margin-top: 10px; padding-left: 20px;">
+                    <li>Admin user exists but doesn't have "Admin" role</li>
+                    <li>Admin user was created before seed data ran</li>
+                    <li>Database migration didn't apply roles correctly</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Step 1: Check Admin User</h2>
+                <p>Check if admin user exists and has the Admin role in database:</p>
+                <br>
+                <button class="btn btn-primary" onclick="checkAdmin()">?? Check Admin User</button>
+                <div id="checkAdminResult" class="result-box" style="display: none;"></div>
+            </div>
+
+            <div class="section">
+                <h2>Step 2: Check All Roles</h2>
+                <p>View all roles in the database:</p>
+                <br>
+                <button class="btn btn-primary" onclick="checkRoles()">?? Check Roles</button>
+                <div id="checkRolesResult" class="result-box" style="display: none;"></div>
+            </div>
+
+            <div class="section">
+                <h2>Step 3: Check All Users</h2>
+                <p>View all users and their roles:</p>
+                <br>
+                <button class="btn btn-primary" onclick="checkAllUsers()">?? Check All Users</button>
+                <div id="checkAllUsersResult" class="result-box" style="display: none;"></div>
+            </div>
+
+            <div class="section">
+                <h2>Step 4: Fix Admin Role</h2>
+                <p>If admin exists but doesn't have Admin role, this will add it:</p>
+                <br>
+                <button class="btn btn-warning" onclick="fixAdminRole()">?? Fix Admin Role</button>
+                <div id="fixAdminResult" class="result-box" style="display: none;"></div>
+            </div>
+
+            <div class="section">
+                <h2>Step 5: Reset Admin (Last Resort)</h2>
+                <div class="alert alert-danger">
+                    <strong>?? Warning:</strong> This will DELETE the existing admin user and create a new one with Admin role.
+                    Only use this if other fixes don't work.
+                </div>
+                <button class="btn btn-danger" onclick="resetAdmin()">?? Reset Admin User</button>
+                <div id="resetAdminResult" class="result-box" style="display: none;"></div>
+            </div>
+
+            <div class="section">
+                <h2>Step 6: Test Login</h2>
+                <p>After fixing, test the login:</p>
+                <br>
+                <a href="/debug-admin-login.html" class="btn btn-success">?? Test Admin Login</a>
+                <a href="/login.html" class="btn btn-primary">?? Go to Login Page</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'https://localhost:5001/api';
+
+        async function apiCall(endpoint, method = 'GET') {
+            try {
+                const response = await fetch(`${API_BASE}${endpoint}`, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error || error.message || 'Request failed');
+                }
+
+                return await response.json();
+            } catch (error) {
+                console.error('API Error:', error);
+                throw error;
+            }
+        }
+
+        async function checkAdmin() {
+            const resultDiv = document.getElementById('checkAdminResult');
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result-box';
+            resultDiv.textContent = '? Checking admin user...';
+
+            try {
+                const data = await apiCall('/debug/check-admin');
+                
+                resultDiv.className = 'result-box ' + (data.hasAdminRole ? 'success' : 'warning');
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+
+                if (!data.exists) {
+                    resultDiv.className = 'result-box error';
+                }
+            } catch (error) {
+                resultDiv.className = 'result-box error';
+                resultDiv.textContent = `? Error: ${error.message}`;
+            }
+        }
+
+        async function checkRoles() {
+            const resultDiv = document.getElementById('checkRolesResult');
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result-box';
+            resultDiv.textContent = '? Checking roles...';
+
+            try {
+                const data = await apiCall('/debug/check-roles');
+                
+                resultDiv.className = 'result-box ' + (data.hasAdminRole && data.hasUserRole ? 'success' : 'warning');
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultDiv.className = 'result-box error';
+                resultDiv.textContent = `? Error: ${error.message}`;
+            }
+        }
+
+        async function checkAllUsers() {
+            const resultDiv = document.getElementById('checkAllUsersResult');
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result-box info';
+            resultDiv.textContent = '? Loading users...';
+
+            try {
+                const data = await apiCall('/debug/all-users');
+                
+                resultDiv.className = 'result-box info';
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultDiv.className = 'result-box error';
+                resultDiv.textContent = `? Error: ${error.message}`;
+            }
+        }
+
+        async function fixAdminRole() {
+            if (!confirm('This will add the Admin role to admin@plantsshop.com. Continue?')) {
+                return;
+            }
+
+            const resultDiv = document.getElementById('fixAdminResult');
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result-box';
+            resultDiv.textContent = '? Fixing admin role...';
+
+            try {
+                const data = await apiCall('/debug/fix-admin-role', 'POST');
+                
+                resultDiv.className = 'result-box success';
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+
+                alert('? Admin role fixed! You can now try logging in.');
+            } catch (error) {
+                resultDiv.className = 'result-box error';
+                resultDiv.textContent = `? Error: ${error.message}`;
+            }
+        }
+
+        async function resetAdmin() {
+            if (!confirm('?? WARNING: This will DELETE the existing admin user and create a new one.\n\nAre you sure you want to continue?')) {
+                return;
+            }
+
+            if (!confirm('Are you REALLY sure? This cannot be undone.')) {
+                return;
+            }
+
+            const resultDiv = document.getElementById('resetAdminResult');
+            resultDiv.style.display = 'block';
+            resultDiv.className = 'result-box';
+            resultDiv.textContent = '? Resetting admin user...';
+
+            try {
+                const data = await apiCall('/debug/reset-admin', 'POST');
+                
+                resultDiv.className = 'result-box success';
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+
+                alert('? Admin user reset successfully!\n\nEmail: admin@plantsshop.com\nPassword: Admin123!\n\nYou can now log in.');
+            } catch (error) {
+                resultDiv.className = 'result-box error';
+                resultDiv.textContent = `? Error: ${error.message}`;
+            }
+        }
+
+        // Auto-check on load
+        window.addEventListener('DOMContentLoaded', () => {
+            checkAdmin();
+        });
+    </script>
+</body>
+</html>

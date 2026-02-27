@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 50" width="200" height="50">
+  <g fill="#4A7C59">
+    <path d="M22 8c-2 6-6 12-12 16 8-2 14-8 16-16h2c2 8 8 14 16 16-6-4-10-10-12-16h-2z" opacity="0.8"/>
+    <path d="M18 24c-1 4-4 8-8 10 5-1 9-5 10-10h2c1 5 5 9 10 10-4-2-7-6-8-10h-2z" opacity="0.6"/>
+  </g>
+  <text x="48" y="35" font-family="'Georgia', serif" font-size="28" font-weight="bold" fill="#2D3319" letter-spacing="1">
+    Verdant
+  </text>
+</svg>

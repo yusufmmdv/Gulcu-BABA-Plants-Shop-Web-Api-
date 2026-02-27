@@ -1,0 +1,74 @@
+﻿// Login handler
+async function handleLogin(e) {
+  e.preventDefault();
+
+  const submitBtn = e.target?.querySelector('button[type="submit"]');
+  const originalText = submitBtn?.textContent || 'Sign In';
+
+  const email = document.querySelector('#email')?.value?.trim();
+  const password = document.querySelector('#password')?.value;
+
+  if (!email || !password) {
+    alert('Please enter email and password');
+    return;
+  }
+
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Logging in...';
+  }
+
+  try {
+    console.log('?? Attempting login for:', email);
+    
+    // Use API.login() method from api.js
+    const response = await API.login(email, password);
+
+    console.log('? Login successful!', response);
+
+    // Check if user is admin
+    const userData = API.getUserData();
+    const isAdmin = API.isAdmin();
+
+    console.log('?? User data:', userData);
+    console.log('?? Is Admin:', isAdmin);
+
+    alert('Successfully logged in!');
+
+    // Redirect based on role
+    setTimeout(() => {
+      if (isAdmin) {
+        console.log('? Redirecting to admin dashboard');
+        window.location.href = '/admin/dashboard.html';
+      } else {
+        console.log('? Redirecting to profile');
+        window.location.href = '/profile.html';
+      }
+    }, 500);
+
+  } catch (error) {
+    console.error('? Login error:', error);
+    
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+
+    alert(error.message || 'Login failed. Please try again.');
+  }
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('?? Login page loaded');
+  
+  const loginForm = document.querySelector('#login-form') || 
+                    document.querySelector('form');
+  
+  if (loginForm) {
+    console.log('? Login form found, ID:', loginForm.id);
+    loginForm.addEventListener('submit', handleLogin);
+  } else {
+    console.error('? Login form not found!');
+  }
+});

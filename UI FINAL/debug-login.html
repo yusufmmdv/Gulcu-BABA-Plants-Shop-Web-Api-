@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>?? Debug Login - PlantsShop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #667eea;
+            margin: 20px 0 10px 0;
+            font-size: 18px;
+        }
+        .status {
+            padding: 12px 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        .status.success { background: #d4edda; color: #155724; border-left: 4px solid #28a745; }
+        .status.error { background: #f8d7da; color: #721c24; border-left: 4px solid #dc3545; }
+        .status.info { background: #d1ecf1; color: #0c5460; border-left: 4px solid #17a2b8; }
+        .status.warning { background: #fff3cd; color: #856404; border-left: 4px solid #ffc107; }
+        
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        pre {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-size: 12px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .form-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+        
+        .step {
+            background: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #667eea;
+            margin: 10px 0;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            font-weight: bold;
+            margin: 0 5px;
+        }
+        .badge.success { background: #28a745; color: white; }
+        .badge.error { background: #dc3545; color: white; }
+        .badge.info { background: #17a2b8; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>?? Login Debugger - PlantsShop</h1>
+            <p>This page will help diagnose why login is not working</p>
+        </div>
+
+        <!-- Step 1: Check Scripts -->
+        <div class="card">
+            <h2>?? Step 1: Check JavaScript Files</h2>
+            <div id="scriptCheck"></div>
+            <button onclick="checkScripts()">?? Check Scripts</button>
+        </div>
+
+        <!-- Step 2: Check Backend -->
+        <div class="card">
+            <h2>?? Step 2: Check Backend Connection</h2>
+            <div id="backendCheck"></div>
+            <button onclick="checkBackend()">?? Test Backend</button>
+        </div>
+
+        <!-- Step 3: Test Login -->
+        <div class="card">
+            <h2>?? Step 3: Test Login</h2>
+            <div class="form-group">
+                <label>Email:</label>
+                <input type="email" id="email" value="admin@plantsshop.com">
+            </div>
+            <div class="form-group">
+                <label>Password:</label>
+                <input type="password" id="password" value="Admin123!">
+            </div>
+            <div id="loginResult"></div>
+            <button onclick="testLogin()">?? Test Login</button>
+        </div>
+
+        <!-- Step 4: Check Form -->
+        <div class="card">
+            <h2>?? Step 4: Check Actual Login Form</h2>
+            <div id="formCheck"></div>
+            <button onclick="checkForm()">?? Analyze Login Form</button>
+        </div>
+
+        <!-- Console Log -->
+        <div class="card">
+            <h2>?? Console Log</h2>
+            <div id="console" style="max-height: 300px; overflow-y: auto;"></div>
+            <button onclick="clearConsole()">??? Clear Log</button>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'https://localhost:5001/api';
+        let consoleLog = [];
+
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            consoleLog.push({ timestamp, message, type });
+            updateConsole();
+        }
+
+        function updateConsole() {
+            const consoleDiv = document.getElementById('console');
+            consoleDiv.innerHTML = consoleLog.map(entry => 
+                `<div class="status ${entry.type}">[${entry.timestamp}] ${entry.message}</div>`
+            ).join('');
+            consoleDiv.scrollTop = consoleDiv.scrollHeight;
+        }
+
+        function clearConsole() {
+            consoleLog = [];
+            updateConsole();
+        }
+
+        // Step 1: Check Scripts
+        function checkScripts() {
+            const div = document.getElementById('scriptCheck');
+            let html = '';
+            
+            const scripts = [
+                { name: 'config.js', path: 'js/config.js' },
+                { name: 'api.js', path: 'js/api.js' },
+                { name: 'login.js', path: 'js/login.js' }
+            ];
+
+            html += '<h3>Script Loading Test:</h3>';
+            
+            scripts.forEach(script => {
+                const loaded = Array.from(document.scripts).some(s => s.src.includes(script.path));
+                html += `<div class="status ${loaded ? 'success' : 'error'}">
+                    ${loaded ? '?' : '?'} ${script.name}: ${loaded ? 'Loaded' : 'NOT LOADED'}
+                </div>`;
+            });
+
+            html += '<h3>Global Objects Check:</h3>';
+            html += `<div class="status ${typeof API !== 'undefined' ? 'success' : 'error'}">
+                ${typeof API !== 'undefined' ? '?' : '?'} API object: ${typeof API !== 'undefined' ? 'EXISTS' : 'NOT FOUND'}
+            </div>`;
+            html += `<div class="status ${typeof API !== 'undefined' && typeof API.login === 'function' ? 'success' : 'error'}">
+                ${typeof API !== 'undefined' && typeof API.login === 'function' ? '?' : '?'} API.login(): ${typeof API !== 'undefined' && typeof API.login === 'function' ? 'EXISTS' : 'NOT FOUND'}
+            </div>`;
+
+            div.innerHTML = html;
+            log('Script check completed', 'info');
+        }
+
+        // Step 2: Check Backend
+        async function checkBackend() {
+            const div = document.getElementById('backendCheck');
+            div.innerHTML = '<div class="status info">? Checking backend...</div>';
+            log('Checking backend connection...', 'info');
+
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'OPTIONS'
+                });
+                
+                div.innerHTML = `
+                    <div class="status success">
+                        ? Backend is reachable<br>
+                        Status: ${response.status}<br>
+                        CORS: ${response.headers.get('access-control-allow-origin') || 'Not set'}
+                    </div>
+                `;
+                log('Backend is reachable', 'success');
+            } catch (error) {
+                div.innerHTML = `
+                    <div class="status error">
+                        ? Cannot connect to backend<br>
+                        Error: ${error.message}<br><br>
+                        <strong>Solution:</strong> Start the API:<br>
+                        <div class="code-block">cd src\\PlantsShop.API<br>dotnet run</div>
+                    </div>
+                `;
+                log('Backend connection failed: ' + error.message, 'error');
+            }
+        }
+
+        // Step 3: Test Login
+        async function testLogin() {
+            const div = document.getElementById('loginResult');
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            div.innerHTML = '<div class="status info">? Testing login...</div>';
+            log(`Testing login for ${email}...`, 'info');
+
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    div.innerHTML = `
+                        <div class="status success">
+                            <h3>? Login Successful!</h3>
+                            <p><strong>Email:</strong> ${data.email}</p>
+                            <p><strong>Roles:</strong> ${data.roles ? data.roles.join(', ') : 'None'}</p>
+                            <p><strong>Expires:</strong> ${new Date(data.expireAt).toLocaleString()}</p>
+                            <p><strong>Should redirect to:</strong> ${data.roles && data.roles.includes('Admin') ? '/admin/dashboard.html' : '/profile.html'}</p>
+                            <details>
+                                <summary>Show Token</summary>
+                                <pre>${data.token}</pre>
+                            </details>
+                        </div>
+                    `;
+                    log('Login successful!', 'success');
+                } else {
+                    div.innerHTML = `
+                        <div class="status error">
+                            ? Login Failed<br>
+                            Status: ${response.status}<br>
+                            Error: ${data.error || data.message || 'Unknown error'}
+                        </div>
+                    `;
+                    log('Login failed: ' + (data.error || data.message), 'error');
+                }
+            } catch (error) {
+                div.innerHTML = `
+                    <div class="status error">
+                        ? Request Failed<br>
+                        Error: ${error.message}
+                    </div>
+                `;
+                log('Login request failed: ' + error.message, 'error');
+            }
+        }
+
+        // Step 4: Check Form
+        function checkForm() {
+            const div = document.getElementById('formCheck');
+            let html = '<h3>Looking for login form...</h3>';
+
+            // Try to find the form
+            const form = document.querySelector('#login-form') ||
+                        document.querySelector('form[id*="login"]') ||
+                        document.querySelector('[data-login-form]');
+
+            if (form) {
+                html += '<div class="status success">? Login form found!</div>';
+                html += `<pre>ID: ${form.id || 'None'}\nAction: ${form.action || 'None'}\nMethod: ${form.method || 'GET'}</pre>`;
+                
+                const emailInput = form.querySelector('input[type="email"]');
+                const passwordInput = form.querySelector('input[type="password"]');
+                const submitBtn = form.querySelector('button[type="submit"]');
+
+                html += emailInput ? '<div class="status success">? Email input found</div>' : '<div class="status error">? Email input NOT found</div>';
+                html += passwordInput ? '<div class="status success">? Password input found</div>' : '<div class="status error">? Password input NOT found</div>';
+                html += submitBtn ? '<div class="status success">? Submit button found</div>' : '<div class="status error">? Submit button NOT found</div>';
+            } else {
+                html += '<div class="status error">? Login form NOT found on this page</div>';
+                html += '<p><strong>Note:</strong> This is a debug page, not the actual login page. Open <code>login.html</code> to test the real form.</p>';
+            }
+
+            div.innerHTML = html;
+            log('Form check completed', 'info');
+        }
+
+        // Auto-run checks on load
+        window.addEventListener('load', () => {
+            log('Page loaded', 'info');
+            checkScripts();
+            checkBackend();
+        });
+    </script>
+</body>
+</html>

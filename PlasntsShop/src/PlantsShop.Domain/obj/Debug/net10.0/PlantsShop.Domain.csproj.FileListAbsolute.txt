@@ -22,3 +22,4 @@ C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Domain\obj\Debug
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Domain\obj\Debug\net10.0\refint\PlantsShop.Domain.dll
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Domain\obj\Debug\net10.0\PlantsShop.Domain.pdb
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Domain\obj\Debug\net10.0\ref\PlantsShop.Domain.dll
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Domain\obj\Debug\net10.0\PlantsShop.Domain.sourcelink.json
