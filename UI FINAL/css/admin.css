@@ -21,7 +21,7 @@
   --input: #d5e0d7;
   --destructive: #e53e3e;
   --destructive-light: rgba(229, 62, 62, 0.1);
-  --sidebar-bg: #3a8f5c;
+  --sidebar-bg: #1e5a36;
   --sidebar-fg: #ffffff;
   --sidebar-accent: #2f7a4c;
   --sidebar-border: #4a9e6c;
@@ -444,7 +444,9 @@ img {
 
 @media (min-width: 1024px) {
   .sidebar {
-    position: static;
+    position: sticky;
+    top: 0;
+    height: 100vh;
     transform: none;
     flex-shrink: 0;
   }
@@ -482,12 +484,17 @@ img {
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 0.5rem;
-  background-color: rgba(255,255,255,0.2);
+  background-color: transparent;
+  background-image: url("../assets/images/GULCU%20BABAA%20green.jpg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 .sidebar-logo-icon svg {
   width: 1.25rem;
   height: 1.25rem;
+  display: none;
 }
 
 .sidebar-logo span {
@@ -521,6 +528,8 @@ img {
 .sidebar-nav {
   flex: 1;
   padding: 1rem 0.75rem 0;
+  overflow-y: auto;
+  min-height: 0;
 }
 
 .sidebar-nav ul {

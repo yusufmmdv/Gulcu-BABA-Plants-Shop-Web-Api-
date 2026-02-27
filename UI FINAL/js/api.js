@@ -27,7 +27,17 @@ const API = {
     },
 
     isAuthenticated() {
-        return !!this.getToken();
+        const token = this.getToken();
+        if (!token) return false;
+
+        const userData = this.getUserData();
+        if (userData && userData.expireAt) {
+            if (new Date(userData.expireAt) < new Date()) {
+                this.clearAuth();
+                return false;
+            }
+        }
+        return true;
     },
 
     isAdmin() {
@@ -61,13 +71,25 @@ const API = {
                 throw new Error('Unauthorized - please login');
             }
 
-            const data = await response.json();
+            // 204 No Content and other empty responses — skip json parsing
+            const contentLength = response.headers.get('content-length');
+            const contentType = response.headers.get('content-type') || '';
+            const hasBody = response.status !== 204
+                && response.status !== 205
+                && contentLength !== '0'
+                && contentType.includes('application/json');
 
             if (!response.ok) {
-                throw new Error(data.error || data.message || `Request failed with status ${response.status}`);
+                if (hasBody) {
+                    const errData = await response.json();
+                    throw new Error(errData.error || errData.message || `Request failed with status ${response.status}`);
+                }
+                throw new Error(`Request failed with status ${response.status}`);
             }
 
-            return data;
+            if (!hasBody) return null;
+
+            return await response.json();
         } catch (error) {
             console.error('API Request Error:', error);
             throw error;
@@ -181,21 +203,21 @@ const API = {
     },
 
     async addToCart(productId, quantity = 1) {
-        return await this.request('/cart/items', {
+        return await this.request('/cart/add', {
             method: 'POST',
             body: JSON.stringify({ productId, quantity })
         });
     },
 
     async updateCartItem(cartItemId, quantity) {
-        return await this.request(`/cart/items/${cartItemId}`, {
+        return await this.request('/cart/update', {
             method: 'PUT',
-            body: JSON.stringify({ quantity })
+            body: JSON.stringify({ productId: cartItemId, quantity })
         });
     },
 
     async removeFromCart(cartItemId) {
-        return await this.request(`/cart/items/${cartItemId}`, {
+        return await this.request(`/cart/remove/${cartItemId}`, {
             method: 'DELETE'
         });
     },
@@ -208,27 +230,27 @@ const API = {
 
     // ORDERS
     async getOrders() {
-        return await this.request('/orders');
+        return await this.request('/orders/all');
     },
 
     async getUserOrders() {
-        return await this.request('/orders/user');
+        return await this.request('/orders');
     },
 
     async getOrder(id) {
         return await this.request(`/orders/${id}`);
     },
 
-    async createOrder(shippingAddress, phoneNumber) {
+    async createOrder(shippingAddress, contactPhone) {
         return await this.request('/orders', {
             method: 'POST',
-            body: JSON.stringify({ shippingAddress, phoneNumber })
+            body: JSON.stringify({ shippingAddress, contactPhone })
         });
     },
 
     async updateOrderStatus(id, status) {
         return await this.request(`/orders/${id}/status`, {
-            method: 'PUT',
+            method: 'PATCH',
             body: JSON.stringify({ status })
         });
     },
@@ -243,10 +265,8 @@ const API = {
                 name: item.productName,
                 description: item.productDescription,
                 price: item.productPrice,
-                image: item.productImageUrl || '/assets/images/placeholder.jpg',
-                imageUrl: item.productImageUrl || '/assets/images/placeholder.jpg',
+                imageUrl: item.productImageUrl || null,
                 category: item.categoryName,
-                rating: 4.5,
                 isAvailable: item.isAvailable
             }));
         }
@@ -284,14 +304,14 @@ const API = {
     },
 
     async markMessageAsRead(id) {
-        return await this.request(`/contact/${id}/read`, {
-            method: 'PUT'
+        return await this.request(`/contact/${id}/mark-read`, {
+            method: 'PATCH'
         });
     },
 
     // BLOG
     async getBlogs() {
-        return await this.request('/blog');
+        return await this.request('/blog/published');
     },
 
     async getBlog(id) {
@@ -316,6 +336,35 @@ const API = {
         return await this.request(`/blog/${id}`, {
             method: 'DELETE'
         });
+    },
+
+    // UPLOAD
+    async uploadImage(file) {
+        const formData = new FormData();
+        formData.append('file', file);
+
+        const token = this.getToken();
+        const headers = {};
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+
+        const response = await fetch(`${API_CONFIG.baseURL}/upload`, {
+            method: 'POST',
+            headers,
+            body: formData
+        });
+
+        if (response.status === 401) {
+            this.clearAuth();
+            window.location.href = 'login.html';
+            throw new Error('Unauthorized - please login');
+        }
+
+        if (!response.ok) {
+            const err = await response.json().catch(() => ({}));
+            throw new Error(err.error || `Upload failed (${response.status})`);
+        }
+
+        return await response.json(); // { url: '...' }
     },
 
     // PROFILE

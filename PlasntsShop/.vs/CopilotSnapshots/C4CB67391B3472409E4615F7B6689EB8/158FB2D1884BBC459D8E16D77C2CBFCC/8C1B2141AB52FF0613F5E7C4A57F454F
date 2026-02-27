@@ -1,0 +1,240 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your Verdant account. View orders, edit profile, and access your wishlist.">
+  <title>My Profile - Verdant</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="profile">
+
+  <!-- Header -->
+  <header class="header" role="banner">
+    <div class="container header-inner">
+      <div class="header-logo">
+        <a href="index.html" aria-label="Verdant Home">
+          <img src="assets/images/GULCU BABAA green.jpg" alt="Gulcu baba" width="360" height="88">
+        </a>
+      </div>
+      <nav class="header-nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="products.html">All Products</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-icon search-btn" aria-label="Open search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <a href="wishlist.html" class="btn-icon" aria-label="Wishlist">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </a>
+        <a href="cart.html" class="btn-icon" aria-label="Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </a>
+        <a href="login.html" class="btn-icon" aria-label="Account">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <button class="mobile-toggle" aria-label="Toggle menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search Modal -->
+  <div class="search-overlay" role="dialog" aria-label="Search">
+    <div class="search-modal">
+      <div class="search-modal-header">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search for plants..." aria-label="Search">
+        <button class="search-modal-close" aria-label="Close search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="search-results">
+        <p>Popular Searches</p>
+        <a href="product.html" class="search-result-item">
+          <img src="assets/images/plant-1.jpg" alt="Fiddle Leaf Fig">
+          <div><span>Fiddle Leaf Fig</span><small>$45.00</small></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="container">
+      <h1 data-banner-title>My Account</h1>
+      <p data-banner-subtitle>Manage your profile, orders, and preferences</p>
+    </div>
+  </section>
+
+  <!-- Profile Content -->
+  <section class="profile-page">
+    <div class="container profile-layout">
+      <!-- Sidebar -->
+      <aside class="profile-sidebar">
+        <div class="profile-card">
+          <div class="profile-avatar" data-profile-avatar>SG</div>
+          <h3 data-profile-name>Sarah Green</h3>
+          <p data-profile-email>sarah@example.com</p>
+          <nav class="profile-nav" aria-label="Profile navigation">
+            <span class="active" style="display:flex; align-items:center; gap:8px; cursor:default;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Profile Info
+            </span>
+            <span style="display:flex; align-items:center; gap:8px; cursor:default;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+              Order History
+            </span>
+            <a href="wishlist.html">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              My Wishlist
+            </a>
+            <button data-logout-btn class="btn-logout" style="background:none; border:none; padding:0; color:inherit; cursor:pointer; display:flex; align-items:center; gap:8px; font-size:inherit; font-family:inherit;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Logout
+            </button>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="profile-main">
+        <!-- Personal Info -->
+        <div class="profile-section">
+          <h2>Personal Information</h2>
+          <div style="margin-bottom:16px;">
+            <button type="button" data-edit-profile-btn class="btn btn-secondary">Profili Redaktə Et</button>
+          </div>
+          <form aria-label="Profile information" style="display:none;">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="profile-first">First Name</label>
+                <input type="text" id="profile-first" placeholder="First name">
+              </div>
+              <div class="form-group">
+                <label for="profile-last">Last Name</label>
+                <input type="text" id="profile-last" placeholder="Last name">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="profile-email">Email Address</label>
+              <input type="email" id="profile-email" placeholder="Email" readonly style="opacity:0.7;cursor:not-allowed;">
+            </div>
+            <div class="form-group">
+              <label for="profile-phone">Phone Number</label>
+              <input type="tel" id="profile-phone" placeholder="Phone number">
+            </div>
+            <div class="form-group">
+              <label for="profile-address">Address</label>
+              <input type="text" id="profile-address" placeholder="Shipping address">
+            </div>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+          </form>
+        </div>
+
+        <!-- Order History -->
+        <div class="profile-section">
+          <h2>Order History</h2>
+          <div data-orders-list>
+          <div class="order-row">
+            <div>
+              <strong>#VRD-2847</strong>
+              <div style="font-size:0.85rem; color:var(--color-text-muted);">Jan 10, 2026 &middot; 3 items</div>
+            </div>
+            <div style="font-weight:600;">$127.00</div>
+            <span class="order-status delivered">Delivered</span>
+          </div>
+          <div class="order-row">
+            <div>
+              <strong>#VRD-2831</strong>
+              <div style="font-size:0.85rem; color:var(--color-text-muted);">Dec 28, 2025 &middot; 2 items</div>
+            </div>
+            <div style="font-weight:600;">$86.00</div>
+            <span class="order-status shipped">Shipped</span>
+          </div>
+          <div class="order-row">
+            <div>
+              <strong>#VRD-2819</strong>
+              <div style="font-size:0.85rem; color:var(--color-text-muted);">Dec 15, 2025 &middot; 1 item</div>
+            </div>
+            <div style="font-weight:600;">$45.00</div>
+            <span class="order-status delivered">Delivered</span>
+          </div>
+          <div class="order-row">
+            <div>
+              <strong>#VRD-2805</strong>
+              <div style="font-size:0.85rem; color:var(--color-text-muted);">Nov 30, 2025 &middot; 4 items</div>
+            </div>
+            <div style="font-weight:600;">$194.00</div>
+            <span class="order-status delivered">Delivered</span>
+          </div>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="profile-section">
+          <h2>Quick Links</h2>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="wishlist.html" class="btn btn-secondary">My Wishlist (3)</a>
+            <a href="cart.html" class="btn btn-secondary">My Cart (4)</a>
+            <a href="products.html" class="btn btn-ghost">Browse Plants</a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/images/logo.svg" alt="Gulcu baba" class="footer-logo" width="140" height="32">
+          <p>We believe every space deserves a touch of nature.</p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="products.html">All Plants</a></li>
+            <li><a href="products.html">Tropical</a></li>
+            <li><a href="products.html">Succulents</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="#">About Us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Account</h4>
+          <ul>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="profile.html">My Profile</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>2026 Gulcu baba. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53A4.48 4.48 0 0 0 22.43.36a9 9 0 0 1-2.83 1.08A4.48 4.48 0 0 0 12 4.48v1A10.66 10.66 0 0 1 3 3s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/profile.js"></script>
+  <script src="js/auth-navigation.js"></script>
+</body>
+</html>
+
+
+

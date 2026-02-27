@@ -13,5 +13,14 @@
         // ✅ Добавляем CategoryId
         public int CategoryId { get; set; }
         public string? CategoryName { get; set; }
+
+        // Plant Care Guide
+        public string? CareLight { get; set; }
+        public string? CareWater { get; set; }
+        public string? CareTemperature { get; set; }
+        public string? CareDifficulty { get; set; }
+
+        // Size: Small | Medium | Large
+        public string? Size { get; set; }
     }
 }

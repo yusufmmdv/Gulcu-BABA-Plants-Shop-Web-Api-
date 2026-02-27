@@ -1,150 +1,194 @@
 // Orders Management Page Logic
-let currentPage = 1;
-let totalPages = 1;
-const itemsPerPage = 10;
-let currentFilter = null;
+let ordersCurrentPage = 1;
+let ordersTotalPages = 1;
+const ordersPageSize = 10;
+let ordersStatusFilter = '';
 
-document.addEventListener('DOMContentLoaded', function() {
+const ORDER_STATUS_NAMES = ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled'];
+
+function getOrderStatusName(val) {
+  if (typeof val === 'number') return ORDER_STATUS_NAMES[val] || 'Unknown';
+  return val || 'Unknown';
+}
+
+function getOrderStatusBadge(val) {
+  const name = getOrderStatusName(val).toLowerCase();
+  const map = { pending: 'badge-pending', processing: 'badge-processing', shipped: 'badge-shipped', delivered: 'badge-delivered', cancelled: 'badge-cancelled' };
+  return map[name] || 'badge-pending';
+}
+
+function formatDate(dateString) {
+  if (!dateString) return '—';
+  return new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
   initAdminPage();
-  loadOrders();
-  setupEventListeners();
-});
 
-// Setup event listeners
-function setupEventListeners() {
-  // Search functionality
-  const searchInput = document.querySelector('.search-box input');
-  if (searchInput) {
-    searchInput.addEventListener('input', debounce(handleSearch, 500));
-  }
-  
-  // Status filter buttons (if you add them)
-  document.querySelectorAll('[data-status-filter]').forEach(btn => {
-    btn.addEventListener('click', function() {
-      currentFilter = this.dataset.statusFilter;
-      currentPage = 1;
+  // Filter tabs
+  document.querySelectorAll('.filter-tab').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const txt = this.textContent.trim();
+      ordersStatusFilter = txt === 'All Orders' ? '' : txt;
+      ordersCurrentPage = 1;
       loadOrders();
     });
   });
-  
-  // Pagination
-  const prevBtn = document.querySelector('.pagination button:first-child');
-  const nextBtn = document.querySelector('.pagination button:last-child');
-  
-  if (prevBtn) prevBtn.addEventListener('click', () => changePage(-1));
-  if (nextBtn) nextBtn.addEventListener('click', () => changePage(1));
-}
 
-// Load orders from API
+  // Search
+  const searchInput = document.querySelector('.search-box input');
+  if (searchInput) {
+    searchInput.addEventListener('input', debounce(function () {
+      ordersCurrentPage = 1;
+      loadOrders();
+    }, 400));
+  }
+
+  loadOrders();
+});
+
 async function loadOrders() {
-  try {
-    showLoading('orders-table-body');
-    
-    const response = await adminGetOrders(currentPage, itemsPerPage, currentFilter);
-    const orders = response.data || response;
-    totalPages = response.totalPages || 1;
-    
-    renderOrders(orders);
-    updatePaginationButtons();
-  } catch (error) {
-    showError('Failed to load orders: ' + error.message, 'orders-table-body');
-  }
-}
-
-// Render orders table
-function renderOrders(orders) {
-  const tbody = document.querySelector('tbody');
+  const tbody = document.getElementById('orders-table-body');
   if (!tbody) return;
-  
-  if (!orders || orders.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center">No orders found</td></tr>';
-    return;
-  }
-  
-  tbody.innerHTML = orders.map(order => `
-    <tr data-order-id="${order.id}">
-      <td class="td-bold">#${order.id}</td>
-      <td>${order.customerName || 'Unknown'}</td>
-      <td class="hide-md">${formatDate(order.createdAt)}</td>
-      <td>${formatCurrency(order.total)}</td>
-      <td>
-        <select class="status-select" onchange="updateOrderStatus(${order.id}, this.value)">
-          <option value="pending" ${order.status === 'pending' ? 'selected' : ''}>Pending</option>
-          <option value="processing" ${order.status === 'processing' ? 'selected' : ''}>Processing</option>
-          <option value="shipped" ${order.status === 'shipped' ? 'selected' : ''}>Shipped</option>
-          <option value="delivered" ${order.status === 'delivered' ? 'selected' : ''}>Delivered</option>
-          <option value="cancelled" ${order.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
-        </select>
-      </td>
-      <td class="td-actions">
-        <button class="btn-icon" onclick="viewOrder(${order.id})" aria-label="View">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-        </button>
-        <button class="btn-icon" onclick="deleteOrder(${order.id})" aria-label="Delete">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
-        </button>
-      </td>
-    </tr>
-  `).join('');
-}
+  tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:20px">Loading...</td></tr>';
 
-// Update order status
-async function updateOrderStatus(orderId, newStatus) {
   try {
-    await adminUpdateOrderStatus(orderId, newStatus);
-    showSuccess('Order status updated successfully');
-  } catch (error) {
-    showError('Failed to update order status: ' + error.message);
-    loadOrders(); // Reload to reset the select
+    const searchInput = document.querySelector('.search-box input');
+    const searchVal = searchInput ? searchInput.value.trim() : '';
+    const filters = {};
+    if (searchVal) filters.search = searchVal;
+    if (ordersStatusFilter) filters.status = ordersStatusFilter;
+
+    const result = await adminGetOrders(ordersCurrentPage, ordersPageSize, filters);
+    const orders = result.data || [];
+    ordersTotalPages = result.totalPages || 1;
+
+    updateOrdersPagination(result.totalCount || orders.length);
+
+    if (orders.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:20px;color:var(--muted-fg)">No orders found</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = orders.map(o => {
+      const statusName = o.statusName || getOrderStatusName(o.status);
+      const badgeClass = getOrderStatusBadge(o.status !== undefined ? o.status : statusName);
+      return `
+        <tr>
+          <td class="td-bold">#${o.id}</td>
+          <td>${o.customerEmail || o.userEmail || o.userId || '—'}</td>
+          <td class="hide-md td-muted">${formatDate(o.createdAt)}</td>
+          <td class="hide-sm td-muted">${(o.items || []).length || '—'}</td>
+          <td class="td-bold">$${parseFloat(o.totalAmount || 0).toFixed(2)}</td>
+          <td class="hide-sm"><span class="payment-paid">Paid</span></td>
+          <td>
+            <select class="form-select" style="height:2rem;font-size:0.75rem;" onchange="updateOrderStatus(${o.id}, this.value)">
+              ${ORDER_STATUS_NAMES.map((s, i) => `<option value="${i}" ${(typeof o.status === 'number' ? o.status : i) === i && statusName === s ? 'selected' : ''} ${statusName === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </td>
+          <td style="text-align:right">
+            <div class="actions-row">
+              <button class="btn-icon" title="View" onclick="viewOrderDetails(${o.id})">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:20px;color:var(--destructive)">Error: ${e.message}</td></tr>`;
   }
 }
 
-// View order details
-function viewOrder(orderId) {
-  // You can implement a modal or redirect to order details page
-  alert('View order details for Order #' + orderId);
-  // window.location.href = `order-details.html?id=${orderId}`;
-}
-
-// Delete order
-async function deleteOrder(orderId) {
-  if (!confirmDelete('Order #' + orderId)) return;
-  
-  try {
-    await adminDeleteOrder(orderId);
-    showSuccess('Order deleted successfully');
-    loadOrders();
-  } catch (error) {
-    showError('Failed to delete order: ' + error.message);
+function updateOrdersPagination(total) {
+  let bar = document.getElementById('orders-page-bar');
+  if (!bar) {
+    const card = document.querySelector('.card');
+    if (card) {
+      bar = document.createElement('div');
+      bar.id = 'orders-page-bar';
+      bar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;border-top:1px solid var(--border);font-size:0.875rem;color:var(--muted-fg);';
+      bar.innerHTML = `
+        <span id="orders-page-info"></span>
+        <div style="display:flex;gap:0.5rem;">
+          <button id="orders-prev-btn" class="btn btn-sm" style="background:var(--card);border:1px solid var(--border);" onclick="changeOrdersPage(-1)">Previous</button>
+          <button id="orders-next-btn" class="btn btn-sm" style="background:var(--card);border:1px solid var(--border);" onclick="changeOrdersPage(1)">Next</button>
+        </div>
+      `;
+      card.appendChild(bar);
+    }
   }
+  const info = document.getElementById('orders-page-info');
+  if (info) info.textContent = `Page ${ordersCurrentPage} of ${ordersTotalPages} (${total} total)`;
+  const prev = document.getElementById('orders-prev-btn');
+  const next = document.getElementById('orders-next-btn');
+  if (prev) prev.disabled = ordersCurrentPage <= 1;
+  if (next) next.disabled = ordersCurrentPage >= ordersTotalPages;
 }
 
-// Handle search
-function handleSearch(event) {
-  const query = event.target.value;
-  loadOrders({ search: query });
-}
-
-// Change page
-function changePage(direction) {
-  const newPage = currentPage + direction;
-  if (newPage < 1 || newPage > totalPages) return;
-  
-  currentPage = newPage;
+function changeOrdersPage(dir) {
+  const next = ordersCurrentPage + dir;
+  if (next < 1 || next > ordersTotalPages) return;
+  ordersCurrentPage = next;
   loadOrders();
 }
 
-// Update pagination buttons
-function updatePaginationButtons() {
-  const prevBtn = document.querySelector('.pagination button:first-child');
-  const nextBtn = document.querySelector('.pagination button:last-child');
-  const pageNums = document.querySelectorAll('.pagination-num');
-  
-  if (prevBtn) prevBtn.disabled = currentPage === 1;
-  if (nextBtn) nextBtn.disabled = currentPage === totalPages;
-  
-  pageNums.forEach((btn, index) => {
-    btn.textContent = index + 1;
-    btn.classList.toggle('active', index + 1 === currentPage);
-  });
+async function updateOrderStatus(orderId, statusValue) {
+  try {
+    await adminUpdateOrderStatus(orderId, parseInt(statusValue));
+    showSuccess('Order status updated');
+    loadOrders();
+  } catch (e) {
+    alert('Failed to update status: ' + e.message);
+    loadOrders();
+  }
+}
+
+async function viewOrderDetails(orderId) {
+  try {
+    const order = await adminGetOrder(orderId);
+    const existing = document.getElementById('order-detail-modal');
+    if (existing) existing.remove();
+
+    const modal = document.createElement('div');
+    modal.id = 'order-detail-modal';
+    modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:9999;';
+    modal.innerHTML = `
+      <div style="background:var(--card);border-radius:var(--radius);padding:1.5rem;width:90%;max-width:540px;max-height:85vh;overflow-y:auto;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+          <h2 style="font-size:1.125rem;font-weight:600;">Order #${order.id}</h2>
+          <button onclick="document.getElementById('order-detail-modal').remove()" class="btn-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <p style="font-size:0.875rem;color:var(--muted-fg);margin-bottom:0.5rem;"><strong>Status:</strong> ${order.statusName || getOrderStatusName(order.status)}</p>
+        <p style="font-size:0.875rem;color:var(--muted-fg);margin-bottom:0.5rem;"><strong>Date:</strong> ${formatDate(order.createdAt)}</p>
+        <p style="font-size:0.875rem;color:var(--muted-fg);margin-bottom:0.5rem;"><strong>Shipping:</strong> ${order.shippingAddress || '—'}</p>
+        <p style="font-size:0.875rem;color:var(--muted-fg);margin-bottom:1rem;"><strong>Phone:</strong> ${order.phoneNumber || '—'}</p>
+        <div style="border-top:1px solid var(--border);padding-top:1rem;">
+          <h3 style="font-size:0.875rem;font-weight:600;margin-bottom:0.75rem;">Items</h3>
+          ${(order.items || []).map(item => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0;border-bottom:1px solid var(--border);">
+              <div>
+                <div style="font-size:0.875rem;font-weight:500;">${item.productName || item.name || '—'}</div>
+                <div style="font-size:0.75rem;color:var(--muted-fg);">Qty: ${item.quantity}</div>
+              </div>
+              <div style="font-size:0.875rem;font-weight:600;">$${((item.priceAtOrder || item.price || 0) * item.quantity).toFixed(2)}</div>
+            </div>
+          `).join('')}
+          <div style="display:flex;justify-content:space-between;margin-top:1rem;font-weight:600;">
+            <span>Total</span>
+            <span>$${parseFloat(order.totalAmount || 0).toFixed(2)}</span>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function(e) { if (e.target === modal) modal.remove(); });
+  } catch (e) {
+    alert('Failed to load order: ' + e.message);
+  }
 }

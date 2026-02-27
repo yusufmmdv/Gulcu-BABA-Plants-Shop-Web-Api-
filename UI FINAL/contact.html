@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 
-<body>
+<body data-page="contact">
 
   <!-- Header -->
   <header class="header" role="banner">
@@ -87,8 +87,9 @@
       <div class="contact-layout">
         <!-- Contact Info -->
         <div class="contact-info">
-          <h1>Get in Touch</h1>
-          <p>Have a question about plant care, your order, or just want to say hello? We'd love to hear from you. Our team of plant enthusiasts is here to help.</p>
+
+          <h1 data-banner-title>Get in Touch</h1>
+          <p data-banner-subtitle>Have a question about plant care, your order, or just want to say hello? We'd love to hear from you. Our team of plant enthusiasts is here to help.</p>
 
           <div class="contact-details">
             <div class="contact-detail-item">
@@ -98,7 +99,7 @@
               </svg>
               <div>
                 <h4>Visit Our Nursery</h4>
-                <p>123 Botanical Lane<br>Portland, OR 97205</p>
+                <p data-contact-address>123 Botanical Lane, Portland, OR 97205</p>
               </div>
             </div>
             <div class="contact-detail-item">
@@ -108,7 +109,7 @@
               </svg>
               <div>
                 <h4>Email Us</h4>
-                <p>hello@verdant.com<br>support@verdant.com</p>
+                <p><span data-contact-email1>hello@verdant.com</span><br><span data-contact-email2>support@verdant.com</span></p>
               </div>
             </div>
             <div class="contact-detail-item">
@@ -117,7 +118,7 @@
               </svg>
               <div>
                 <h4>Call Us</h4>
-                <p>(503) 555-0142<br>Mon - Fri, 9am - 6pm PST</p>
+                <p data-contact-phone>(503) 555-0142<br>Mon - Fri, 9am - 6pm PST</p>
               </div>
             </div>
             <div class="contact-detail-item">
@@ -127,7 +128,7 @@
               </svg>
               <div>
                 <h4>Business Hours</h4>
-                <p>Monday - Saturday: 9am - 6pm<br>Sunday: 10am - 4pm</p>
+                <p data-contact-hours>Monday - Saturday: 9am - 6pm<br>Sunday: 10am - 4pm</p>
               </div>
             </div>
           </div>
@@ -185,7 +186,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="assets/images/logo.svg" alt="Verdant" class="footer-logo" width="140" height="32">
+          <img src="assets/images/logo.svg" alt="Gulcu baba" class="footer-logo" width="140" height="32">
           <p>We believe every space deserves a touch of nature. Our plants are carefully selected and nurtured to bring life and beauty into your home.</p>
         </div>
         <div>
@@ -220,7 +221,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>2026 Verdant. All rights reserved.</p>
+        <p>2026 Gulcu baba. All rights reserved.</p>
         <div class="footer-social">
           <a href="#" aria-label="Instagram">
             <svg viewBox="0 0 24 24">
@@ -243,10 +244,11 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
   <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
   <script src="js/contact.js"></script>
   <script src="js/auth-navigation.js"></script>
+  <script src="js/site-settings.js"></script>
 </body>
 
 </html>

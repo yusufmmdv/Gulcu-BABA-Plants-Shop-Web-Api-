@@ -7,26 +7,50 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
-  loadProfile();
+  await loadProfile();
   await loadOrders();
   setupEventListeners();
 });
 
-function loadProfile() {
-  const userData = API.getUserData();
-  if (!userData) return;
+async function loadProfile() {
+  try {
+    const profile = await API.getProfile();
+    renderProfile(profile);
+  } catch (error) {
+    const userData = API.getUserData();
+    if (!userData) return;
+    const profileName = document.querySelector('[data-profile-name]');
+    const profileEmail = document.querySelector('[data-profile-email]');
+    if (profileName) profileName.textContent = userData.email || 'User';
+    if (profileEmail) profileEmail.textContent = userData.email || '';
+  }
+}
+
+function renderProfile(profile) {
+  const fullName = [profile.firstName, profile.lastName].filter(Boolean).join(' ') || profile.email;
 
   const profileName = document.querySelector('[data-profile-name]');
   const profileEmail = document.querySelector('[data-profile-email]');
-  const profileAvatar = document.querySelector('.profile-avatar');
+  const profileAvatar = document.querySelector('[data-profile-avatar], .profile-avatar');
 
-  if (profileName) profileName.textContent = userData.name || userData.email || 'User';
-  if (profileEmail) profileEmail.textContent = userData.email || '';
+  if (profileName) profileName.textContent = fullName;
+  if (profileEmail) profileEmail.textContent = profile.email;
   if (profileAvatar) {
-    const initial = (userData.name || userData.email || 'U').charAt(0).toUpperCase();
-    profileAvatar.textContent = initial;
-    profileAvatar.style.backgroundColor = generateColorFromEmail(userData.email || '');
+    profileAvatar.textContent = fullName.charAt(0).toUpperCase();
+    profileAvatar.style.backgroundColor = generateColorFromEmail(profile.email);
   }
+
+  const firstInput = document.getElementById('profile-first');
+  const lastInput  = document.getElementById('profile-last');
+  const emailInput = document.getElementById('profile-email');
+  const phoneInput = document.getElementById('profile-phone');
+  const addrInput  = document.getElementById('profile-address');
+
+  if (firstInput) firstInput.value = profile.firstName || '';
+  if (lastInput)  lastInput.value  = profile.lastName  || '';
+  if (emailInput) emailInput.value = profile.email     || '';
+  if (phoneInput) phoneInput.value = profile.phoneNumber || '';
+  if (addrInput)  addrInput.value  = profile.address   || '';
 }
 
 async function loadOrders() {
@@ -48,20 +72,25 @@ function displayOrders(orders) {
     return;
   }
 
-  ordersContainer.innerHTML = orders.map(order => `
+  const STATUS_NAMES = ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled'];
+
+  ordersContainer.innerHTML = orders.map(order => {
+    const statusStr = typeof order.status === 'string' ? order.status : (STATUS_NAMES[order.status] || 'Pending');
+    const dateVal = order.orderDate || order.createdAt;
+    return `
     <div class="order-card">
       <div class="order-header">
         <span>Order #${order.id}</span>
-        <span class="order-status status-${(order.status || '').toLowerCase()}">${order.status || 'Pending'}</span>
+        <span class="order-status status-${statusStr.toLowerCase()}">${statusStr}</span>
       </div>
       <div class="order-details">
-        <p><strong>Date:</strong> ${order.createdAt ? new Date(order.createdAt).toLocaleDateString() : 'N/A'}</p>
+        <p><strong>Date:</strong> ${dateVal ? new Date(dateVal).toLocaleDateString() : 'N/A'}</p>
         <p><strong>Total:</strong> $${order.totalAmount != null ? order.totalAmount.toFixed(2) : '0.00'}</p>
         <p><strong>Address:</strong> ${order.shippingAddress || 'N/A'}</p>
       </div>
       <button class="btn btn-small" onclick="viewOrderDetails('${order.id}')">View Details</button>
     </div>
-  `).join('');
+  `}).join('');
 }
 
 async function viewOrderDetails(orderId) {
@@ -77,6 +106,9 @@ function showOrderModal(order) {
   const existing = document.querySelector('.modal');
   if (existing) existing.remove();
 
+  const STATUS_NAMES = ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled'];
+  const statusStr = typeof order.status === 'string' ? order.status : (STATUS_NAMES[order.status] || 'Pending');
+
   const modal = document.createElement('div');
   modal.className = 'modal';
   modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:9999;';
@@ -90,13 +122,13 @@ function showOrderModal(order) {
             <img src="${item.productImageUrl || item.image || 'assets/images/plant-1.jpg'}" alt="${item.productName || item.name}" style="width:60px;height:60px;object-fit:cover;border-radius:4px;">
             <div>
               <strong>${item.productName || item.name}</strong>
-              <p>Qty: ${item.quantity} | $${((item.price || item.priceAtOrder || 0) * item.quantity).toFixed(2)}</p>
+              <p>Qty: ${item.quantity} | $${((item.unitPrice || item.price || 0) * item.quantity).toFixed(2)}</p>
             </div>
           </div>
         `).join('')}
       </div>
       <p><strong>Total:</strong> $${order.totalAmount != null ? order.totalAmount.toFixed(2) : '0.00'}</p>
-      <p><strong>Status:</strong> ${order.status}</p>
+      <p><strong>Status:</strong> ${statusStr}</p>
     </div>
   `;
   document.body.appendChild(modal);
@@ -104,12 +136,51 @@ function showOrderModal(order) {
 }
 
 function setupEventListeners() {
+  // Logout
   const logoutBtn = document.querySelector('[data-logout-btn]');
   if (logoutBtn) {
     logoutBtn.addEventListener('click', (e) => {
       e.preventDefault();
       API.clearAuth();
       window.location.href = 'login.html';
+    });
+  }
+
+  // Toggle edit form visibility
+  const editBtn = document.querySelector('[data-edit-profile-btn]');
+  const profileForm = document.querySelector('.profile-section form');
+  if (editBtn && profileForm) {
+    editBtn.addEventListener('click', () => {
+      const isHidden = profileForm.style.display === 'none' || profileForm.style.display === '';
+      profileForm.style.display = isHidden ? 'block' : 'none';
+      editBtn.textContent = isHidden ? 'Cancel' : 'Profili Redaktə Et';
+    });
+  }
+
+  // Save profile
+  if (profileForm) {
+    profileForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const saveBtn = profileForm.querySelector('[type="submit"]');
+
+      const email    = (document.getElementById('profile-email')?.value || '').trim();
+      const firstName = (document.getElementById('profile-first')?.value || '').trim();
+      const lastName  = (document.getElementById('profile-last')?.value  || '').trim();
+      const phone     = (document.getElementById('profile-phone')?.value || '').trim();
+      const address   = (document.getElementById('profile-address')?.value || '').trim();
+
+      try {
+        if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Saving...'; }
+        const updated = await API.updateProfile({ email, firstName, lastName, phoneNumber: phone, address });
+        renderProfile(updated);
+        profileForm.style.display = 'none';
+        if (editBtn) editBtn.textContent = 'Profili Redaktə Et';
+        API.showNotification('Profile updated successfully!', 'success');
+      } catch (err) {
+        API.handleAPIError(err);
+      } finally {
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Save Changes'; }
+      }
     });
   }
 }

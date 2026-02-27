@@ -39,8 +39,22 @@ namespace PlantsShop.Infrastructure.Repositories
 
         public async Task UpdateAsync(Product product)
         {
-            product.UpdatedAt = DateTime.UtcNow;
-            _context.Products.Update(product);
+            var existing = await _context.Products.FindAsync(product.Id);
+            if (existing == null) return;
+
+            existing.Name = product.Name;
+            existing.Description = product.Description;
+            existing.Price = product.Price;
+            existing.ImageUrl = product.ImageUrl;
+            existing.Stock = product.Stock;
+            existing.IsActive = product.IsActive;
+            existing.CategoryId = product.CategoryId;
+            existing.CareLight = product.CareLight;
+            existing.CareWater = product.CareWater;
+            existing.CareTemperature = product.CareTemperature;
+            existing.CareDifficulty = product.CareDifficulty;
+            existing.UpdatedAt = DateTime.UtcNow;
+
             await _context.SaveChangesAsync();
         }
 

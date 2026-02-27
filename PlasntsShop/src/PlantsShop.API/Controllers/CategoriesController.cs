@@ -38,10 +38,11 @@ namespace PlantsShop.API.Controllers
             return Ok(created);
         }
 
-        [HttpPut]
+        [HttpPut("{id}")]
         [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> Update(CategoryDto dto)
+        public async Task<IActionResult> Update(int id, CategoryDto dto)
         {
+            dto.Id = id;
             await _service.UpdateAsync(dto);
             return NoContent();
         }
@@ -50,8 +51,15 @@ namespace PlantsShop.API.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
-            await _service.DeleteAsync(id);
-            return NoContent();
+            try
+            {
+                await _service.DeleteAsync(id);
+                return NoContent();
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { error = ex.Message });
+            }
         }
     }
 }

@@ -239,11 +239,9 @@ C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\ne
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\net10.0\compressed\yfc7ypekbg-{0}-mlv21k5csn-mlv21k5csn.gz
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\bin\Debug\net10.0\Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore.dll
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\net10.0\PlantsShop.API.sourcelink.json
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\net10.0\compressed\801vs9evb5-{0}-obcie3ottx-obcie3ottx.gz
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\net10.0\compressed\km7ktt03nt-{0}-pa7kot8ltn-pa7kot8ltn.gz
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\net10.0\compressed\uun35kn04p-{0}-03kpww3t0z-03kpww3t0z.gz
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\net10.0\compressed\3dn8peylxl-{0}-t7q3h2ju5b-t7q3h2ju5b.gz
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\net10.0\compressed\wwhbuak0j3-{0}-t7q3h2ju5b-t7q3h2ju5b.gz
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\net10.0\compressed\ii09yczxw4-{0}-pz223bl1jf-pz223bl1jf.gz
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\net10.0\compressed\2etpl5au7m-{0}-igweoio8lc-igweoio8lc.gz
@@ -274,3 +272,5 @@ C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\ne
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\net10.0\compressed\knpxdwng6q-{0}-5gyqd0xbqx-5gyqd0xbqx.gz
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\net10.0\compressed\x1tq6ut7kf-{0}-jafb7dq3aj-jafb7dq3aj.gz
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\net10.0\compressed\m8vm3hue8t-{0}-wy67cl6mcg-wy67cl6mcg.gz
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\net10.0\compressed\3dn8peylxl-{0}-etaac2jiaw-etaac2jiaw.gz
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

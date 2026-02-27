@@ -11,7 +11,16 @@
         public bool IsActive { get; set; } = true;
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime? UpdatedAt { get; set; }
-        
+
+        // Plant Care Guide
+        public string? CareLight { get; set; }
+        public string? CareWater { get; set; }
+        public string? CareTemperature { get; set; }
+        public string? CareDifficulty { get; set; }
+
+        // Size: Small | Medium | Large
+        public string? Size { get; set; }
+
         public int CategoryId { get; set; }
         public Category? Category { get; set; }
     }

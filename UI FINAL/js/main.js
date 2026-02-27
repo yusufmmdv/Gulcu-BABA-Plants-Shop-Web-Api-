@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const searchOverlay = document.querySelector('.search-overlay');
   const searchClose = document.querySelector('.search-modal-close');
   const searchInput = document.querySelector('.search-modal-header input');
+  const searchResults = document.querySelector('.search-results');
 
   function openSearch() {
     if (searchOverlay) {
@@ -38,6 +39,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if (searchOverlay) {
       searchOverlay.classList.remove('active');
       document.body.style.overflow = '';
+      if (searchInput) searchInput.value = '';
+      renderDefaultResults();
     }
   }
 
@@ -54,53 +57,111 @@ document.addEventListener('DOMContentLoaded', function () {
     if (e.key === 'Escape') closeSearch();
   });
 
-  // --- Cart Quantity UI ---
-  document.querySelectorAll('.cart-item-qty').forEach(function (qtyWrap) {
-    const minusBtn = qtyWrap.querySelector('.qty-minus');
-    const plusBtn = qtyWrap.querySelector('.qty-plus');
-    const qtySpan = qtyWrap.querySelector('.qty-value');
+  function renderDefaultResults() {
+    if (!searchResults) return;
+    searchResults.innerHTML = '<p>Popular Searches</p>';
+  }
 
-    if (minusBtn && plusBtn && qtySpan) {
-      minusBtn.addEventListener('click', function () {
-        let val = parseInt(qtySpan.textContent, 10);
-        if (val > 1) qtySpan.textContent = val - 1;
-      });
+  function renderSearchResults(products, blogs, query) {
+    if (!searchResults) return;
 
-      plusBtn.addEventListener('click', function () {
-        let val = parseInt(qtySpan.textContent, 10);
-        qtySpan.textContent = val + 1;
+    if (!products.length && !blogs.length) {
+      searchResults.innerHTML = '<p style="color:#6b7280;padding:8px 0;">No results found for "' + query + '"</p>';
+      return;
+    }
+
+    let html = '';
+
+    if (products.length) {
+      html += '<p>Plants</p>';
+      products.slice(0, 4).forEach(function (p) {
+        var img = p.imageUrl ? p.imageUrl : 'assets/images/plant-1.jpg';
+        var price = p.price != null ? '$' + parseFloat(p.price).toFixed(2) : '';
+        html += '<a href="product.html?id=' + p.id + '" class="search-result-item">' +
+          '<img src="' + img + '" alt="' + p.name + '" onerror="this.src=\'assets/images/plant-1.jpg\'">' +
+          '<div><span>' + p.name + '</span><small>' + price + '</small></div>' +
+          '</a>';
       });
     }
-  });
 
-  // --- Blog Filter UI ---
-  document.querySelectorAll('.blog-filter-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      document.querySelectorAll('.blog-filter-btn').forEach(function (b) {
-        b.classList.remove('active');
+    if (blogs.length) {
+      html += '<p style="margin-top:12px;">Blog</p>';
+      blogs.slice(0, 3).forEach(function (b) {
+        var img = b.imageUrl ? b.imageUrl : 'assets/images/blog-1.jpg';
+        html += '<a href="blog-post.html?id=' + b.id + '" class="search-result-item">' +
+          '<img src="' + img + '" alt="' + b.title + '" onerror="this.src=\'assets/images/blog-1.jpg\'">' +
+          '<div><span>' + b.title + '</span><small>Blog</small></div>' +
+          '</a>';
       });
-      this.classList.add('active');
-    });
-  });
+    }
 
-  // --- Form Submission Feedback ---
-  document.querySelectorAll('form').forEach(function (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      const submitBtn = form.querySelector('button[type="submit"]');
-      if (submitBtn) {
-        const originalText = submitBtn.textContent;
-        submitBtn.textContent = 'Sent!';
-        submitBtn.style.background = 'var(--color-success)';
-        submitBtn.style.color = 'var(--color-white)';
-        setTimeout(function () {
-          submitBtn.textContent = originalText;
-          submitBtn.style.background = '';
-          submitBtn.style.color = '';
-        }, 2000);
+    searchResults.innerHTML = html;
+  }
+
+  function renderSearchLoading() {
+    if (!searchResults) return;
+    searchResults.innerHTML = '<p style="color:#6b7280;padding:8px 0;">Searching...</p>';
+  }
+
+  var searchTimer = null;
+
+  function doSearch(query) {
+    query = query.trim();
+    if (query.length < 2) {
+      renderDefaultResults();
+      return;
+    }
+
+    renderSearchLoading();
+
+    var q = query.toLowerCase();
+
+    Promise.allSettled([
+      API.getProducts(),
+      API.getBlogs()
+    ]).then(function (results) {
+      var products = [];
+      var blogs = [];
+
+      if (results[0].status === 'fulfilled' && Array.isArray(results[0].value)) {
+        products = results[0].value.filter(function (p) {
+          return p.name && p.name.toLowerCase().includes(q) ||
+            p.description && p.description.toLowerCase().includes(q) ||
+            p.category && p.category.toLowerCase().includes(q);
+        });
+      }
+
+      if (results[1].status === 'fulfilled' && Array.isArray(results[1].value)) {
+        blogs = results[1].value.filter(function (b) {
+          return b.title && b.title.toLowerCase().includes(q) ||
+            b.content && b.content.toLowerCase().includes(q);
+        });
+      }
+
+      renderSearchResults(products, blogs, query);
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      clearTimeout(searchTimer);
+      var val = this.value;
+      searchTimer = setTimeout(function () { doSearch(val); }, 300);
+    });
+
+    searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        clearTimeout(searchTimer);
+        var val = this.value.trim();
+        if (val.length >= 2) {
+          closeSearch();
+          window.location.href = 'products.html?search=' + encodeURIComponent(val);
+        }
       }
     });
-  });
+  }
+
+  renderDefaultResults();
 });
 
 // --- Load Featured Products from API ---

@@ -7,7 +7,7 @@
   <title>GÜLÇÜ BABA - Indoor Plants & Greenery</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body data-page="home">
 
   <!-- Header -->
   <header class="header" role="banner">
@@ -84,8 +84,8 @@
   <section class="hero">
     <div class="container hero-inner">
       <div class="hero-content">
-        <h1>Bring Nature Into Your Home</h1>
-        <p>Discover our curated collection of premium indoor plants, hand-picked to transform your living space into a lush, green sanctuary.</p>
+        <h1 data-banner-title>Bring Nature Into Your Home</h1>
+        <p data-banner-subtitle>Discover our curated collection of premium indoor plants, hand-picked to transform your living space into a lush, green sanctuary.</p>
         <div class="hero-actions">
           <a href="products.html" class="btn btn-primary btn-lg">Shop All Plants</a>
           <a href="blog.html" class="btn btn-secondary btn-lg">Plant Care Guide</a>
@@ -105,80 +105,7 @@
         <p>Our most loved plants, chosen for their beauty, resilience, and ability to brighten any room.</p>
       </div>
       <div class="product-grid" id="featuredProducts">
-        <div class="product-card">
-          <a href="product.html">
-            <div class="product-card-image">
-              <img src="assets/images/plant-1.jpg" alt="Fiddle Leaf Fig">
-              <span class="product-card-badge">Bestseller</span>
-              <button class="product-card-wishlist" aria-label="Add to wishlist">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              </button>
-            </div>
-            <div class="product-card-body">
-              <h3>Fiddle Leaf Fig</h3>
-              <div class="product-card-category">Indoor Tree</div>
-              <div class="product-card-footer">
-                <span class="product-card-price">$45.00</span>
-                <span class="btn btn-primary btn-sm">Add to Cart</span>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="product-card">
-          <a href="product.html">
-            <div class="product-card-image">
-              <img src="assets/images/plant-2.jpg" alt="Snake Plant">
-              <button class="product-card-wishlist" aria-label="Add to wishlist">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              </button>
-            </div>
-            <div class="product-card-body">
-              <h3>Snake Plant</h3>
-              <div class="product-card-category">Low Light</div>
-              <div class="product-card-footer">
-                <span class="product-card-price">$32.00</span>
-                <span class="btn btn-primary btn-sm">Add to Cart</span>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="product-card">
-          <a href="product.html">
-            <div class="product-card-image">
-              <img src="assets/images/plant-3.jpg" alt="Golden Pothos">
-              <span class="product-card-badge">New</span>
-              <button class="product-card-wishlist" aria-label="Add to wishlist">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              </button>
-            </div>
-            <div class="product-card-body">
-              <h3>Golden Pothos</h3>
-              <div class="product-card-category">Trailing Plants</div>
-              <div class="product-card-footer">
-                <span class="product-card-price">$24.00</span>
-                <span class="btn btn-primary btn-sm">Add to Cart</span>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="product-card">
-          <a href="product.html">
-            <div class="product-card-image">
-              <img src="assets/images/plant-4.jpg" alt="Peace Lily">
-              <button class="product-card-wishlist" aria-label="Add to wishlist">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-              </button>
-            </div>
-            <div class="product-card-body">
-              <h3>Peace Lily</h3>
-              <div class="product-card-category">Flowering</div>
-              <div class="product-card-footer">
-                <span class="product-card-price">$38.00</span>
-                <span class="btn btn-primary btn-sm">Add to Cart</span>
-              </div>
-            </div>
-          </a>
-        </div>
+        <p style="grid-column:1/-1;text-align:center;padding:40px;color:#6b7280;">Loading...</p>
       </div>
     </div>
   </section>
@@ -290,8 +217,83 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
   <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
   <script src="js/auth-navigation.js"></script>
+  <script src="js/site-settings.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async function () {
+      // Mobile nav toggle
+      const mobileToggle = document.querySelector('.mobile-toggle');
+      const headerNav = document.querySelector('.header-nav');
+      if (mobileToggle && headerNav) {
+        mobileToggle.addEventListener('click', function () {
+          headerNav.classList.toggle('active');
+          this.classList.toggle('active');
+          document.body.style.overflow = headerNav.classList.contains('active') ? 'hidden' : '';
+        });
+      }
+
+      // Search modal
+      const searchBtn = document.querySelector('.search-btn');
+      const searchOverlay = document.querySelector('.search-overlay');
+      const searchClose = document.querySelector('.search-modal-close');
+      if (searchBtn) searchBtn.addEventListener('click', () => { if(searchOverlay){ searchOverlay.classList.add('active'); document.body.style.overflow='hidden'; } });
+      if (searchClose) searchClose.addEventListener('click', () => { if(searchOverlay){ searchOverlay.classList.remove('active'); document.body.style.overflow=''; } });
+      if (searchOverlay) searchOverlay.addEventListener('click', e => { if(e.target===searchOverlay){ searchOverlay.classList.remove('active'); document.body.style.overflow=''; } });
+      document.addEventListener('keydown', e => { if(e.key==='Escape' && searchOverlay) { searchOverlay.classList.remove('active'); document.body.style.overflow=''; } });
+
+      // Newsletter form
+      const newsletterForm = document.querySelector('.newsletter-form');
+      if (newsletterForm) {
+        newsletterForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const btn = this.querySelector('button[type="submit"]');
+          if (btn) { const t = btn.textContent; btn.textContent = 'Subscribed!'; setTimeout(() => btn.textContent = t, 2000); }
+        });
+      }
+
+      // Load featured products from API
+      const container = document.getElementById('featuredProducts');
+      if (!container) return;
+      try {
+        const products = await API.getProducts();
+        const list = Array.isArray(products) ? products : (products.data || []);
+        const featured = list.filter(p => p.isActive !== false).slice(0, 4);
+        if (featured.length === 0) {
+          container.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px;color:#6b7280;">No products available.</p>';
+          return;
+        }
+        container.innerHTML = featured.map(p => {
+          const img = (p.imageUrl && p.imageUrl.startsWith('http')) ? p.imageUrl : (p.imageUrl ? 'http://localhost:5000' + p.imageUrl : 'assets/images/plant-1.jpg');
+          const cat = p.categoryName || p.category || 'Plant';
+          const price = p.price != null ? parseFloat(p.price).toFixed(2) : '0.00';
+          return `
+            <div class="product-card">
+              <a href="product.html?id=${p.id}">
+                <div class="product-card-image">
+                  <img src="${img}" alt="${p.name}" loading="lazy" onerror="this.src='assets/images/plant-1.jpg'">
+                  <button class="product-card-wishlist" aria-label="Add to wishlist" type="button" onclick="event.preventDefault(); API.addToWishlist(${p.id}).catch(()=>{})">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                  </button>
+                </div>
+                <div class="product-card-body">
+                  <h3>${p.name}</h3>
+                  <div class="product-card-category">${cat}</div>
+                  <div class="product-card-footer">
+                    <span class="product-card-price">$${price}</span>
+                    <button class="btn btn-primary btn-sm" onclick="event.preventDefault(); API.addToCart(${p.id}, 1).then(()=>API.showNotification('Added to cart!','success')).catch(e=>API.showNotification(e.message,'error'))">Add to Cart</button>
+                  </div>
+                </div>
+              </a>
+            </div>
+          `;
+        }).join('');
+      } catch (err) {
+        container.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px;color:#999;">Failed to load products.</p>';
+      }
+    });
+  </script>
+
 </body>
 </html>

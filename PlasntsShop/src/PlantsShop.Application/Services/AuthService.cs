@@ -26,7 +26,9 @@ namespace PlantsShop.Application.Services
             var user = new ApplicationUser
             {
                 UserName = dto.Email,
-                Email = dto.Email
+                Email = dto.Email,
+                FirstName = dto.FirstName,
+                LastName = dto.LastName
             };
 
             var result = await _userManager.CreateAsync(user, dto.Password);
@@ -41,7 +43,9 @@ namespace PlantsShop.Application.Services
             var user = new ApplicationUser
             {
                 UserName = dto.Email,
-                Email = dto.Email
+                Email = dto.Email,
+                FirstName = dto.FirstName,
+                LastName = dto.LastName
             };
 
             var result = await _userManager.CreateAsync(user, dto.Password);

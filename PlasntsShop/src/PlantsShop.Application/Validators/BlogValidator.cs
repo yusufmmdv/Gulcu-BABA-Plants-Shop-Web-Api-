@@ -34,6 +34,10 @@ namespace PlantsShop.Application.Validators
             if (string.IsNullOrWhiteSpace(url))
                 return true;
 
+            // Accept absolute URLs (http/https) and relative paths (/uploads/...)
+            if (url.StartsWith("/") || url.StartsWith("./"))
+                return true;
+
             return Uri.TryCreate(url, UriKind.Absolute, out var uriResult)
                 && (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);
         }
@@ -68,6 +72,10 @@ namespace PlantsShop.Application.Validators
         private bool BeAValidUrl(string? url)
         {
             if (string.IsNullOrWhiteSpace(url))
+                return true;
+
+            // Accept absolute URLs (http/https) and relative paths (/uploads/...)
+            if (url.StartsWith("/") || url.StartsWith("./"))
                 return true;
 
             return Uri.TryCreate(url, UriKind.Absolute, out var uriResult)

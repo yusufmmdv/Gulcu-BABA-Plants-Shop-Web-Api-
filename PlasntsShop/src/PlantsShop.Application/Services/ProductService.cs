@@ -89,7 +89,7 @@ namespace PlantsShop.Application.Services
         {
             var product = await _repo.GetByIdAsync(id);
             if (product == null)
-                throw new NotFoundException("Product", id);
+                return null;
             
             return _mapper.Map<ProductDto>(product);
         }
@@ -118,6 +118,16 @@ namespace PlantsShop.Application.Services
                 throw new NotFoundException("Product", id);
 
             await _repo.DeleteAsync(id);
+        }
+
+        public async Task UpdateImageUrlAsync(int productId, string imageUrl)
+        {
+            var product = await _repo.GetByIdAsync(productId);
+            if (product == null)
+                throw new NotFoundException("Product", productId);
+
+            product.ImageUrl = imageUrl;
+            await _repo.UpdateAsync(product);
         }
     }
 }

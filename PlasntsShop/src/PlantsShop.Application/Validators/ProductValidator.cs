@@ -25,7 +25,7 @@ namespace PlantsShop.Application.Validators
                 .MaximumLength(1000).WithMessage("Description cannot exceed 1000 characters");
 
             RuleFor(x => x.ImageUrl)
-                .MaximumLength(500).WithMessage("Image URL cannot exceed 500 characters");
+                .MaximumLength(2000).WithMessage("Image URL cannot exceed 2000 characters");
         }
     }
 }

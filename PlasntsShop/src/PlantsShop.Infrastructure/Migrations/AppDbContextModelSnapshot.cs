@@ -387,6 +387,18 @@ namespace PlantsShop.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("CareDifficulty")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CareLight")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CareTemperature")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("CareWater")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("CategoryId")
                         .HasColumnType("int");
 
@@ -408,6 +420,9 @@ namespace PlantsShop.Infrastructure.Migrations
 
                     b.Property<decimal>("Price")
                         .HasColumnType("decimal(18,4)");
+
+                    b.Property<string>("Size")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("Stock")
                         .HasColumnType("int");

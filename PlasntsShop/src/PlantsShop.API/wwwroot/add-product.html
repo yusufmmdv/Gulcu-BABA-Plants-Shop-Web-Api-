@@ -6,6 +6,12 @@
   <meta name="theme-color" content="#3a8f5c">
   <title>Plantopia - Add Product</title>
   <link rel="stylesheet" href="css/admin.css">
+  <script>
+    // Simple auth guard for admin pages
+    if (!localStorage.getItem('authToken')) {
+      window.location.href = 'login.html';
+    }
+  </script>
 </head>
 <body>
   <div class="admin-layout">
@@ -47,14 +53,14 @@
           </div>
         </div>
 
-        <form>
+        <form id="add-product-form">
           <div class="form-layout-3col">
             <!-- Main Info -->
             <div class="card form-section">
               <h2>Product Information</h2>
               <div class="form-group">
                 <label for="name">Product Name</label>
-                <input class="form-input form-input-sm" type="text" id="name" placeholder="e.g. Monstera Deliciosa">
+                <input class="form-input form-input-sm" type="text" id="name" placeholder="e.g. Monstera Deliciosa" required>
               </div>
               <div class="form-group">
                 <label for="description">Description</label>
@@ -63,11 +69,11 @@
               <div class="form-grid form-grid-2">
                 <div class="form-group">
                   <label for="price">Price ($)</label>
-                  <input class="form-input form-input-sm" type="text" id="price" placeholder="0.00">
+                  <input class="form-input form-input-sm" type="number" step="0.01" id="price" placeholder="0.00" required>
                 </div>
                 <div class="form-group">
                   <label for="stock">Stock Quantity</label>
-                  <input class="form-input form-input-sm" type="number" id="stock" placeholder="0">
+                  <input class="form-input form-input-sm" type="number" id="stock" placeholder="0" value="0" min="0">
                 </div>
               </div>
             </div>
@@ -78,32 +84,28 @@
                 <h2>Organization</h2>
                 <div class="form-group">
                   <label for="category">Category</label>
-                  <select class="form-select" id="category">
+                  <select class="form-select" id="category" required>
                     <option value="" disabled selected>Select category</option>
-                    <option value="Indoor">Indoor</option>
-                    <option value="Outdoor">Outdoor</option>
-                    <option value="Succulent">Succulent</option>
-                    <option value="Hanging">Hanging</option>
-                    <option value="Large">Large</option>
-                    <option value="Accessories">Accessories</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label for="status">Status</label>
-                  <select class="form-select" id="status">
-                    <option value="Active">Active</option>
-                    <option value="Draft">Draft</option>
-                    <option value="Archived">Archived</option>
+                    <option value="1">Indoor Plants</option>
+                    <option value="2">Outdoor Plants</option>
+                    <option value="3">Succulents</option>
+                    <option value="4">Flowering Plants</option>
+                    <option value="5">Trees</option>
+                    <option value="6">Herbs</option>
                   </select>
                 </div>
               </div>
 
               <div class="card form-section">
                 <h2>Product Image</h2>
-                <div class="upload-zone">
+                <div class="form-group">
+                  <label for="imageUrl">Image URL</label>
+                  <input class="form-input form-input-sm" type="text" id="imageUrl" placeholder="https://...">
+                </div>
+                <div class="upload-zone" onclick="document.getElementById('imageUrl').focus();">
                   <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                  <span class="upload-text">Upload image</span>
-                  <span class="upload-hint">PNG, JPG up to 5MB</span>
+                  <span class="upload-text">Paste image URL</span>
+                  <span class="upload-hint">Host image and paste link here</span>
                 </div>
               </div>
             </div>
@@ -115,7 +117,7 @@
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
               Back to Products
             </a>
-            <button type="submit" class="btn btn-primary btn-sm">
+            <button type="submit" class="btn btn-primary btn-sm" id="save-product-btn">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
               Save Product
             </button>
@@ -124,6 +126,59 @@
       </main>
     </div>
   </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin-api.js"></script>
   <script src="js/admin.js"></script>
+  <script>
+    // Simple JS handler to send product to backend API
+    document.addEventListener('DOMContentLoaded', function () {
+      const form = document.getElementById('add-product-form');
+      const saveBtn = document.getElementById('save-product-btn');
+
+      if (!form) return;
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        const productData = {
+          name: document.getElementById('name').value.trim(),
+          description: document.getElementById('description').value.trim(),
+          price: document.getElementById('price').value,
+          stock: document.getElementById('stock').value,
+          categoryId: document.getElementById('category').value,
+          imageUrl: document.getElementById('imageUrl').value.trim(),
+          isActive: true
+        };
+
+        const validation = validateProductData(productData);
+        if (!validation.isValid) {
+          alert(validation.errors.join('\n'));
+          return;
+        }
+
+        const payload = formatProductForApi(productData);
+
+        try {
+          if (saveBtn) {
+            saveBtn.disabled = true;
+            saveBtn.textContent = 'Saving...';
+          }
+
+          await adminCreateProduct(payload);
+          alert('Product created successfully');
+          window.location.href = 'products.html';
+        } catch (err) {
+          console.error(err);
+          alert('Failed to save product: ' + (err.message || 'Unknown error'));
+        } finally {
+          if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = 'Save Product';
+          }
+        }
+      });
+    });
+  </script>
 </body>
 </html>

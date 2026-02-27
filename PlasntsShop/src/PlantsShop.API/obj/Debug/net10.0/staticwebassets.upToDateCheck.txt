@@ -67,4 +67,10 @@ wwwroot\package.json
 wwwroot\products.html
 wwwroot\profile.html
 wwwroot\settings.html
+wwwroot\uploads\b8e4d7d5-3c8c-48ca-998d-9ce9ef97a870.png
+wwwroot\uploads\products\3abf8d35-1eda-4194-b0ce-9a7501e0d671.png
+wwwroot\uploads\products\735c0882-61f6-4c56-b1a0-f1af691181a9.png
+wwwroot\uploads\products\afbfd160-dff7-47bd-80ce-c98587c278aa.jpg
+wwwroot\uploads\products\d5f9d6a6-7438-402c-afa7-aaf430b695ec.jpg
+wwwroot\uploads\products\d695b20b-8873-47de-9538-367aa6938e5b.jpg
 wwwroot\users.html

@@ -60,6 +60,33 @@ namespace PlantsShop.Infrastructure.Data
 
         public static async Task SeedProductsAsync(AppDbContext context)
         {
+            var imageMap = new Dictionary<string, string>
+            {
+                { "Monstera Deliciosa",  "http://127.0.0.1:5500/assets/images/plant-1.jpg" },
+                { "Snake Plant",         "http://127.0.0.1:5500/assets/images/plant-2.jpg" },
+                { "Aloe Vera",           "http://127.0.0.1:5500/assets/images/plant-3.jpg" },
+                { "Rose Bush",           "http://127.0.0.1:5500/assets/images/plant-4.jpg" },
+                { "Basil Plant",         "http://127.0.0.1:5500/assets/images/plant-5.jpg" },
+                { "Japanese Maple",      "http://127.0.0.1:5500/assets/images/plant-6.jpg" },
+                { "Fiddle Leaf Fig",     "http://127.0.0.1:5500/assets/images/plant-7.jpg" },
+                { "Lavender",            "http://127.0.0.1:5500/assets/images/plant-8.jpg" },
+            };
+
+            // Patch existing products that still have the old /images/... placeholder paths
+            var existingProducts = context.Products
+                .Where(p => p.ImageUrl != null && p.ImageUrl.StartsWith("/images/"))
+                .ToList();
+
+            if (existingProducts.Any())
+            {
+                foreach (var p in existingProducts)
+                {
+                    if (imageMap.TryGetValue(p.Name, out var url))
+                        p.ImageUrl = url;
+                }
+                await context.SaveChangesAsync();
+            }
+
             if (context.Products.Any())
                 return;
 
@@ -77,7 +104,7 @@ namespace PlantsShop.Infrastructure.Data
                     Stock = 50,
                     IsActive = true,
                     CategoryId = categories.First(c => c.Name == "Indoor Plants").Id,
-                    ImageUrl = "/images/monstera.jpg"
+                    ImageUrl = imageMap["Monstera Deliciosa"]
                 },
                 new Product
                 {
@@ -87,7 +114,7 @@ namespace PlantsShop.Infrastructure.Data
                     Stock = 75,
                     IsActive = true,
                     CategoryId = categories.First(c => c.Name == "Indoor Plants").Id,
-                    ImageUrl = "/images/snake-plant.jpg"
+                    ImageUrl = imageMap["Snake Plant"]
                 },
                 new Product
                 {
@@ -97,7 +124,7 @@ namespace PlantsShop.Infrastructure.Data
                     Stock = 60,
                     IsActive = true,
                     CategoryId = categories.First(c => c.Name == "Succulents").Id,
-                    ImageUrl = "/images/aloe-vera.jpg"
+                    ImageUrl = imageMap["Aloe Vera"]
                 },
                 new Product
                 {
@@ -107,7 +134,7 @@ namespace PlantsShop.Infrastructure.Data
                     Stock = 30,
                     IsActive = true,
                     CategoryId = categories.First(c => c.Name == "Flowering Plants").Id,
-                    ImageUrl = "/images/rose.jpg"
+                    ImageUrl = imageMap["Rose Bush"]
                 },
                 new Product
                 {
@@ -117,7 +144,7 @@ namespace PlantsShop.Infrastructure.Data
                     Stock = 100,
                     IsActive = true,
                     CategoryId = categories.First(c => c.Name == "Herbs").Id,
-                    ImageUrl = "/images/basil.jpg"
+                    ImageUrl = imageMap["Basil Plant"]
                 },
                 new Product
                 {
@@ -127,7 +154,7 @@ namespace PlantsShop.Infrastructure.Data
                     Stock = 15,
                     IsActive = true,
                     CategoryId = categories.First(c => c.Name == "Trees").Id,
-                    ImageUrl = "/images/japanese-maple.jpg"
+                    ImageUrl = imageMap["Japanese Maple"]
                 },
                 new Product
                 {
@@ -137,7 +164,7 @@ namespace PlantsShop.Infrastructure.Data
                     Stock = 40,
                     IsActive = true,
                     CategoryId = categories.First(c => c.Name == "Indoor Plants").Id,
-                    ImageUrl = "/images/fiddle-leaf.jpg"
+                    ImageUrl = imageMap["Fiddle Leaf Fig"]
                 },
                 new Product
                 {
@@ -147,7 +174,7 @@ namespace PlantsShop.Infrastructure.Data
                     Stock = 80,
                     IsActive = true,
                     CategoryId = categories.First(c => c.Name == "Herbs").Id,
-                    ImageUrl = "/images/lavender.jpg"
+                    ImageUrl = imageMap["Lavender"]
                 }
             };
 

@@ -70,11 +70,12 @@ namespace PlantsShop.Application.Services
             if (existingBlog == null)
                 throw new NotFoundException($"Blog with ID {id} not found");
 
+            var wasPublished = existingBlog.IsPublished;
+
             // Check if new slug conflicts with another blog
             var newSlug = GenerateSlug(dto.Title);
             if (await _blogRepository.SlugExistsAsync(newSlug, id))
             {
-                // Append timestamp to make it unique
                 newSlug = $"{newSlug}-{DateTime.UtcNow.Ticks}";
             }
 
@@ -83,7 +84,7 @@ namespace PlantsShop.Application.Services
             existingBlog.UpdatedAt = DateTime.UtcNow;
 
             // Set PublishedAt if being published for first time
-            if (dto.IsPublished && !existingBlog.IsPublished)
+            if (dto.IsPublished && !wasPublished)
             {
                 existingBlog.PublishedAt = DateTime.UtcNow;
             }

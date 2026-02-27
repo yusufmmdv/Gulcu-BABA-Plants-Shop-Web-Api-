@@ -7,7 +7,7 @@
   <title>Wishlist - Verdant</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body data-page="wishlist">
 
   <!-- Header -->
   <header class="header" role="banner">
@@ -64,82 +64,17 @@
   <!-- Page Banner -->
   <section class="page-banner">
     <div class="container">
-      <h1>Your Wishlist</h1>
-      <p>Plants you love, saved for later</p>
+      <h1 data-banner-title>Your Wishlist</h1>
+      <p data-banner-subtitle>Plants you love, saved for later</p>
     </div>
   </section>
 
   <!-- Wishlist Content -->
   <section class="wishlist-page">
     <div class="container">
-      <div class="wishlist-grid" data-wishlist-items>
-        <div class="product-card wishlist-card">
-          <button class="wishlist-remove" aria-label="Remove from wishlist">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
-          <a href="product.html">
-            <div class="product-card-image">
-              <img src="assets/images/plant-1.jpg" alt="Fiddle Leaf Fig">
-            </div>
-            <div class="product-card-body">
-              <h3>Fiddle Leaf Fig</h3>
-              <div class="product-card-category">Indoor Tree</div>
-              <div class="product-card-footer">
-                <span class="product-card-price">$45.00</span>
-                <span class="btn btn-primary btn-sm">Add to Cart</span>
-              </div>
-            </div>
-          </a>
-        </div>
-
-        <div class="product-card wishlist-card">
-          <button class="wishlist-remove" aria-label="Remove from wishlist">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
-          <a href="product.html">
-            <div class="product-card-image">
-              <img src="assets/images/plant-6.jpg" alt="Bird of Paradise">
-            </div>
-            <div class="product-card-body">
-              <h3>Bird of Paradise</h3>
-              <div class="product-card-category">Tropical</div>
-              <div class="product-card-footer">
-                <span class="product-card-price">$68.00</span>
-                <span class="btn btn-primary btn-sm">Add to Cart</span>
-              </div>
-            </div>
-          </a>
-        </div>
-
-        <div class="product-card wishlist-card">
-          <button class="wishlist-remove" aria-label="Remove from wishlist">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
-          <a href="product.html">
-            <div class="product-card-image">
-              <img src="assets/images/plant-4.jpg" alt="Peace Lily">
-            </div>
-            <div class="product-card-body">
-              <h3>Peace Lily</h3>
-              <div class="product-card-category">Flowering</div>
-              <div class="product-card-footer">
-                <span class="product-card-price">$38.00</span>
-                <span class="btn btn-primary btn-sm">Add to Cart</span>
-              </div>
-            </div>
-          </a>
-        </div>
+      <div class="wishlist-grid" data-wishlist-items style="position:relative;">
+        <p style="grid-column:1/-1;text-align:center;padding:40px;color:#6b7280;">Loading...</p>
       </div>
-
-      <!-- Empty State (hidden by default, shown when no items) -->
-      <!--
-      <div class="empty-state">
-        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-        <h3>Your wishlist is empty</h3>
-        <p>Save your favorite plants here so you never lose track of the ones you love.</p>
-        <a href="products.html" class="btn btn-primary">Browse Plants</a>
-      </div>
-      -->
     </div>
   </section>
 
@@ -148,7 +83,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="assets/images/logo.svg" alt="Verdant" class="footer-logo" width="140" height="32">
+          <img src="assets/images/logo.svg" alt="Gulcu baba" class="footer-logo" width="140" height="32">
           <p>We believe every space deserves a touch of nature.</p>
         </div>
         <div>
@@ -177,7 +112,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>2026 Verdant. All rights reserved.</p>
+        <p>2026 Gulcu baba. All rights reserved.</p>
         <div class="footer-social">
           <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
           <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53A4.48 4.48 0 0 0 22.43.36a9 9 0 0 1-2.83 1.08A4.48 4.48 0 0 0 12 4.48v1A10.66 10.66 0 0 1 3 3s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
@@ -186,10 +121,11 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
   <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
   <script src="js/wishlist.js"></script>
   <script src="js/auth-navigation.js"></script>
+  <script src="js/site-settings.js"></script>
 </body>
 </html>
 

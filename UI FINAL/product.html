@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Fiddle Leaf Fig - A stunning indoor tree with large, violin-shaped leaves. Perfect for bright rooms.">
-  <title>Fiddle Leaf Fig - GÜLÇÜ BABA</title>
+  <meta name="description" content="Plant details - GÜLÇÜ BABA">
+  <title>Product - GÜLÇÜ BABA</title>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -51,13 +51,6 @@
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-      <div class="search-results">
-        <p>Popular Searches</p>
-        <a href="product.html" class="search-result-item">
-          <img src="assets/images/plant-2.jpg" alt="Snake Plant">
-          <div><span>Snake Plant</span><small>Low Light - $32.00</small></div>
-        </a>
-      </div>
     </div>
   </div>
 
@@ -68,7 +61,7 @@
       <span class="separator">/</span>
       <a href="products.html">All Plants</a>
       <span class="separator">/</span>
-      <span>Fiddle Leaf Fig</span>
+      <span data-product-breadcrumb>Loading...</span>
     </nav>
   </div>
 
@@ -77,23 +70,26 @@
     <div class="container product-detail-inner">
       <div class="product-detail-gallery">
         <div class="main-image">
-          <img src="assets/images/plant-1.jpg" alt="Fiddle Leaf Fig in a modern terracotta pot">
+          <img data-product-image src="assets/images/plant-1.jpg" alt="Product image">
         </div>
       </div>
 
       <div class="product-detail-info">
-        <h1>Fiddle Leaf Fig</h1>
-        <div class="product-price">$45.00</div>
-        <p class="product-description">
-          The Fiddle Leaf Fig (Ficus lyrata) is a stunning indoor tree known for its large, violin-shaped leaves that bring a dramatic, sculptural element to any room. Native to West Africa, this plant thrives in bright, indirect light and adds an instant touch of sophistication to your space.
-        </p>
+        <h1 data-product-name>Loading...</h1>
+        <div class="product-price" data-product-price></div>
+        <div style="margin-bottom:0.5rem;">
+          <span style="font-size:0.85rem;color:var(--color-green-dark);font-weight:600;" data-product-category></span>
+          &nbsp;
+          <span data-product-stock style="font-size:0.85rem;color:#6b7280;"></span>
+        </div>
+        <p class="product-description" data-product-description></p>
 
         <div class="product-actions">
-          <a href="cart.html" class="btn btn-primary btn-lg">Add to Cart</a>
-          <a href="wishlist.html" class="btn btn-secondary btn-lg">
+          <button class="btn btn-primary btn-lg" id="add-to-cart-btn" onclick="addToCartHandler()">Add to Cart</button>
+          <button class="btn btn-secondary btn-lg" id="wishlist-btn" onclick="toggleWishlistHandler()">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             Wishlist
-          </a>
+          </button>
         </div>
 
         <div class="care-info">
@@ -101,31 +97,19 @@
           <div class="care-info-grid">
             <div class="care-info-item">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-              <div>
-                <strong>Light</strong>
-                <span>Bright, indirect</span>
-              </div>
+              <div><strong>Light</strong><span data-care-light>Bright, indirect</span></div>
             </div>
             <div class="care-info-item">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-              <div>
-                <strong>Water</strong>
-                <span>Weekly, when top soil is dry</span>
-              </div>
+              <div><strong>Water</strong><span data-care-water>Weekly, when top soil is dry</span></div>
             </div>
             <div class="care-info-item">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
-              <div>
-                <strong>Temperature</strong>
-                <span>60-75&#176;F (16-24&#176;C)</span>
-              </div>
+              <div><strong>Temperature</strong><span data-care-temperature>60-75&#176;F (16-24&#176;C)</span></div>
             </div>
             <div class="care-info-item">
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
-              <div>
-                <strong>Difficulty</strong>
-                <span>Moderate</span>
-              </div>
+              <div><strong>Difficulty</strong><span data-care-difficulty>Moderate</span></div>
             </div>
           </div>
         </div>
@@ -139,67 +123,8 @@
       <div class="section-title">
         <h2>You May Also Like</h2>
       </div>
-      <div class="product-grid">
-        <div class="product-card">
-          <a href="product.html">
-            <div class="product-card-image">
-              <img src="assets/images/plant-5.jpg" alt="Rubber Plant">
-            </div>
-            <div class="product-card-body">
-              <h3>Rubber Plant</h3>
-              <div class="product-card-category">Indoor Tree</div>
-              <div class="product-card-footer">
-                <span class="product-card-price">$42.00</span>
-                <span class="btn btn-primary btn-sm">Add to Cart</span>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="product-card">
-          <a href="product.html">
-            <div class="product-card-image">
-              <img src="assets/images/plant-6.jpg" alt="Bird of Paradise">
-            </div>
-            <div class="product-card-body">
-              <h3>Bird of Paradise</h3>
-              <div class="product-card-category">Tropical</div>
-              <div class="product-card-footer">
-                <span class="product-card-price">$68.00</span>
-                <span class="btn btn-primary btn-sm">Add to Cart</span>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="product-card">
-          <a href="product.html">
-            <div class="product-card-image">
-              <img src="assets/images/plant-2.jpg" alt="Snake Plant">
-            </div>
-            <div class="product-card-body">
-              <h3>Snake Plant</h3>
-              <div class="product-card-category">Low Light</div>
-              <div class="product-card-footer">
-                <span class="product-card-price">$32.00</span>
-                <span class="btn btn-primary btn-sm">Add to Cart</span>
-              </div>
-            </div>
-          </a>
-        </div>
-        <div class="product-card">
-          <a href="product.html">
-            <div class="product-card-image">
-              <img src="assets/images/plant-4.jpg" alt="Peace Lily">
-            </div>
-            <div class="product-card-body">
-              <h3>Peace Lily</h3>
-              <div class="product-card-category">Flowering</div>
-              <div class="product-card-footer">
-                <span class="product-card-price">$38.00</span>
-                <span class="btn btn-primary btn-sm">Add to Cart</span>
-              </div>
-            </div>
-          </a>
-        </div>
+      <div class="product-grid" id="related-products-grid">
+        <p style="grid-column:1/-1;text-align:center;padding:20px;color:#6b7280;">Loading...</p>
       </div>
     </div>
   </section>
@@ -247,8 +172,9 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
   <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/product.js"></script>
   <script src="js/auth-navigation.js"></script>
 </body>
 </html>

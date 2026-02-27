@@ -29,6 +29,30 @@ async function adminGetProducts(page = 1, pageSize = 10, filters = {}) {
   }
 }
 
+/** Upload product image */
+async function adminUploadProductImage(productId, file) {
+  const formData = new FormData();
+  formData.append('file', file);
+
+  const token = localStorage.getItem('authToken');
+
+  const response = await fetch(`${API_CONFIG.baseURL}/products/${productId}/image`, {
+    method: 'POST',
+    headers: {
+      Authorization: token ? `Bearer ${token}` : ''
+      // Content-Type ?? ?????? — browser ??? ????????? multipart/form-data
+    },
+    body: formData
+  });
+
+  if (!response.ok) {
+    const text = await response.text();
+    throw new Error(text || 'Image upload failed');
+  }
+
+  return response.json();
+}
+
 /**
  * Get single product by ID
  */
@@ -101,7 +125,7 @@ async function adminDeleteCategory(categoryId) {
  */
 async function adminGetOrders(page = 1, pageSize = 10, filters = {}) {
   try {
-    const response = await apiCall('/orders');
+    const response = await apiCall('/orders/all');
     let orders = Array.isArray(response) ? response : (response.items || response.data || []);
 
     if (filters && filters.search) {
@@ -139,7 +163,7 @@ async function adminGetOrder(orderId) {
  * Update order status
  */
 async function adminUpdateOrderStatus(orderId, status) {
-  return apiCall(`/orders/${orderId}/status`, 'PUT', { status });
+  return apiCall(`/orders/${orderId}/status`, 'PATCH', { status });
 }
 
 /**
@@ -199,24 +223,14 @@ function calculateOrderStats(orders) {
 
   orders.forEach(order => {
     stats.totalRevenue += order.totalAmount || 0;
-    
-    switch(order.status) {
-      case 0: // Pending
-        stats.pendingOrders++;
-        break;
-      case 1: // Processing
-        stats.processingOrders++;
-        break;
-      case 2: // Shipped
-        stats.shippedOrders++;
-        break;
-      case 3: // Delivered
-        stats.deliveredOrders++;
-        stats.completedOrders++;
-        break;
-      case 4: // Cancelled
-        stats.cancelledOrders++;
-        break;
+
+    const status = typeof order.status === 'string' ? order.status : getOrderStatusName(order.status);
+    switch (status) {
+      case 'Pending':    stats.pendingOrders++;    break;
+      case 'Processing': stats.processingOrders++; break;
+      case 'Shipped':    stats.shippedOrders++;    break;
+      case 'Delivered':  stats.deliveredOrders++; stats.completedOrders++; break;
+      case 'Cancelled':  stats.cancelledOrders++;  break;
     }
   });
 
@@ -236,7 +250,7 @@ async function adminGetContactMessages() {
  * Mark message as read
  */
 async function adminMarkMessageAsRead(messageId) {
-  return apiCall(`/contact/${messageId}/read`, 'PUT');
+  return apiCall(`/contact/${messageId}/mark-read`, 'PATCH');
 }
 
 // ==================== WISHLIST (for viewing user wishlists) ====================
@@ -262,7 +276,12 @@ function formatProductForApi(productData) {
     categoryId: parseInt(productData.categoryId),
     imageUrl: productData.imageUrl || '',
     stock: parseInt(productData.stock) || 0,
-    isActive: productData.isActive !== false // default true
+    isActive: productData.isActive !== false,
+    careLight: productData.careLight || '',
+    careWater: productData.careWater || '',
+    careTemperature: productData.careTemperature || '',
+    careDifficulty: productData.careDifficulty || '',
+    size: productData.size || ''
   };
 }
 
@@ -353,7 +372,7 @@ async function adminGetDashboardStats() {
   try {
     const [products, orders, categories, messages] = await Promise.all([
       apiCall('/products').catch(() => []),
-      apiCall('/orders').catch(() => []),
+      apiCall('/orders/all').catch(() => []),
       apiCall('/categories').catch(() => []),
       apiCall('/contact').catch(() => [])
     ]);
@@ -426,29 +445,36 @@ async function adminDeleteBlogPost(blogId) {
 
 async function adminGetUsers(page = 1, pageSize = 10, filters = {}) {
   try {
-    const response = await apiCall('/debug/all-users');
-    let users = response.users || [];
+    const response = await apiCall('/auth/users');
+    let users = Array.isArray(response) ? response : [];
 
     if (filters.search) {
       const q = filters.search.toLowerCase();
       users = users.filter(u =>
         (u.email && u.email.toLowerCase().includes(q)) ||
-        (u.username && u.username.toLowerCase().includes(q))
+        (u.firstName && u.firstName.toLowerCase().includes(q)) ||
+        (u.lastName && u.lastName.toLowerCase().includes(q))
       );
     }
 
-    const start = (page - 1) * pageSize;
-    const paginated = users.slice(start, start + pageSize);
+    if (filters.role) {
+      if (filters.role === 'admin') users = users.filter(u => u.roles && u.roles.includes('Admin'));
+      else if (filters.role === 'user') users = users.filter(u => !u.roles || !u.roles.includes('Admin'));
+    }
 
+    const start = (page - 1) * pageSize;
     return {
-      data: paginated.map(u => ({
-        id: u.username,
+      data: users.slice(start, start + pageSize).map(u => ({
+        id: u.id,
         email: u.email,
-        username: u.username,
-        role: u.roles && u.roles.includes('Admin') ? 'admin' : 'user',
-        roles: u.roles,
+        firstName: u.firstName,
+        lastName: u.lastName,
+        phoneNumber: u.phoneNumber,
+        address: u.address,
+        createdAt: u.createdAt,
         emailConfirmed: u.emailConfirmed,
-        banned: false
+        role: u.roles && u.roles.includes('Admin') ? 'Admin' : 'User',
+        roles: u.roles
       })),
       totalPages: Math.ceil(users.length / pageSize) || 1,
       totalCount: users.length

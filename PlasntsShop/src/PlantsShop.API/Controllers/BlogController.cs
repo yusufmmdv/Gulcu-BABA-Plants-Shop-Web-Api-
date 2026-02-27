@@ -64,6 +64,15 @@ namespace PlantsShop.API.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create([FromBody] CreateBlogDto dto)
         {
+            if (!ModelState.IsValid)
+            {
+                var errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+                    .ToList();
+                return BadRequest(new { error = string.Join(" | ", errors), errors });
+            }
+
             var blog = await _blogService.CreateBlogAsync(dto);
             return CreatedAtAction(nameof(GetById), new { id = blog.Id }, blog);
         }
@@ -75,6 +84,15 @@ namespace PlantsShop.API.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Update(int id, [FromBody] UpdateBlogDto dto)
         {
+            if (!ModelState.IsValid)
+            {
+                var errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+                    .ToList();
+                return BadRequest(new { error = string.Join(" | ", errors), errors });
+            }
+
             var blog = await _blogService.UpdateBlogAsync(id, dto);
             return Ok(blog);
         }

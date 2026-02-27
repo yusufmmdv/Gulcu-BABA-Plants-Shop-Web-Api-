@@ -21,7 +21,11 @@ var builder = WebApplication.CreateBuilder(args);
 // ========================
 // Controllers
 // ========================
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+    });
 
 // ========================
 // CORS
@@ -139,7 +143,10 @@ builder.Services.AddHealthChecks()
 // Swagger
 // ========================
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.InferSecuritySchemes();
+});
 
 var app = builder.Build();
 
@@ -164,6 +171,10 @@ using (var scope = app.Services.CreateScope())
 // ========================
 // Middleware
 // ========================
+// CORS должен быть первым — до всего остального
+var corsPolicy = app.Environment.IsDevelopment() ? "AllowAll" : "Production";
+app.UseCors(corsPolicy);
+
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 app.UseSwagger();
@@ -173,15 +184,13 @@ app.UseSwaggerUI(c =>
     c.RoutePrefix = string.Empty;
 });
 
-// CORS должен быть первым
-var corsPolicy = app.Environment.IsDevelopment() ? "AllowAll" : "Production";
-app.UseCors(corsPolicy);
-
 // HTTPS редирект только в Production
 if (!app.Environment.IsDevelopment())
 {
     app.UseHttpsRedirection();
 }
+
+app.UseStaticFiles();
 
 app.UseAuthentication();
 app.UseAuthorization();

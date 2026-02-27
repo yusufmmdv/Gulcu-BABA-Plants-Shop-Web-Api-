@@ -5,6 +5,16 @@ const ADMIN_API_BASE = 'http://localhost:5000/api';
 // ==================== apiCall ====================
 async function apiCall(endpoint, method = 'GET', body = null) {
   const token = localStorage.getItem('authToken');
+
+  // Check token expiry before sending request
+  const userData = JSON.parse(localStorage.getItem('userData') || 'null');
+  if (!token || (userData && userData.expireAt && new Date(userData.expireAt) < new Date())) {
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('userData');
+    window.location.href = '../login.html';
+    throw new Error('Session expired. Please login again.');
+  }
+
   const headers = { 'Content-Type': 'application/json' };
   if (token) headers['Authorization'] = `Bearer ${token}`;
 

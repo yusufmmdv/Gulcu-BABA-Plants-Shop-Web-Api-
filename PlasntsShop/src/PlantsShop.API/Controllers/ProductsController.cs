@@ -11,10 +11,12 @@ namespace PlantsShop.API.Controllers
     public class ProductsController : ControllerBase
     {
         private readonly ProductService _service;
+        private readonly IWebHostEnvironment _env;
 
-        public ProductsController(ProductService service)
+        public ProductsController(ProductService service, IWebHostEnvironment env)
         {
             _service = service;
+            _env = env;
         }
 
         [HttpGet]
@@ -49,6 +51,14 @@ namespace PlantsShop.API.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create(ProductDto dto)
         {
+            if (!ModelState.IsValid)
+            {
+                var errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+                    .ToList();
+                return BadRequest(new { error = string.Join(" | ", errors), errors });
+            }
             // ✅ Привязываем CategoryId
             var created = await _service.AddAsync(dto);
             return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
@@ -58,6 +68,14 @@ namespace PlantsShop.API.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Update(int id, ProductDto dto)
         {
+            if (!ModelState.IsValid)
+            {
+                var errors = ModelState.Values
+                    .SelectMany(v => v.Errors)
+                    .Select(e => e.ErrorMessage)
+                    .ToList();
+                return BadRequest(new { error = string.Join(" | ", errors), errors });
+            }
             dto.Id = id;
             await _service.UpdateAsync(dto);
             return NoContent();
@@ -69,6 +87,30 @@ namespace PlantsShop.API.Controllers
         {
             await _service.DeleteAsync(id);
             return NoContent();
+        }
+
+        [HttpPost("{id}/image")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> UploadImage(int id, IFormFile file)
+        {
+            if (file == null || file.Length == 0)
+                return BadRequest("File is empty");
+
+            var uploadsRoot = Path.Combine(_env.WebRootPath ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot"), "uploads", "products");
+            Directory.CreateDirectory(uploadsRoot);
+
+            var fileName = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
+            var filePath = Path.Combine(uploadsRoot, fileName);
+
+            await using (var stream = System.IO.File.Create(filePath))
+            {
+                await file.CopyToAsync(stream);
+            }
+
+            var imageUrl = $"/uploads/products/{fileName}";
+            await _service.UpdateImageUrlAsync(id, imageUrl);
+
+            return Ok(new { imageUrl });
         }
     }
 }

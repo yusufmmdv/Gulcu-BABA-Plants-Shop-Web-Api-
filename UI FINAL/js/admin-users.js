@@ -1,159 +1,187 @@
 // Users Management Page Logic
-let currentPage = 1;
-let totalPages = 1;
-const itemsPerPage = 10;
+let usersCurrentPage = 1;
+let usersTotalPages = 1;
+const usersPageSize = 15;
 
-document.addEventListener('DOMContentLoaded', function() {
+function formatUserDate(dateString) {
+  if (!dateString) return '—';
+  return new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
   initAdminPage();
-  loadUsers();
-  setupEventListeners();
-});
 
-// Setup event listeners
-function setupEventListeners() {
-  // Search functionality
   const searchInput = document.querySelector('.search-box input');
   if (searchInput) {
-    searchInput.addEventListener('input', debounce(handleSearch, 500));
+    searchInput.addEventListener('input', debounce(function () {
+      usersCurrentPage = 1;
+      loadUsers();
+    }, 400));
   }
-  
-  // Pagination
-  const prevBtn = document.querySelector('.pagination button:first-child');
-  const nextBtn = document.querySelector('.pagination button:last-child');
-  
-  if (prevBtn) prevBtn.addEventListener('click', () => changePage(-1));
-  if (nextBtn) nextBtn.addEventListener('click', () => changePage(1));
-}
 
-// Load users from API
+  const roleFilter = document.getElementById('role-filter');
+  if (roleFilter) {
+    roleFilter.addEventListener('change', function () {
+      usersCurrentPage = 1;
+      loadUsers();
+    });
+  }
+
+  loadUsers();
+});
+
 async function loadUsers() {
-  try {
-    showLoading('users-table-body');
-    
-    const response = await adminGetUsers(currentPage, itemsPerPage);
-    const users = response.data || response;
-    totalPages = response.totalPages || 1;
-    
-    renderUsers(users);
-    updatePaginationButtons();
-  } catch (error) {
-    showError('Failed to load users: ' + error.message, 'users-table-body');
-  }
-}
-
-// Render users table
-function renderUsers(users) {
-  const tbody = document.querySelector('tbody');
+  const tbody = document.getElementById('users-table-body');
   if (!tbody) return;
-  
-  if (!users || users.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center">No users found</td></tr>';
-    return;
-  }
-  
-  tbody.innerHTML = users.map(user => `
-    <tr data-user-id="${user.id}">
-      <td>${user.id}</td>
-      <td class="td-bold">${user.name || user.email}</td>
-      <td>${user.email}</td>
-      <td class="hide-md">${formatDate(user.createdAt || new Date())}</td>
-      <td>
-        <select class="role-select" onchange="updateUserRole(${user.id}, this.value)">
-          <option value="customer" ${user.role === 'customer' ? 'selected' : ''}>Customer</option>
-          <option value="admin" ${user.role === 'admin' ? 'selected' : ''}>Admin</option>
-          <option value="moderator" ${user.role === 'moderator' ? 'selected' : ''}>Moderator</option>
-        </select>
-      </td>
-      <td class="td-actions">
-        <button class="btn-icon" onclick="editUser(${user.id})" aria-label="Edit">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-        </button>
-        <button class="btn-icon ${user.banned ? 'text-success' : 'text-warning'}" 
-                onclick="toggleUserBan(${user.id}, ${!user.banned})" 
-                aria-label="${user.banned ? 'Unban' : 'Ban'}">
-          ${user.banned ? 
-            '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>' :
-            '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>'
-          }
-        </button>
-        <button class="btn-icon" onclick="deleteUser(${user.id}, '${user.email}')" aria-label="Delete">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
-        </button>
-      </td>
-    </tr>
-  `).join('');
-}
+  tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px">Loading...</td></tr>';
 
-// Update user role
-async function updateUserRole(userId, newRole) {
+  const searchInput = document.querySelector('.search-box input');
+  const roleFilter = document.getElementById('role-filter');
+
+  const filters = {};
+  if (searchInput && searchInput.value.trim()) filters.search = searchInput.value.trim();
+  if (roleFilter && roleFilter.value) filters.role = roleFilter.value;
+
   try {
-    await adminChangeUserRole(userId, newRole);
-    showSuccess('User role updated successfully');
-  } catch (error) {
-    showError('Failed to update user role: ' + error.message);
-    loadUsers();
+    const result = await adminGetUsers(usersCurrentPage, usersPageSize, filters);
+    const users = result.data || [];
+    usersTotalPages = result.totalPages || 1;
+
+    updateUsersPagination(result.totalCount || users.length);
+
+    if (users.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--muted-fg)">No users found</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = users.map(user => {
+      const fullName = [user.firstName, user.lastName].filter(Boolean).join(' ') || '—';
+      const isAdmin = user.role === 'Admin';
+      const initials = ((user.firstName || user.email || '?')[0]).toUpperCase();
+      const userJson = JSON.stringify(user).replace(/"/g, '&quot;');
+
+      return `
+        <tr>
+          <td>
+            <div style="display:flex;align-items:center;gap:0.75rem;">
+              <div style="width:36px;height:36px;border-radius:50%;background:${isAdmin ? 'var(--primary)' : '#6b7280'};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:0.875rem;flex-shrink:0;">${initials}</div>
+              <div>
+                <div style="font-weight:500;font-size:0.875rem;">${fullName}</div>
+                <div style="font-size:0.75rem;color:var(--muted-fg);">${user.email || ''}</div>
+              </div>
+            </div>
+          </td>
+          <td class="hide-md td-muted">${user.phoneNumber || '—'}</td>
+          <td class="hide-md td-muted" style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${user.address || ''}">${user.address || '—'}</td>
+          <td class="hide-sm td-muted">${formatUserDate(user.createdAt)}</td>
+          <td>
+            <span class="badge ${isAdmin ? 'badge-active' : 'badge-inactive'}">${isAdmin ? 'Admin' : 'User'}</span>
+          </td>
+          <td>
+            <span class="badge ${user.emailConfirmed ? 'badge-active' : 'badge-inactive'}">${user.emailConfirmed ? 'Confirmed' : 'Unconfirmed'}</span>
+          </td>
+          <td style="text-align:right">
+            <button class="btn-icon" title="View details" onclick="openUserDetailModal(JSON.parse(this.dataset.user))" data-user="${userJson}">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--destructive)">Error: ${e.message}</td></tr>`;
   }
 }
 
-// Toggle user ban status
-async function toggleUserBan(userId, banned) {
-  const action = banned ? 'ban' : 'unban';
-  if (!confirm(`Are you sure you want to ${action} this user?`)) return;
-  
-  try {
-    await adminToggleUserBan(userId, banned);
-    showSuccess(`User ${action}ned successfully`);
-    loadUsers();
-  } catch (error) {
-    showError(`Failed to ${action} user: ` + error.message);
+function updateUsersPagination(total) {
+  let bar = document.getElementById('users-page-bar');
+  if (!bar) {
+    const paginationEl = document.querySelector('.pagination');
+    if (paginationEl) {
+      paginationEl.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:1rem 0;font-size:0.875rem;color:var(--muted-fg);';
+      paginationEl.innerHTML = `
+        <span id="users-page-info"></span>
+        <div style="display:flex;gap:0.5rem;">
+          <button id="users-prev-btn" class="btn btn-sm" style="background:var(--card);border:1px solid var(--border);" onclick="changeUsersPage(-1)">Previous</button>
+          <button id="users-next-btn" class="btn btn-sm" style="background:var(--card);border:1px solid var(--border);" onclick="changeUsersPage(1)">Next</button>
+        </div>
+      `;
+      bar = paginationEl;
+      bar.id = 'users-page-bar';
+    }
   }
+  const info = document.getElementById('users-page-info');
+  if (info) info.textContent = `Page ${usersCurrentPage} of ${usersTotalPages} (${total} total)`;
+  const prev = document.getElementById('users-prev-btn');
+  const next = document.getElementById('users-next-btn');
+  if (prev) prev.disabled = usersCurrentPage <= 1;
+  if (next) next.disabled = usersCurrentPage >= usersTotalPages;
 }
 
-// Edit user
-function editUser(userId) {
-  alert('Edit user functionality - User ID: ' + userId);
-  // Implement edit modal or redirect
-}
-
-// Delete user
-async function deleteUser(userId, userEmail) {
-  if (!confirmDelete(userEmail)) return;
-  
-  try {
-    await adminDeleteUser(userId);
-    showSuccess('User deleted successfully');
-    loadUsers();
-  } catch (error) {
-    showError('Failed to delete user: ' + error.message);
-  }
-}
-
-// Handle search
-function handleSearch(event) {
-  const query = event.target.value;
-  loadUsers({ search: query });
-}
-
-// Change page
-function changePage(direction) {
-  const newPage = currentPage + direction;
-  if (newPage < 1 || newPage > totalPages) return;
-  
-  currentPage = newPage;
+function changeUsersPage(dir) {
+  const next = usersCurrentPage + dir;
+  if (next < 1 || next > usersTotalPages) return;
+  usersCurrentPage = next;
   loadUsers();
 }
 
-// Update pagination buttons
-function updatePaginationButtons() {
-  const prevBtn = document.querySelector('.pagination button:first-child');
-  const nextBtn = document.querySelector('.pagination button:last-child');
-  const pageNums = document.querySelectorAll('.pagination-num');
-  
-  if (prevBtn) prevBtn.disabled = currentPage === 1;
-  if (nextBtn) nextBtn.disabled = currentPage === totalPages;
-  
-  pageNums.forEach((btn, index) => {
-    btn.textContent = index + 1;
-    btn.classList.toggle('active', index + 1 === currentPage);
-  });
+function openUserDetailModal(user) {
+  let modal = document.getElementById('user-detail-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'user-detail-modal';
+    modal.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9999;align-items:center;justify-content:center;';
+    document.body.appendChild(modal);
+    modal.addEventListener('click', function (e) { if (e.target === modal) modal.style.display = 'none'; });
+  }
+
+  const fullName = [user.firstName, user.lastName].filter(Boolean).join(' ') || 'No name';
+  const isAdmin = user.role === 'Admin';
+  const initials = ((user.firstName || user.email || '?')[0]).toUpperCase();
+
+  modal.innerHTML = `
+    <div style="background:var(--card);border-radius:var(--radius);padding:1.5rem;width:90%;max-width:460px;max-height:90vh;overflow-y:auto;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+        <h2 style="font-size:1.125rem;font-weight:600;">User Details</h2>
+        <button onclick="document.getElementById('user-detail-modal').style.display='none'" class="btn-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:1rem;padding:1rem;background:var(--bg);border-radius:var(--radius);margin-bottom:1.25rem;">
+        <div style="width:56px;height:56px;border-radius:50%;background:${isAdmin ? 'var(--primary)' : '#6b7280'};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.25rem;flex-shrink:0;">${initials}</div>
+        <div>
+          <div style="font-weight:600;font-size:1rem;">${fullName}</div>
+          <div style="font-size:0.875rem;color:var(--muted-fg);margin-top:2px;">${user.email || ''}</div>
+          <span style="display:inline-block;margin-top:6px;font-size:0.75rem;padding:2px 10px;border-radius:999px;background:${isAdmin ? 'var(--primary)' : '#6b7280'};color:#fff;">${user.role}</span>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:0;">
+        ${detailRow('Email', user.email || '—')}
+        ${detailRow('First Name', user.firstName || '—')}
+        ${detailRow('Last Name', user.lastName || '—')}
+        ${detailRow('Phone', user.phoneNumber || '—')}
+        ${detailRow('Address', user.address || '—')}
+        ${detailRow('Registered', formatUserDate(user.createdAt))}
+        ${detailRow('Email Confirmed', user.emailConfirmed ? '? Yes' : '? No')}
+        ${detailRow('Role', user.role)}
+      </div>
+
+      <div style="margin-top:1.25rem;display:flex;justify-content:flex-end;">
+        <button onclick="document.getElementById('user-detail-modal').style.display='none'" class="btn btn-sm" style="background:var(--card);border:1px solid var(--border);">Close</button>
+      </div>
+    </div>
+  `;
+
+  modal.style.display = 'flex';
+}
+
+function detailRow(label, value) {
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;padding:0.625rem 0;border-bottom:1px solid var(--border);">
+      <span style="font-size:0.8125rem;color:var(--muted-fg);font-weight:500;flex-shrink:0;">${label}</span>
+      <span style="font-size:0.8125rem;text-align:right;max-width:62%;word-break:break-word;">${value}</span>
+    </div>
+  `;
 }

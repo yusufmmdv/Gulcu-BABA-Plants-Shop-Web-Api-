@@ -1,0 +1,240 @@
+﻿// Products Management Page Logic
+let currentPage = 1;
+let totalPages = 1;
+const itemsPerPage = 10;
+let allCategories = [];
+
+function resolveImageUrl(url) {
+  if (!url) return '';
+  if (url.startsWith('http')) return url;
+  return 'http://localhost:5000' + url;
+}
+
+document.addEventListener('DOMContentLoaded', async function () {
+  initAdminPage();
+  await loadCategories();
+  await loadProducts();
+  setupProductEventListeners();
+});
+
+function setupProductEventListeners() {
+  const searchInput = document.querySelector('.search-box input');
+  if (searchInput) {
+    searchInput.addEventListener('input', debounce(function () {
+      currentPage = 1;
+      loadProducts();
+    }, 400));
+  }
+}
+
+async function loadCategories() {
+  try {
+    const cats = await adminGetCategories();
+    allCategories = Array.isArray(cats) ? cats : [];
+  } catch (e) {
+    allCategories = [];
+  }
+}
+
+async function loadProducts() {
+  const tbody = document.getElementById('products-table-body');
+  if (!tbody) return;
+  tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px">Loading...</td></tr>';
+
+  try {
+    const searchInput = document.querySelector('.search-box input');
+    const searchVal = searchInput ? searchInput.value.trim() : '';
+    const filters = searchVal ? { search: searchVal } : {};
+    const result = await adminGetProducts(currentPage, itemsPerPage, filters);
+    const products = result.data || [];
+    totalPages = result.totalPages || 1;
+
+    updatePaginationInfo(result.totalCount || products.length);
+
+    if (products.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--muted-fg)">No products found</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = products.map(p => `
+      <tr>
+        <td>
+          <div class="product-thumb">
+            <img src="${p.imageUrl || ''}" alt="${p.name || ''}" onerror="this.style.display='none'">
+          </div>
+        </td>
+        <td class="td-bold">${p.name || ''}</td>
+        <td class="hide-md td-muted">${p.categoryName || '—'}</td>
+        <td class="td-bold">$${parseFloat(p.price || 0).toFixed(2)}</td>
+        <td class="hide-sm td-muted">${p.stock ?? 0}</td>
+        <td><span class="badge ${p.isActive ? 'badge-active' : 'badge-inactive'}">${p.isActive ? 'Active' : 'Inactive'}</span></td>
+        <td style="text-align:right">
+          <div class="actions-row">
+            <button class="btn-icon" title="Edit" onclick="openProductEditModal(${p.id})">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            </button>
+            <button class="btn-icon btn-icon-danger" title="Delete" onclick="deleteProduct(${p.id}, '${(p.name || '').replace(/'/g, "\\'")}')">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+            </button>
+          </div>
+        </td>
+      </tr>
+    `).join('');
+  } catch (e) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--destructive)">Error: ${e.message}</td></tr>`;
+  }
+}
+
+function updatePaginationInfo(total) {
+  let bar = document.getElementById('products-page-bar');
+  if (!bar) {
+    const card = document.querySelector('.card.card-shadow') || document.querySelector('.card');
+    if (card) {
+      bar = document.createElement('div');
+      bar.id = 'products-page-bar';
+      bar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:1rem 1.25rem;border-top:1px solid var(--border);font-size:0.875rem;color:var(--muted-fg);';
+      bar.innerHTML = `
+        <span id="products-page-info"></span>
+        <div style="display:flex;gap:0.5rem;">
+          <button id="products-prev-btn" class="btn btn-sm" style="background:var(--card);border:1px solid var(--border);" onclick="changeProductPage(-1)">Previous</button>
+          <button id="products-next-btn" class="btn btn-sm" style="background:var(--card);border:1px solid var(--border);" onclick="changeProductPage(1)">Next</button>
+        </div>
+      `;
+      card.appendChild(bar);
+    }
+  }
+  const info = document.getElementById('products-page-info');
+  if (info) info.textContent = `Page ${currentPage} of ${totalPages} (${total} total)`;
+  const prev = document.getElementById('products-prev-btn');
+  const next = document.getElementById('products-next-btn');
+  if (prev) prev.disabled = currentPage <= 1;
+  if (next) next.disabled = currentPage >= totalPages;
+}
+
+function changeProductPage(dir) {
+  const next = currentPage + dir;
+  if (next < 1 || next > totalPages) return;
+  currentPage = next;
+  loadProducts();
+}
+
+// Edit modal
+function buildProductEditModal() {
+  if (document.getElementById('product-edit-modal')) return;
+  const modal = document.createElement('div');
+  modal.id = 'product-edit-modal';
+  modal.style.cssText = 'display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:9999;align-items:center;justify-content:center;';
+  modal.innerHTML = `
+    <div style="background:var(--card);border-radius:var(--radius);padding:1.5rem;width:90%;max-width:560px;max-height:90vh;overflow-y:auto;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;">
+        <h2 style="font-size:1.125rem;font-weight:600;">Edit Product</h2>
+        <button onclick="closeProductEditModal()" class="btn-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="product-edit-form">
+        <input type="hidden" id="pedit-id">
+        <div class="form-group">
+          <label>Product Name</label>
+          <input class="form-input form-input-sm" type="text" id="pedit-name" required>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea class="form-textarea" id="pedit-description" rows="3"></textarea>
+        </div>
+        <div class="form-grid form-grid-2">
+          <div class="form-group">
+            <label>Price ($)</label>
+            <input class="form-input form-input-sm" type="number" step="0.01" id="pedit-price" required>
+          </div>
+          <div class="form-group">
+            <label>Stock</label>
+            <input class="form-input form-input-sm" type="number" id="pedit-stock" min="0">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select class="form-select" id="pedit-category"></select>
+        </div>
+        <div class="form-group">
+          <label>Image URL</label>
+          <input class="form-input form-input-sm" type="text" id="pedit-imageUrl" placeholder="https://...">
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem;">
+          <input type="checkbox" id="pedit-isActive" style="width:1rem;height:1rem;accent-color:var(--primary);">
+          <label for="pedit-isActive" style="font-size:0.875rem;font-weight:500;">Active (visible in store)</label>
+        </div>
+        <div style="display:flex;gap:0.75rem;justify-content:flex-end;">
+          <button type="button" onclick="closeProductEditModal()" class="btn btn-sm" style="background:var(--card);border:1px solid var(--border);">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="pedit-save-btn">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  `;
+  document.body.appendChild(modal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeProductEditModal(); });
+  document.getElementById('product-edit-form').addEventListener('submit', saveProductEdit);
+}
+
+async function openProductEditModal(productId) {
+  buildProductEditModal();
+  try {
+    const p = await adminGetProduct(productId);
+    document.getElementById('pedit-id').value = p.id;
+    document.getElementById('pedit-name').value = p.name || '';
+    document.getElementById('pedit-description').value = p.description || '';
+    document.getElementById('pedit-price').value = p.price || '';
+    document.getElementById('pedit-stock').value = p.stock ?? 0;
+    document.getElementById('pedit-imageUrl').value = p.imageUrl || '';
+    document.getElementById('pedit-isActive').checked = p.isActive !== false;
+    const catSelect = document.getElementById('pedit-category');
+    catSelect.innerHTML = allCategories.map(c =>
+      `<option value="${c.id}" ${c.id === p.categoryId ? 'selected' : ''}>${c.name}</option>`
+    ).join('');
+    document.getElementById('product-edit-modal').style.display = 'flex';
+  } catch (e) {
+    alert('Failed to load product: ' + e.message);
+  }
+}
+
+function closeProductEditModal() {
+  const m = document.getElementById('product-edit-modal');
+  if (m) m.style.display = 'none';
+}
+
+async function saveProductEdit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('pedit-save-btn');
+  btn.disabled = true; btn.textContent = 'Saving...';
+  try {
+    const id = document.getElementById('pedit-id').value;
+    await adminUpdateProduct(id, {
+      name: document.getElementById('pedit-name').value.trim(),
+      description: document.getElementById('pedit-description').value.trim(),
+      price: parseFloat(document.getElementById('pedit-price').value),
+      stock: parseInt(document.getElementById('pedit-stock').value) || 0,
+      categoryId: parseInt(document.getElementById('pedit-category').value),
+      imageUrl: document.getElementById('pedit-imageUrl').value.trim(),
+      isActive: document.getElementById('pedit-isActive').checked
+    });
+    closeProductEditModal();
+    showSuccess('Product updated successfully');
+    loadProducts();
+  } catch (e) {
+    alert('Failed to update: ' + e.message);
+  } finally {
+    btn.disabled = false; btn.textContent = 'Save Changes';
+  }
+}
+
+async function deleteProduct(id, name) {
+  if (!confirmDelete(name)) return;
+  try {
+    await adminDeleteProduct(id);
+    showSuccess('Product deleted');
+    loadProducts();
+  } catch (e) {
+    alert('Failed to delete: ' + e.message);
+  }
+}
+

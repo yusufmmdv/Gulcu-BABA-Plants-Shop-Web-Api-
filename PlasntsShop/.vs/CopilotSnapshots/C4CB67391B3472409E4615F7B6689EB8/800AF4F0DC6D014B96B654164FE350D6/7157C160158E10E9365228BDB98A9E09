@@ -1,0 +1,197 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse our complete collection of premium indoor plants. Filter by category, price, and light requirements.">
+  <title>All Plants - GÜLÇÜ BABA</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" role="banner">
+    <div class="container header-inner">
+      <div class="header-logo">
+        <a href="index.html" aria-label="GÜLÇÜ BABA Home">
+          <img src="assets/images/GULCU BABAA green.jpg" alt="GÜLÇÜ BABA" width="360" height="88">
+        </a>
+      </div>
+      <nav class="header-nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="products.html" class="active">All Products</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn-icon search-btn" aria-label="Open search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <a href="wishlist.html" class="btn-icon" aria-label="Wishlist">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </a>
+        <a href="cart.html" class="btn-icon" aria-label="Cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        </a>
+        <a href="login.html" class="btn-icon" aria-label="Account">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <button class="mobile-toggle" aria-label="Toggle menu">
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Search Modal -->
+  <div class="search-overlay" role="dialog" aria-label="Search">
+    <div class="search-modal">
+      <div class="search-modal-header">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search for plants, pots, accessories..." aria-label="Search">
+        <button class="search-modal-close" aria-label="Close search">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="search-results">
+        <p>Popular Searches</p>
+        <a href="product.html" class="search-result-item">
+          <img src="assets/images/plant-1.jpg" alt="Fiddle Leaf Fig">
+          <div><span>Fiddle Leaf Fig</span><small>Indoor Plants - $45.00</small></div>
+        </a>
+        <a href="product.html" class="search-result-item">
+          <img src="assets/images/plant-2.jpg" alt="Snake Plant">
+          <div><span>Snake Plant</span><small>Low Light Plants - $32.00</small></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page Banner -->
+  <section class="page-banner">
+    <div class="container">
+      <h1>All Plants</h1>
+      <p>Discover our full collection of hand-picked indoor plants</p>
+    </div>
+  </section>
+
+  <!-- Products Layout -->
+  <div class="container products-layout">
+    <!-- Sidebar -->
+    <aside class="products-sidebar" role="complementary">
+      <h3>Filters</h3>
+
+      <div class="filter-group">
+        <h4>Category</h4>
+        <label><input type="checkbox" checked> All Plants</label>
+        <label><input type="checkbox"> Tropical</label>
+        <label><input type="checkbox"> Succulents</label>
+        <label><input type="checkbox"> Low Light</label>
+        <label><input type="checkbox"> Flowering</label>
+        <label><input type="checkbox"> Trailing</label>
+        <label><input type="checkbox"> Pet Friendly</label>
+      </div>
+
+      <div class="filter-group">
+        <h4>Light Requirement</h4>
+        <label><input type="checkbox"> Bright Indirect</label>
+        <label><input type="checkbox"> Low Light</label>
+        <label><input type="checkbox"> Direct Sun</label>
+      </div>
+
+      <div class="filter-group">
+        <h4>Price Range</h4>
+        <input type="range" min="0" max="150" value="150" aria-label="Price range">
+        <div class="price-range-labels">
+          <span>$0</span>
+          <span>$150</span>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <h4>Size</h4>
+        <label><input type="checkbox"> Small (4"-6")</label>
+        <label><input type="checkbox"> Medium (8"-10")</label>
+        <label><input type="checkbox"> Large (12"+)</label>
+      </div>
+    </aside>
+
+    <!-- Products Grid -->
+    <main class="products-main">
+      <div class="products-header">
+        <p data-results-count>Loading products...</p>
+        <select aria-label="Sort products">
+          <option>Sort by: Featured</option>
+          <option>Price: Low to High</option>
+          <option>Price: High to Low</option>
+          <option>Newest First</option>
+          <option>Best Selling</option>
+        </select>
+      </div>
+
+      <div class="product-grid" data-products-grid></div>
+
+      <!-- Pagination -->
+      <nav class="pagination" aria-label="Products pagination">
+        <a href="#" aria-label="Previous page">&laquo;</a>
+        <span class="active" aria-current="page">1</span>
+        <a href="#">2</a>
+        <a href="#">3</a>
+        <a href="#">4</a>
+        <a href="#" aria-label="Next page">&raquo;</a>
+      </nav>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/images/GULCU BABAA green.jpg" alt="GÜLÇÜ BABA" class="footer-logo" width="300" height="73">
+          <p>We believe every space deserves a touch of nature. Our plants are carefully selected and nurtured to bring life and beauty into your home.</p>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="products.html">All Plants</a></li>
+            <li><a href="products.html">Tropical</a></li>
+            <li><a href="products.html">Succulents</a></li>
+            <li><a href="products.html">Low Light</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Shipping</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Account</h4>
+          <ul>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="profile.html">My Profile</a></li>
+            <li><a href="wishlist.html">Wishlist</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>2026 GÜLÇÜ BABA. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53A4.48 4.48 0 0 0 22.43.36a9 9 0 0 1-2.83 1.08A4.48 4.48 0 0 0 12 4.48v1A10.66 10.66 0 0 1 3 3s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/auth-navigation.js"></script>
+</body>
+</html>

@@ -55,6 +55,9 @@ namespace PlantsShop.Application.Services
             if (existing == null)
                 throw new NotFoundException("Category", id);
 
+            if (await _repo.HasProductsAsync(id))
+                throw new InvalidOperationException("Cannot delete category because it has associated products. Reassign or delete the products first.");
+
             await _repo.DeleteAsync(id);
         }
     }

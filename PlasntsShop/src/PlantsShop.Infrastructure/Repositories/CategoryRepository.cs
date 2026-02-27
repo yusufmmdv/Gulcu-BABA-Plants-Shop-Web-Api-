@@ -46,5 +46,10 @@ namespace PlantsShop.Infrastructure.Repositories
                 await _context.SaveChangesAsync();
             }
         }
+
+        public async Task<bool> HasProductsAsync(int id)
+        {
+            return await _context.Products.AnyAsync(p => p.CategoryId == id);
+        }
     }
 }
