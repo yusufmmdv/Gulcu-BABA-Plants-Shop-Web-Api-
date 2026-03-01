@@ -99,7 +99,7 @@ namespace PlantsShop.Application.Services
             return _mapper.Map<OrderDto>(order);
         }
 
-        public async Task UpdateOrderStatusAsync(int id, UpdateOrderStatusDto dto)
+        public async Task<string> UpdateOrderStatusAsync(int id, UpdateOrderStatusDto dto)
         {
             var order = await _orderRepo.GetByIdAsync(id);
             if (order == null)
@@ -107,6 +107,7 @@ namespace PlantsShop.Application.Services
 
             order.Status = dto.Status;
             await _orderRepo.UpdateAsync(order);
+            return order.UserId;
         }
     }
 }

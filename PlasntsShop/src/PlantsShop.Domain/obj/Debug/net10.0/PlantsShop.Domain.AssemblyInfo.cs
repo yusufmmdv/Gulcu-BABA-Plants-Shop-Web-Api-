@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PlantsShop.Domain")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+a2b5531adfea0b9f8817e67be2e168cf66e255e7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+76098cab864df4db5da78c2ac237da053aea9cc7")]
 [assembly: System.Reflection.AssemblyProductAttribute("PlantsShop.Domain")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PlantsShop.Domain")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

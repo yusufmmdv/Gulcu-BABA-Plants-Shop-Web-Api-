@@ -7,5 +7,8 @@ namespace PlantsShop.Application.Interfaces
         Task RegisterAsync(RegisterDto dto);
         Task RegisterAdminAsync(RegisterDto dto);
         Task<AuthResponseDto> LoginAsync(LoginDto dto);
+        Task<string> GenerateEmailConfirmationTokenAsync(string email);
+        Task<bool> ConfirmEmailAsync(string userId, string token);
+        Task<AuthResponseDto> GoogleLoginAsync(string idToken);
     }
 }

@@ -71,7 +71,7 @@ const API = {
                 throw new Error('Unauthorized - please login');
             }
 
-            // 204 No Content and other empty responses — skip json parsing
+            // 204 No Content and other empty responses ï¿½ skip json parsing
             const contentLength = response.headers.get('content-length');
             const contentType = response.headers.get('content-type') || '';
             const hasBody = response.status !== 204
@@ -80,11 +80,12 @@ const API = {
                 && contentType.includes('application/json');
 
             if (!response.ok) {
-                if (hasBody) {
+                let errMsg = `Request failed with status ${response.status}`;
+                try {
                     const errData = await response.json();
-                    throw new Error(errData.error || errData.message || `Request failed with status ${response.status}`);
-                }
-                throw new Error(`Request failed with status ${response.status}`);
+                    errMsg = errData.error || errData.message || errData.title || errMsg;
+                } catch (_) {}
+                throw new Error(errMsg);
             }
 
             if (!hasBody) return null;
@@ -98,6 +99,7 @@ const API = {
 
     // AUTH
     async login(email, password) {
+        this.clearAuth();
         const response = await this.request('/auth/login', {
             method: 'POST',
             body: JSON.stringify({ email, password })
@@ -117,6 +119,16 @@ const API = {
         const response = await this.request('/auth/register', {
             method: 'POST',
             body: JSON.stringify({ firstName, lastName, email, password })
+        });
+
+        return response;
+    },
+
+    async googleLogin(idToken) {
+        this.clearAuth();
+        const response = await this.request('/auth/google', {
+            method: 'POST',
+            body: JSON.stringify({ idToken })
         });
 
         this.setToken(response.token);
@@ -338,6 +350,24 @@ const API = {
         });
     },
 
+    // REVIEWS
+    async getProductReviews(productId) {
+        return await this.request(`/reviews/product/${productId}`);
+    },
+
+    async createReview(productId, rating, comment) {
+        return await this.request('/reviews', {
+            method: 'POST',
+            body: JSON.stringify({ productId, rating, comment })
+        });
+    },
+
+    async deleteReview(reviewId) {
+        return await this.request(`/reviews/${reviewId}`, {
+            method: 'DELETE'
+        });
+    },
+
     // UPLOAD
     async uploadImage(file) {
         const formData = new FormData();
@@ -394,44 +424,37 @@ const API = {
     },
 
     showNotification(message, type = 'info') {
-        const existing = document.getElementById('api-notification');
-        if (existing) existing.remove();
-
-        const colors = {
-            success: '#38a169',
-            error: '#e53e3e',
-            info: '#3182ce',
-            warning: '#d69e2e'
+        const icons = {
+            success: 'Success',
+            error: 'Error',
+            warning: 'Warning',
+            info: 'Info'
         };
 
-        const notification = document.createElement('div');
-        notification.id = 'api-notification';
-        notification.textContent = message;
-        notification.style.cssText = `
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: ${colors[type] || colors.info};
-            color: white;
-            padding: 12px 20px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            z-index: 99999;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            max-width: 320px;
-            animation: slideIn 0.3s ease;
-        `;
-
-        const style = document.getElementById('notification-style');
-        if (!style) {
-            const s = document.createElement('style');
-            s.id = 'notification-style';
-            s.textContent = '@keyframes slideIn { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:translateX(0); } }';
-            document.head.appendChild(s);
+        let container = document.querySelector('.toast-container');
+        if (!container) {
+            container = document.createElement('div');
+            container.className = 'toast-container';
+            document.body.appendChild(container);
         }
 
-        document.body.appendChild(notification);
-        setTimeout(() => { if (notification.parentNode) notification.remove(); }, 3500);
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        toast.innerHTML = `
+            <div class="toast-body">
+                <p class="toast-title">${icons[type] || 'Info'}</p>
+                <p class="toast-msg">${message}</p>
+            </div>
+            <button class="toast-close" onclick="this.closest('.toast').remove()">x</button>
+            <div class="toast-progress"></div>
+        `;
+
+        container.appendChild(toast);
+
+        setTimeout(() => {
+            toast.classList.add('toast-hiding');
+            setTimeout(() => toast.remove(), 300);
+        }, 4000);
     }
 };
 

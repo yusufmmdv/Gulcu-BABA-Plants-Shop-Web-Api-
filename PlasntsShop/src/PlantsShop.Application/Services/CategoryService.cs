@@ -45,8 +45,21 @@ namespace PlantsShop.Application.Services
             if (existing == null)
                 throw new NotFoundException("Category", dto.Id);
 
-            var entity = _mapper.Map<Category>(dto);
-            await _repo.UpdateAsync(entity);
+            existing.Name = dto.Name;
+            if (dto.ImageUrl != null)
+                existing.ImageUrl = dto.ImageUrl;
+
+            await _repo.UpdateAsync(existing);
+        }
+
+        public async Task UpdateImageAsync(int id, string imageUrl)
+        {
+            var existing = await _repo.GetByIdAsync(id);
+            if (existing == null)
+                throw new NotFoundException("Category", id);
+
+            existing.ImageUrl = imageUrl;
+            await _repo.UpdateAsync(existing);
         }
 
         public async Task DeleteAsync(int id)

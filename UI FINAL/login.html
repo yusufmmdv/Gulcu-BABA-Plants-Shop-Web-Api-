@@ -81,6 +81,15 @@
         </div>
         <button type="submit" class="btn btn-primary btn-lg">Sign In</button>
       </form>
+
+      <div style="display:flex;align-items:center;gap:12px;margin:16px 0;">
+        <hr style="flex:1;border:none;border-top:1px solid #e5e7eb;">
+        <span style="font-size:0.85rem;color:#9ca3af;">or</span>
+        <hr style="flex:1;border:none;border-top:1px solid #e5e7eb;">
+      </div>
+
+      <div id="google-signin-btn" style="display:flex;justify-content:center;"></div>
+
       <div class="form-link">
         Don't have an account? <a href="register.html">Create one</a>
       </div>
@@ -100,7 +109,8 @@
     </div>
   </footer>
 
-  <script src="js/api.js"></script>
-  <script src="js/login.js"></script>
+  <script src="https://accounts.google.com/gsi/client"></script>
+  <script src="js/api.js?v=5"></script>
+  <script src="js/login.js?v=5"></script>
 </body>
 </html>

@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   await loadProfile();
   await loadOrders();
   setupEventListeners();
+  startOrdersHub();
 });
 
 async function loadProfile() {
@@ -68,46 +69,56 @@ function displayOrders(orders) {
   if (!ordersContainer) return;
 
   if (!orders || orders.length === 0) {
-    ordersContainer.innerHTML = '<p>No orders yet.</p>';
+    ordersContainer.innerHTML = '<p style="color:var(--color-text-muted);text-align:center;padding:24px;">No orders yet.</p>';
     return;
   }
 
   const STATUS_NAMES = ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled'];
 
-  ordersContainer.innerHTML = orders.map(order => {
+  ordersContainer.innerHTML = orders.map((order, index) => {
+    const displayNum = orders.length - index;
     const statusStr = typeof order.status === 'string' ? order.status : (STATUS_NAMES[order.status] || 'Pending');
     const dateVal = order.orderDate || order.createdAt;
+    const itemCount = order.items ? order.items.length : 0;
     return `
-    <div class="order-card">
-      <div class="order-header">
-        <span>Order #${order.id}</span>
-        <span class="order-status status-${statusStr.toLowerCase()}">${statusStr}</span>
+    <div class="order-row">
+      <div>
+        <strong>Order #${displayNum}</strong>
+        <div style="font-size:0.85rem;color:var(--color-text-muted);">
+          ${dateVal ? new Date(dateVal).toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' }) : 'N/A'}
+          ${itemCount > 0 ? ` &middot; ${itemCount} item${itemCount > 1 ? 's' : ''}` : ''}
+        </div>
+        ${order.shippingAddress ? `<div style="font-size:0.8rem;color:var(--color-text-muted);">${order.shippingAddress}</div>` : ''}
       </div>
-      <div class="order-details">
-        <p><strong>Date:</strong> ${dateVal ? new Date(dateVal).toLocaleDateString() : 'N/A'}</p>
-        <p><strong>Total:</strong> $${order.totalAmount != null ? order.totalAmount.toFixed(2) : '0.00'}</p>
-        <p><strong>Address:</strong> ${order.shippingAddress || 'N/A'}</p>
-      </div>
-      <button class="btn btn-small" onclick="viewOrderDetails('${order.id}')">View Details</button>
+      <div style="font-weight:600;">$${order.totalAmount != null ? order.totalAmount.toFixed(2) : '0.00'}</div>
+      <span class="order-status ${statusStr.toLowerCase()}">${statusStr}</span>
+      <button class="btn btn-small" onclick="viewOrderDetails('${order.id}', ${displayNum})">View Details</button>
     </div>
   `}).join('');
 }
 
-async function viewOrderDetails(orderId) {
+async function viewOrderDetails(orderId, displayNum) {
   try {
     const order = await API.getOrder(orderId);
-    showOrderModal(order);
+    showOrderModal(order, displayNum);
   } catch (error) {
     API.handleAPIError(error);
   }
 }
 
-function showOrderModal(order) {
+function showOrderModal(order, displayNum) {
   const existing = document.querySelector('.modal');
   if (existing) existing.remove();
 
   const STATUS_NAMES = ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled'];
   const statusStr = typeof order.status === 'string' ? order.status : (STATUS_NAMES[order.status] || 'Pending');
+  const title = displayNum != null ? `Order #${displayNum}` : `Order #${order.id}`;
+
+  function resolveImg(url) {
+    if (!url) return 'assets/images/plant-1.jpg';
+    if (url.startsWith('http')) return url;
+    return 'http://localhost:5000' + url;
+  }
 
   const modal = document.createElement('div');
   modal.className = 'modal';
@@ -115,11 +126,11 @@ function showOrderModal(order) {
   modal.innerHTML = `
     <div class="modal-content" style="background:white;padding:24px;border-radius:12px;max-width:500px;width:90%;max-height:80vh;overflow-y:auto;">
       <button class="modal-close" onclick="this.closest('.modal').remove()" style="float:right;border:none;background:none;font-size:1.2rem;cursor:pointer;">×</button>
-      <h2>Order #${order.id}</h2>
+      <h2>${title}</h2>
       <div class="order-items">
         ${(order.items || []).map(item => `
           <div style="display:flex;gap:12px;margin-bottom:12px;align-items:center;">
-            <img src="${item.productImageUrl || item.image || 'assets/images/plant-1.jpg'}" alt="${item.productName || item.name}" style="width:60px;height:60px;object-fit:cover;border-radius:4px;">
+            <img src="${resolveImg(item.productImageUrl || item.image)}" alt="${item.productName || item.name}" style="width:60px;height:60px;object-fit:cover;border-radius:4px;" onerror="this.src='assets/images/plant-1.jpg'">
             <div>
               <strong>${item.productName || item.name}</strong>
               <p>Qty: ${item.quantity} | $${((item.unitPrice || item.price || 0) * item.quantity).toFixed(2)}</p>
@@ -183,6 +194,49 @@ function setupEventListeners() {
       }
     });
   }
+}
+
+function startOrdersHub() {
+  if (typeof signalR === 'undefined') return;
+
+  const token = localStorage.getItem('authToken');
+  if (!token) return;
+
+  const connection = new signalR.HubConnectionBuilder()
+    .withUrl('http://localhost:5000/hubs/orders', {
+      accessTokenFactory: () => token
+    })
+    .withAutomaticReconnect()
+    .configureLogging(signalR.LogLevel.Warning)
+    .build();
+
+  connection.on('OrderStatusUpdated', function (data) {
+    updateOrderStatusInDOM(data.orderId, data.status);
+  });
+
+  connection.start().catch(function (err) {
+    console.warn('SignalR connection failed:', err.message);
+  });
+}
+
+function updateOrderStatusInDOM(orderId, statusStr) {
+  const rows = document.querySelectorAll('.order-row');
+  if (!rows.length) return;
+
+  rows.forEach(function (row) {
+    const btn = row.querySelector('button');
+    if (!btn) return;
+    const onclickAttr = btn.getAttribute('onclick') || '';
+    if (!onclickAttr.includes("'" + orderId + "'") && !onclickAttr.includes('"' + orderId + '"')) return;
+
+    const badge = row.querySelector('.order-status');
+    if (badge) {
+      badge.className = 'order-status ' + statusStr.toLowerCase();
+      badge.textContent = statusStr;
+    }
+
+    API.showNotification('Order status updated to: ' + statusStr, 'success');
+  });
 }
 
 function generateColorFromEmail(email) {

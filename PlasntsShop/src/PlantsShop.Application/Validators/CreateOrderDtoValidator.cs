@@ -9,7 +9,7 @@ namespace PlantsShop.Application.Validators
         {
             RuleFor(x => x.ShippingAddress)
                 .NotEmpty().WithMessage("Shipping address is required")
-                .MinimumLength(10).WithMessage("Shipping address must be at least 10 characters")
+                .MinimumLength(3).WithMessage("Shipping address must be at least 3 characters")
                 .MaximumLength(200).WithMessage("Shipping address cannot exceed 200 characters");
 
             RuleFor(x => x.ContactPhone)

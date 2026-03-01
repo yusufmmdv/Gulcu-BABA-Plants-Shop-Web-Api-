@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
+using PlantsShop.API.Hubs;
 using PlantsShop.Application.DTOs.Orders;
 using PlantsShop.Application.Services;
 using System.Security.Claims;
@@ -12,10 +14,12 @@ namespace PlantsShop.API.Controllers
     public class OrdersController : ControllerBase
     {
         private readonly OrderService _service;
+        private readonly IHubContext<OrderHub> _hubContext;
 
-        public OrdersController(OrderService service)
+        public OrdersController(OrderService service, IHubContext<OrderHub> hubContext)
         {
             _service = service;
+            _hubContext = hubContext;
         }
 
         private string GetUserId() => User.FindFirstValue(ClaimTypes.NameIdentifier)!;
@@ -57,7 +61,15 @@ namespace PlantsShop.API.Controllers
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> UpdateOrderStatus(int id, UpdateOrderStatusDto dto)
         {
-            await _service.UpdateOrderStatusAsync(id, dto);
+            var userId = await _service.UpdateOrderStatusAsync(id, dto);
+            var statusName = dto.Status.ToString();
+
+            await _hubContext.Clients.Group($"user-{userId}")
+                .SendAsync("OrderStatusUpdated", new { orderId = id, status = statusName });
+
+            await _hubContext.Clients.Group("Admins")
+                .SendAsync("AdminOrderUpdated", new { orderId = id, status = statusName });
+
             return NoContent();
         }
     }

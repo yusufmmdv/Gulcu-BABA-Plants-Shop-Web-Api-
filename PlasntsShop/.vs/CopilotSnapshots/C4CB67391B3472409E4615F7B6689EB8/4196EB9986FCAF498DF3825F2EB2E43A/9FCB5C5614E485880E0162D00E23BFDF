@@ -1,0 +1,84 @@
+﻿using Microsoft.Extensions.Configuration;
+using PlantsShop.Application.Interfaces;
+using System.Net;
+using System.Net.Mail;
+
+namespace PlantsShop.Infrastructure.Services
+{
+    public class EmailService : IEmailService
+    {
+        private readonly IConfiguration _config;
+
+        public EmailService(IConfiguration config)
+        {
+            _config = config;
+        }
+
+        public async Task SendEmailConfirmationAsync(string toEmail, string userName, string confirmationLink)
+        {
+            var smtpHost = _config["Email:SmtpHost"]!;
+            var smtpPort = int.Parse(_config["Email:SmtpPort"]!);
+            var smtpUser = _config["Email:SmtpUser"]!;
+            var smtpPass = _config["Email:SmtpPass"]!;
+            var fromName = _config["Email:FromName"] ?? "Verdant Plants";
+
+            var subject = "Confirm your Verdant account";
+            var body = $@"
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset=""UTF-8"">
+  <style>
+    body {{ font-family: Arial, sans-serif; background: #f9fafb; margin: 0; padding: 0; }}
+    .wrapper {{ max-width: 560px; margin: 40px auto; background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }}
+    .header {{ background: #2d6a4f; padding: 32px; text-align: center; }}
+    .header h1 {{ color: #ffffff; margin: 0; font-size: 24px; letter-spacing: 1px; }}
+    .body {{ padding: 32px; }}
+    .body p {{ color: #374151; font-size: 15px; line-height: 1.6; margin: 0 0 16px; }}
+    .btn {{ display: inline-block; background: #2d6a4f; color: #ffffff !important; text-decoration: none; padding: 14px 32px; border-radius: 8px; font-size: 15px; font-weight: 600; margin: 8px 0 24px; }}
+    .footer {{ padding: 20px 32px; background: #f3f4f6; text-align: center; }}
+    .footer p {{ color: #9ca3af; font-size: 12px; margin: 0; }}
+    .link-fallback {{ word-break: break-all; color: #6b7280; font-size: 12px; }}
+  </style>
+</head>
+<body>
+  <div class=""wrapper"">
+    <div class=""header"">
+      <h1>🌿 Verdant Plants</h1>
+    </div>
+    <div class=""body"">
+      <p>Hi <strong>{userName}</strong>,</p>
+      <p>Thanks for signing up! Please confirm your email address to activate your account.</p>
+      <p style=""text-align:center"">
+        <a href=""{confirmationLink}"" class=""btn"">Confirm Email Address</a>
+      </p>
+      <p>If the button doesn't work, copy and paste this link into your browser:</p>
+      <p class=""link-fallback"">{confirmationLink}</p>
+      <p style=""color:#9ca3af;font-size:13px"">This link expires in 24 hours. If you didn't create an account, you can safely ignore this email.</p>
+    </div>
+    <div class=""footer"">
+      <p>© 2026 Verdant Plants. All rights reserved.</p>
+    </div>
+  </div>
+</body>
+</html>";
+
+            using var client = new SmtpClient(smtpHost, smtpPort)
+            {
+                EnableSsl = true,
+                Credentials = new NetworkCredential(smtpUser, smtpPass)
+            };
+
+            var mail = new MailMessage
+            {
+                From = new MailAddress(smtpUser, fromName),
+                Subject = subject,
+                Body = body,
+                IsBodyHtml = true
+            };
+            mail.To.Add(toEmail);
+
+            await client.SendMailAsync(mail);
+        }
+    }
+}

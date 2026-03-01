@@ -273,4 +273,10 @@ C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\ne
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\net10.0\compressed\x1tq6ut7kf-{0}-jafb7dq3aj-jafb7dq3aj.gz
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\net10.0\compressed\m8vm3hue8t-{0}-wy67cl6mcg-wy67cl6mcg.gz
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\net10.0\compressed\3dn8peylxl-{0}-etaac2jiaw-etaac2jiaw.gz
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\bin\Debug\net10.0\Google.Apis.dll
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\bin\Debug\net10.0\Google.Apis.Auth.dll
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\bin\Debug\net10.0\Google.Apis.Core.dll
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.Google.dll
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\bin\Debug\net10.0\System.Management.dll
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\bin\Debug\net10.0\runtimes\win\lib\net7.0\System.Management.dll
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt

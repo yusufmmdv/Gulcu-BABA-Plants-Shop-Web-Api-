@@ -117,34 +117,8 @@
         <h2>Shop by Category</h2>
         <p>Find the perfect plant for every room and every lifestyle.</p>
       </div>
-      <div class="categories-grid">
-        <a href="products.html" class="category-card">
-          <img src="assets/images/category-tropical.jpg" alt="Tropical Plants">
-          <div class="category-card-overlay">
-            <div>
-              <h3>Tropical Plants</h3>
-              <span>24 products</span>
-            </div>
-          </div>
-        </a>
-        <a href="products.html" class="category-card">
-          <img src="assets/images/category-succulents.jpg" alt="Succulents">
-          <div class="category-card-overlay">
-            <div>
-              <h3>Succulents</h3>
-              <span>18 products</span>
-            </div>
-          </div>
-        </a>
-        <a href="products.html" class="category-card">
-          <img src="assets/images/category-low-light.jpg" alt="Low Light Plants">
-          <div class="category-card-overlay">
-            <div>
-              <h3>Low Light Plants</h3>
-              <span>15 products</span>
-            </div>
-          </div>
-        </a>
+      <div class="categories-grid" id="categoriesGrid">
+        <p style="grid-column:1/-1;text-align:center;padding:40px;color:#6b7280;">Loading...</p>
       </div>
     </div>
   </section>
@@ -166,7 +140,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="assets/images/logo.svg" alt="GÜLÇÜ BABA" class="footer-logo" width="140" height="32">
+          <h3 style="font-size: 1.5rem; margin-bottom: 12px; color: var(--color-white);">GÜLÇÜ BABA</h3>
           <p>We believe every space deserves a touch of nature. Our plants are carefully selected and nurtured to bring life and beauty into your home.</p>
         </div>
         <div>
@@ -217,8 +191,10 @@
     </div>
   </footer>
 
-  <script src="js/api.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/api.js?v=5"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/main.js?v=2"></script>
   <script src="js/auth-navigation.js"></script>
   <script src="js/site-settings.js"></script>
   <script>
@@ -291,6 +267,43 @@
         }).join('');
       } catch (err) {
         container.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px;color:#999;">Failed to load products.</p>';
+      }
+
+      // Load categories from API
+      const categoryImages = {
+        'Indoor Plants':    'assets/images/category-tropical.jpg',
+        'Outdoor Plants':   'assets/images/category-low-light.jpg',
+        'Succulents':       'assets/images/category-succulents.jpg',
+        'Flowering Plants': 'assets/images/plant-3.jpg',
+        'Trees':            'assets/images/plant-5.jpg',
+        'Herbs':            'assets/images/plant-7.jpg'
+      };
+
+      const catGrid = document.getElementById('categoriesGrid');
+      if (catGrid) {
+        try {
+          const categories = await API.getCategories();
+          const list = Array.isArray(categories) ? categories : (categories.data || []);
+          if (list.length === 0) {
+            catGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px;color:#6b7280;">No categories found.</p>';
+          } else {
+            catGrid.innerHTML = list.map(cat => {
+              const img = cat.imageUrl || categoryImages[cat.name] || 'assets/images/plant-1.jpg';
+              return `
+                <a href="products.html?category=${cat.id}" class="category-card">
+                  <img src="${img}" alt="${cat.name}" loading="lazy" onerror="this.src='assets/images/plant-1.jpg'">
+                  <div class="category-card-overlay">
+                    <div>
+                      <h3>${cat.name}</h3>
+                    </div>
+                  </div>
+                </a>
+              `;
+            }).join('');
+          }
+        } catch (err) {
+          catGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px;color:#999;">Failed to load categories.</p>';
+        }
       }
     });
   </script>

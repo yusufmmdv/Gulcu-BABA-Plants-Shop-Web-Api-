@@ -14,31 +14,28 @@ function setupEventListeners() {
 async function handleContactSubmit(e) {
   e.preventDefault();
 
-  const formData = new FormData(e.target);
-  const data = Object.fromEntries(formData);
+  const firstName = document.getElementById('firstName')?.value?.trim() || '';
+  const lastName  = document.getElementById('lastName')?.value?.trim()  || '';
+  const name      = lastName ? `${firstName} ${lastName}` : firstName;
+  const email     = document.getElementById('contactEmail')?.value?.trim() || '';
+  const subject   = document.getElementById('subject')?.value?.trim() || '';
+  const message   = document.getElementById('message')?.value?.trim() || '';
 
-  // Validation
-  if (!data.name || !data.email || !data.message) {
-    API.showNotification('Lütfən bütün məlumatları doldurun', 'warning');
+  if (!name || !email || !subject || !message) {
+    API.showNotification('Lutfen butun melumatları doldurun', 'warning');
     return;
   }
 
-  if (!isValidEmail(data.email)) {
-    API.showNotification('Lütfən düzgün e-mail adresi daxil edin', 'error');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    API.showNotification('Lutfen duzgun e-mail adresi daxil edin', 'error');
     return;
   }
 
   try {
-    const response = await API.sendContactMessage(data);
-    
-    API.showNotification('Mesajınız göndərildi! Tezliklə cavab alacaqsınız.', 'success');
+    await API.sendContactMessage(name, email, subject, message);
+    API.showNotification('Mesajiniz gonderildi! Tezlikle cavab alacaqsiniz.', 'success');
     e.target.reset();
   } catch (error) {
     API.handleAPIError(error);
   }
-}
-
-function isValidEmail(email) {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  return emailRegex.test(email);
 }

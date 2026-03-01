@@ -1,5 +1,6 @@
 // Product Detail Page JavaScript
 let currentProduct = null;
+let currentProductId = null;
 
 function resolveImageUrl(url) {
   if (!url) return null;
@@ -16,7 +17,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
+  currentProductId = parseInt(productId);
   await loadProduct(productId);
+  await loadReviews(productId);
+  initReviewForm();
 });
 
 async function loadProduct(productId) {
@@ -186,4 +190,143 @@ function showError(message) {
   if (detail) {
     detail.innerHTML = `<div class="container" style="padding:60px 0;text-align:center;color:#dc2626;font-size:1.2rem;">${message} <a href="products.html" style="color:var(--color-green-dark);text-decoration:underline;">Back to shop</a></div>`;
   }
+}
+
+// ============================================================
+// REVIEWS
+// ============================================================
+
+async function loadReviews(productId) {
+  try {
+    const reviews = await API.getProductReviews(productId);
+    renderReviews(Array.isArray(reviews) ? reviews : []);
+  } catch (e) {
+    console.error('Reviews load error:', e);
+    renderReviews([]);
+  }
+}
+
+function renderReviews(reviews) {
+  const list = document.getElementById('reviews-list');
+  const avgEl = document.getElementById('reviews-avg');
+  const avgStars = document.getElementById('reviews-avg-stars');
+  const countEl = document.getElementById('reviews-count');
+  if (!list) return;
+
+  if (reviews.length === 0) {
+    if (avgEl) avgEl.textContent = '—';
+    if (countEl) countEl.textContent = 'No reviews yet';
+    if (avgStars) avgStars.innerHTML = renderStars(0);
+    list.innerHTML = '<div class="reviews-empty">Be the first to review this product!</div>';
+    return;
+  }
+
+  const avg = reviews.reduce((s, r) => s + r.rating, 0) / reviews.length;
+  if (avgEl) avgEl.textContent = avg.toFixed(1);
+  if (countEl) countEl.textContent = `${reviews.length} review${reviews.length !== 1 ? 's' : ''}`;
+  if (avgStars) avgStars.innerHTML = renderStars(avg);
+
+  const currentUser = API.getUserData();
+  const isAdmin = API.isAdmin();
+
+  list.innerHTML = reviews.map(r => {
+    const canDelete = currentUser && (isAdmin || r.userId === getCurrentUserId());
+    const initials = r.userName ? r.userName.charAt(0).toUpperCase() : '?';
+    const date = new Date(r.createdAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+    return `
+      <div class="review-card" id="review-${r.id}">
+        <div class="review-card-header">
+          <div class="review-card-meta">
+            <div class="review-avatar">${initials}</div>
+            <div>
+              <div class="review-author">${escapeHtml(r.userName)}</div>
+              <div class="review-date">${date}</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="stars">${renderStars(r.rating)}</div>
+            ${canDelete ? `<button class="review-delete-btn" onclick="deleteReview(${r.id})" title="Delete review">?</button>` : ''}
+          </div>
+        </div>
+        <div class="review-card-body">${escapeHtml(r.comment)}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderStars(rating) {
+  let html = '';
+  for (let i = 1; i <= 5; i++) {
+    html += `<span class="star ${i <= Math.round(rating) ? 'filled' : ''}">&#9733;</span>`;
+  }
+  return html;
+}
+
+function initReviewForm() {
+  const formCard = document.getElementById('review-form-card');
+  const loginNotice = document.getElementById('review-login-notice');
+  if (!formCard || !loginNotice) return;
+
+  if (API.isAuthenticated()) {
+    formCard.style.display = 'block';
+  } else {
+    loginNotice.style.display = 'block';
+  }
+}
+
+async function submitReview() {
+  if (!currentProductId) return;
+
+  const ratingInput = document.querySelector('input[name="rating"]:checked');
+  const commentInput = document.getElementById('review-comment');
+  const btn = document.querySelector('.review-form-actions .btn');
+
+  if (!ratingInput) {
+    API.showNotification('Please select a rating.', 'warning');
+    return;
+  }
+  const comment = commentInput?.value?.trim() || '';
+  if (comment.length < 3) {
+    API.showNotification('Please write a comment (at least 3 characters).', 'warning');
+    return;
+  }
+
+  try {
+    if (btn) { btn.disabled = true; btn.textContent = 'Submitting...'; }
+    await API.createReview(currentProductId, parseInt(ratingInput.value), comment);
+    API.showNotification('Review submitted!', 'success');
+    if (commentInput) commentInput.value = '';
+    if (ratingInput) ratingInput.checked = false;
+    document.getElementById('review-form-card').style.display = 'none';
+    await loadReviews(currentProductId);
+  } catch (error) {
+    API.handleAPIError(error);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Submit Review'; }
+  }
+}
+
+async function deleteReview(reviewId) {
+  if (!confirm('Delete this review?')) return;
+  try {
+    await API.deleteReview(reviewId);
+    API.showNotification('Review deleted.', 'info');
+    await loadReviews(currentProductId);
+  } catch (error) {
+    API.handleAPIError(error);
+  }
+}
+
+function getCurrentUserId() {
+  const token = API.getToken();
+  if (!token) return null;
+  try {
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    return payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'] || payload.sub || null;
+  } catch { return null; }
+}
+
+function escapeHtml(str) {
+  if (!str) return '';
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }

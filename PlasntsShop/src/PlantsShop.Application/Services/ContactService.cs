@@ -1,5 +1,6 @@
 using AutoMapper;
 using PlantsShop.Application.DTOs.Contact;
+using PlantsShop.Application.Interfaces;
 using PlantsShop.Domain.Entities;
 using PlantsShop.Domain.Interfaces;
 
@@ -9,17 +10,22 @@ namespace PlantsShop.Application.Services
     {
         private readonly IContactRepository _repo;
         private readonly IMapper _mapper;
+        private readonly IEmailService _emailService;
 
-        public ContactService(IContactRepository repo, IMapper mapper)
+        public ContactService(IContactRepository repo, IMapper mapper, IEmailService emailService)
         {
             _repo = repo;
             _mapper = mapper;
+            _emailService = emailService;
         }
 
         public async Task<ContactMessageDto> CreateMessageAsync(CreateContactMessageDto dto)
         {
             var entity = _mapper.Map<ContactMessage>(dto);
             var created = await _repo.AddAsync(entity);
+
+            await _emailService.SendContactMessageAsync(dto.Name, dto.Email, dto.Subject, dto.Message);
+
             return _mapper.Map<ContactMessageDto>(created);
         }
 

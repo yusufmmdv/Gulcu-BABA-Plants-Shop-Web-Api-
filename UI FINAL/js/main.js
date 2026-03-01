@@ -166,51 +166,34 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // --- Load Featured Products from API ---
 function loadFeaturedProducts() {
-  const API_URL = 'https://localhost:5001/api/products';
   const featuredContainer = document.getElementById('featuredProducts');
 
-  // Если контейнера нет, выходим
-  if (!featuredContainer) {
-    console.log('Featured products container not found');
-    return;
-  }
+  if (!featuredContainer) return;
 
-  // Выполняем GET запрос к API
-  fetch(API_URL)
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-      return response.json();
-    })
-    .then(products => {
-      // Проверяем, что получили массив
-      if (!Array.isArray(products)) {
-        throw new Error('API response is not an array');
+  if (typeof API === 'undefined') return;
+
+  API.getProducts()
+    .then(function (products) {
+      if (!Array.isArray(products) || products.length === 0) {
+        featuredContainer.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#999;">No products yet.</p>';
+        return;
       }
 
-      // Берем первые 4 продукта
       const featured = products.slice(0, 4);
-
-      // Очищаем контейнер
       featuredContainer.innerHTML = '';
 
-      // Создаем карточки для каждого продукта
-      featured.forEach(product => {
-        // Используем изображение по умолчанию если нет imageUrl
+      featured.forEach(function (product) {
         const imageUrl = product.imageUrl || 'assets/images/plant-1.jpg';
-        
-        // Создаем HTML структуру карточки
         const productCard = document.createElement('div');
         productCard.className = 'product-card';
         productCard.innerHTML = `
           <a href="product.html?id=${product.id}">
             <div class="product-card-image">
-              <img src="${imageUrl}" alt="${product.name}" loading="lazy">
+              <img src="${imageUrl}" alt="${product.name}" loading="lazy" onerror="this.src='assets/images/plant-1.jpg'">
             </div>
             <div class="product-card-body">
               <h3>${product.name}</h3>
-              <div class="product-card-category">${product.category || 'Product'}</div>
+              <div class="product-card-category">${product.categoryName || product.category || ''}</div>
               <div class="product-card-footer">
                 <span class="product-card-price">$${product.price?.toFixed(2) || '0.00'}</span>
                 <span class="btn btn-primary btn-sm">Add to Cart</span>
@@ -218,18 +201,13 @@ function loadFeaturedProducts() {
             </div>
           </a>
         `;
-
-        // Добавляем карточку в контейнер
         featuredContainer.appendChild(productCard);
       });
-
-      console.log(`Successfully loaded ${featured.length} featured products`);
     })
-    .catch(error => {
-      console.error('Error loading products:', error);
-      // Показываем сообщение об ошибке в контейнере
+    .catch(function (error) {
+      console.error('Error loading featured products:', error);
       if (featuredContainer) {
-        featuredContainer.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #999;">Failed to load products. Please try again later.</p>`;
+        featuredContainer.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#999;">Could not connect to server. Please make sure the backend is running.</p>';
       }
     });
 }

@@ -47,6 +47,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   loadOrders();
+  startAdminOrdersHub();
 });
 
 async function loadOrders() {
@@ -190,5 +191,43 @@ async function viewOrderDetails(orderId) {
     modal.addEventListener('click', function(e) { if (e.target === modal) modal.remove(); });
   } catch (e) {
     alert('Failed to load order: ' + e.message);
+  }
+}
+
+function startAdminOrdersHub() {
+  if (typeof signalR === 'undefined') return;
+
+  const token = localStorage.getItem('authToken');
+  if (!token) return;
+
+  const connection = new signalR.HubConnectionBuilder()
+    .withUrl('http://localhost:5000/hubs/orders', {
+      accessTokenFactory: () => token
+    })
+    .withAutomaticReconnect()
+    .configureLogging(signalR.LogLevel.Warning)
+    .build();
+
+  connection.on('AdminOrderUpdated', function (data) {
+    updateAdminOrderStatusInDOM(data.orderId, data.status);
+  });
+
+  connection.start().catch(function (err) {
+    console.warn('Admin SignalR connection failed:', err.message);
+  });
+}
+
+function updateAdminOrderStatusInDOM(orderId, statusStr) {
+  const select = document.querySelector(`tr td select[onchange="updateOrderStatus(${orderId}, this.value)"]`);
+  if (!select) return;
+
+  const statusIndex = ORDER_STATUS_NAMES.indexOf(statusStr);
+  if (statusIndex !== -1) select.value = String(statusIndex);
+
+  const row = select.closest('tr');
+  if (row) {
+    row.style.transition = 'background 0.4s';
+    row.style.background = 'rgba(16,185,129,0.08)';
+    setTimeout(function () { row.style.background = ''; }, 1500);
   }
 }

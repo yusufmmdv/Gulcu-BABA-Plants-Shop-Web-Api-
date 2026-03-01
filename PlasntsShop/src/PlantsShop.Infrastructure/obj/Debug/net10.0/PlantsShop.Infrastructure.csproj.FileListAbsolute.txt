@@ -16,3 +16,5 @@ C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\o
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\obj\Debug\net10.0\PlantsShop.Infrastructure.genruntimeconfig.cache
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\obj\Debug\net10.0\ref\PlantsShop.Infrastructure.dll
 C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\obj\Debug\net10.0\PlantsShop.Infrastructure.sourcelink.json
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\bin\Debug\net10.0\PlantsShop.Application.dll
+C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.Infrastructure\bin\Debug\net10.0\PlantsShop.Application.pdb

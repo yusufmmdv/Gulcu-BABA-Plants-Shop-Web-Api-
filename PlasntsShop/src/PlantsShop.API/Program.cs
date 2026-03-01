@@ -15,6 +15,8 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 using PlantsShop.Infrastructure.Middleware;
+using PlantsShop.Infrastructure.Services;
+using PlantsShop.API.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -32,25 +34,30 @@ builder.Services.AddControllers()
 // ========================
 builder.Services.AddCors(options =>
 {
-    // Development: разрешить всё
     options.AddPolicy("AllowAll", policy =>
     {
-        policy.AllowAnyOrigin()
-              .AllowAnyMethod()
-              .AllowAnyHeader();
-    });
-
-    // Production: только конкретные origins
-    options.AddPolicy("Production", policy =>
-    {
         policy.WithOrigins(
-                "http://localhost:3000",      // React dev
-                "http://localhost:4200",      // Angular dev
-                "https://yourdomain.com"      // Production frontend
+                "http://localhost:5500",
+                "http://127.0.0.1:5500",
+                "http://localhost:3000",
+                "http://localhost:4200",
+                "null"
               )
               .AllowAnyMethod()
               .AllowAnyHeader()
-              .AllowCredentials();            // Для cookies/auth
+              .AllowCredentials();
+    });
+
+    options.AddPolicy("Production", policy =>
+    {
+        policy.WithOrigins(
+                "http://localhost:3000",
+                "http://localhost:4200",
+                "https://yourdomain.com"
+              )
+              .AllowAnyMethod()
+              .AllowAnyHeader()
+              .AllowCredentials();
     });
 });
 
@@ -100,6 +107,19 @@ builder.Services.AddAuthentication(options =>
         ValidAudience = jwtAudience,
         IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey!))
     };
+
+    // SignalR: read token from query string
+    options.Events = new JwtBearerEvents
+    {
+        OnMessageReceived = context =>
+        {
+            var accessToken = context.Request.Query["access_token"];
+            var path = context.HttpContext.Request.Path;
+            if (!string.IsNullOrEmpty(accessToken) && path.StartsWithSegments("/hubs"))
+                context.Token = accessToken;
+            return Task.CompletedTask;
+        }
+    };
 });
 
 builder.Services.AddAuthorization();
@@ -114,6 +134,8 @@ builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IWishlistRepository, WishlistRepository>();
 builder.Services.AddScoped<IContactRepository, ContactRepository>();
 builder.Services.AddScoped<IBlogRepository, BlogRepository>();
+builder.Services.AddScoped<IProductReviewRepository, ProductReviewRepository>();
+builder.Services.AddScoped<IChatRepository, ChatRepository>();
 
 // ========================
 // Services
@@ -125,7 +147,9 @@ builder.Services.AddScoped<OrderService>();
 builder.Services.AddScoped<WishlistService>();
 builder.Services.AddScoped<ContactService>();
 builder.Services.AddScoped<BlogService>();
+builder.Services.AddScoped<ProductReviewService>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IEmailService, EmailService>();
 
 // ========================
 // FluentValidation
@@ -147,6 +171,11 @@ builder.Services.AddSwaggerGen(c =>
 {
     c.InferSecuritySchemes();
 });
+
+// ========================
+// SignalR
+// ========================
+builder.Services.AddSignalR();
 
 var app = builder.Build();
 
@@ -197,5 +226,7 @@ app.UseAuthorization();
 
 app.MapControllers();
 app.MapHealthChecks("/health");
+app.MapHub<OrderHub>("/hubs/orders");
+app.MapHub<ChatHub>("/hubs/chat");
 
 app.Run();

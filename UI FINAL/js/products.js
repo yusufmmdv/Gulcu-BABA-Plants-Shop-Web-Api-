@@ -39,7 +39,13 @@ async function loadProducts() {
     allProducts = Array.isArray(products) ? products : (products.data || []);
     applyFilters();
   } catch (error) {
-    API.handleAPIError(error);
+    console.error('Failed to load products:', error);
+    const productsGrid = document.querySelector('[data-products-grid]');
+    if (productsGrid) {
+      productsGrid.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px;color:#6b7280;">Could not connect to server. Please make sure the backend is running and try again.</p>';
+    }
+    const resultsCount = document.querySelector('[data-results-count]');
+    if (resultsCount) resultsCount.textContent = 'Failed to load products';
   } finally {
     setLoadingState(false);
   }

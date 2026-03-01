@@ -47,6 +47,14 @@ namespace PlantsShop.Infrastructure.Data
                 entity.Property(o => o.TotalAmount)
                       .HasColumnType("decimal(18,4)");
             });
+
+            modelBuilder.Entity<ProductReview>(entity =>
+            {
+                entity.HasOne(r => r.Product)
+                      .WithMany()
+                      .HasForeignKey(r => r.ProductId)
+                      .OnDelete(DeleteBehavior.Cascade);
+            });
         }
 
         public DbSet<Product> Products => Set<Product>();
@@ -59,5 +67,7 @@ namespace PlantsShop.Infrastructure.Data
         public DbSet<WishlistItem> WishlistItems => Set<WishlistItem>();
         public DbSet<ContactMessage> ContactMessages => Set<ContactMessage>();
         public DbSet<Blog> Blogs => Set<Blog>();
+        public DbSet<ProductReview> ProductReviews => Set<ProductReview>();
+        public DbSet<ChatMessage> ChatMessages => Set<ChatMessage>();
     }
 }

@@ -29,16 +29,36 @@ namespace PlantsShop.API.Controllers
             try
             {
                 await _authService.RegisterAsync(dto);
+                return Ok(new { message = "CONFIRM_EMAIL" });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { error = ex.Message });
+            }
+        }
 
-                // Автоматически логиним пользователя после регистрации
-                var loginDto = new LoginDto
-                {
-                    Email = dto.Email,
-                    Password = dto.Password
-                };
-                var result = await _authService.LoginAsync(loginDto);
+        [HttpGet("confirm-email")]
+        [AllowAnonymous]
+        public async Task<IActionResult> ConfirmEmail([FromQuery] string userId, [FromQuery] string token)
+        {
+            if (string.IsNullOrEmpty(userId) || string.IsNullOrEmpty(token))
+                return BadRequest(new { error = "Invalid confirmation link" });
 
-                return Ok(result); // Возвращаем token
+            var success = await _authService.ConfirmEmailAsync(userId, token);
+            if (!success)
+                return BadRequest(new { error = "Email confirmation failed. The link may have expired." });
+
+            return Ok(new { message = "Email confirmed successfully. You can now log in." });
+        }
+
+        [HttpPost("resend-confirmation")]
+        [AllowAnonymous]
+        public async Task<IActionResult> ResendConfirmation([FromBody] ResendConfirmationDto dto)
+        {
+            try
+            {
+                await _authService.GenerateEmailConfirmationTokenAsync(dto.Email);
+                return Ok(new { message = "Confirmation email sent." });
             }
             catch (Exception ex)
             {
@@ -72,6 +92,8 @@ namespace PlantsShop.API.Controllers
             }
             catch (Exception ex)
             {
+                if (ex.Message == "EMAIL_NOT_CONFIRMED")
+                    return BadRequest(new { error = "EMAIL_NOT_CONFIRMED" });
                 return BadRequest(new { error = ex.Message });
             }
         }
@@ -146,6 +168,21 @@ namespace PlantsShop.API.Controllers
             }
 
             return Ok(result);
+        }
+
+        [HttpPost("google")]
+        [AllowAnonymous]
+        public async Task<IActionResult> GoogleLogin([FromBody] GoogleLoginDto dto)
+        {
+            try
+            {
+                var result = await _authService.GoogleLoginAsync(dto.IdToken);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { error = ex.Message });
+            }
         }
     }
 }

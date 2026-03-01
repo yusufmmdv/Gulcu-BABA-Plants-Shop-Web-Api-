@@ -1,11 +1,4 @@
-let checkoutCart = null;
-
-function resolveImageUrl(url) {
-  if (!url) return null;
-  if (url.startsWith('http')) return url;
-  return 'http://localhost:5000' + url;
-}
-
+// Checkout Page JavaScript
 document.addEventListener('DOMContentLoaded', async () => {
   const token = localStorage.getItem('authToken');
   if (!token) {
@@ -13,106 +6,57 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
-  setupPageInteractions();
-  await loadCheckoutData();
-  setupCheckoutSubmit();
+  await loadCartSummary();
+  setupCheckoutForm();
 });
 
-function setupPageInteractions() {
-  const mobileToggle = document.querySelector('.mobile-toggle');
-  const headerNav = document.querySelector('.header-nav');
-  if (mobileToggle && headerNav) {
-    mobileToggle.addEventListener('click', function () {
-      headerNav.classList.toggle('active');
-      this.classList.toggle('active');
-      document.body.style.overflow = headerNav.classList.contains('active') ? 'hidden' : '';
-    });
-  }
-
-  const searchBtn = document.querySelector('.search-btn');
-  const searchOverlay = document.querySelector('.search-overlay');
-  const searchClose = document.querySelector('.search-modal-close');
-
-  if (searchBtn) {
-    searchBtn.addEventListener('click', () => {
-      if (searchOverlay) {
-        searchOverlay.classList.add('active');
-        document.body.style.overflow = 'hidden';
-      }
-    });
-  }
-
-  if (searchClose) {
-    searchClose.addEventListener('click', () => {
-      if (searchOverlay) {
-        searchOverlay.classList.remove('active');
-        document.body.style.overflow = '';
-      }
-    });
-  }
-
-  if (searchOverlay) {
-    searchOverlay.addEventListener('click', (event) => {
-      if (event.target === searchOverlay) {
-        searchOverlay.classList.remove('active');
-        document.body.style.overflow = '';
-      }
-    });
-  }
-
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && searchOverlay) {
-      searchOverlay.classList.remove('active');
-      document.body.style.overflow = '';
-    }
-  });
-}
-
-async function loadCheckoutData() {
+async function loadCartSummary() {
   const itemsContainer = document.querySelector('[data-checkout-items]');
-
   try {
-    checkoutCart = await API.getCart();
-    const items = checkoutCart && checkoutCart.items ? checkoutCart.items : [];
+    const cart = await API.getCart();
+    const items = cart && cart.items ? cart.items : [];
 
     if (items.length === 0) {
       if (itemsContainer) {
         itemsContainer.innerHTML = '<p style="text-align:center;padding:24px;color:#6b7280;">Your cart is empty.</p>';
       }
-      API.showNotification('Your cart is empty', 'error');
-      setTimeout(() => {
-        window.location.href = 'cart.html';
-      }, 800);
+      updateSummary(0);
       return;
     }
 
-    renderCheckoutItems(items);
-    const subtotalVal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-    updateSummary(checkoutCart.totalAmount != null ? checkoutCart.totalAmount : subtotalVal);
+    if (itemsContainer) {
+      itemsContainer.innerHTML = items.map(item => {
+        const img = resolveImg(item.productImageUrl);
+        return `
+          <div class="checkout-item">
+            <div class="checkout-item-image">
+              <img src="${img}" alt="${item.productName}" onerror="this.src='assets/images/plant-1.jpg'">
+            </div>
+            <div class="checkout-item-info">
+              <h4>${item.productName}</h4>
+              <p>Qty: ${item.quantity}</p>
+            </div>
+            <div class="checkout-item-price">$${(item.price * item.quantity).toFixed(2)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const subtotal = cart.totalAmount != null
+      ? cart.totalAmount
+      : items.reduce((s, i) => s + i.price * i.quantity, 0);
+    updateSummary(subtotal);
   } catch (error) {
-    API.handleAPIError(error);
+    if (itemsContainer) {
+      itemsContainer.innerHTML = '<p style="text-align:center;padding:24px;color:#6b7280;">Could not load cart.</p>';
+    }
   }
 }
 
-function renderCheckoutItems(items) {
-  const itemsContainer = document.querySelector('[data-checkout-items]');
-  if (!itemsContainer) return;
-
-  itemsContainer.innerHTML = items.map(item => {
-    const img = resolveImageUrl(item.productImageUrl) || 'assets/images/plant-1.jpg';
-    return `
-      <div class="checkout-item">
-        <div class="checkout-item-image">
-          <img src="${img}" alt="${item.productName}" loading="lazy" onerror="this.src='assets/images/plant-1.jpg'">
-        </div>
-        <div class="checkout-item-info">
-          <h4>${item.productName}</h4>
-          <p>Qty: ${item.quantity}</p>
-        </div>
-        <div class="checkout-item-price">$${(item.price * item.quantity).toFixed(2)}</div>
-      </div>
-    `;
-  }).join('');
+function resolveImg(url) {
+  if (!url) return 'assets/images/plant-1.jpg';
+  if (url.startsWith('http')) return url;
+  return 'http://localhost:5000' + url;
 }
 
 function updateSummary(subtotal) {
@@ -120,58 +64,54 @@ function updateSummary(subtotal) {
   const tax = subtotal * 0.085;
   const total = subtotal + shipping + tax;
 
-  const sub = document.querySelector('[data-subtotal]');
-  const ship = document.querySelector('[data-shipping]');
+  const sub   = document.querySelector('[data-subtotal]');
+  const ship  = document.querySelector('[data-shipping]');
   const taxEl = document.querySelector('[data-tax]');
-  const tot = document.querySelector('[data-total]');
+  const tot   = document.querySelector('[data-total]');
 
-  if (sub) sub.textContent = `$${subtotal.toFixed(2)}`;
-  if (ship) ship.textContent = subtotal > 0 ? `$${shipping.toFixed(2)}` : 'Free';
+  if (sub)   sub.textContent   = `$${subtotal.toFixed(2)}`;
+  if (ship)  ship.textContent  = subtotal > 0 ? `$${shipping.toFixed(2)}` : 'Free';
   if (taxEl) taxEl.textContent = `$${tax.toFixed(2)}`;
-  if (tot) tot.textContent = `$${total.toFixed(2)}`;
+  if (tot)   tot.textContent   = `$${total.toFixed(2)}`;
 }
 
-function setupCheckoutSubmit() {
+function setupCheckoutForm() {
   const form = document.querySelector('[data-checkout-form]');
-  const btn = document.querySelector('[data-place-order-btn]');
-  if (!form || !btn) return;
+  if (!form) return;
 
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
 
-    if (!checkoutCart || !checkoutCart.items || checkoutCart.items.length === 0) {
-      API.showNotification('Your cart is empty', 'error');
+    const shippingAddress = (document.getElementById('shippingAddress')?.value || '').trim();
+    const contactPhone    = (document.getElementById('contactPhone')?.value    || '').trim();
+    const btn = form.querySelector('[data-place-order-btn]');
+
+    if (!shippingAddress) {
+      API.showNotification('Please enter your shipping address.', 'error');
       return;
     }
-
-    const shippingAddress = form.shippingAddress.value.trim();
-    const contactPhone = form.contactPhone.value.trim();
-
-    if (!shippingAddress || !contactPhone) {
-      API.showNotification('Please fill all required fields', 'error');
+    if (shippingAddress.length < 3) {
+      API.showNotification('Shipping address must be at least 3 characters long.', 'error');
+      return;
+    }
+    if (!contactPhone) {
+      API.showNotification('Please enter your contact phone.', 'error');
       return;
     }
 
     try {
-      btn.disabled = true;
-      btn.textContent = 'Processing...';
+      if (btn) { btn.disabled = true; btn.textContent = 'Placing Order...'; }
 
       await API.createOrder(shippingAddress, contactPhone);
-
-      try {
-        await API.clearCart();
-      } catch (clearError) {
-        console.warn('Cart clear skipped:', clearError);
-      }
 
       API.showNotification('Order placed successfully!', 'success');
       setTimeout(() => {
         window.location.href = 'profile.html';
-      }, 1400);
+      }, 1500);
     } catch (error) {
       API.handleAPIError(error);
-      btn.disabled = false;
-      btn.textContent = 'Place Order';
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = 'Place Order'; }
     }
   });
 }

@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\PlantsShop.Domain\PlantsShop.Domain.csproj" />
+    <ProjectReference Include="..\PlantsShop.Application\PlantsShop.Application.csproj" />
   </ItemGroup>
 
   <ItemGroup>

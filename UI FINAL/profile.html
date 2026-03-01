@@ -138,48 +138,7 @@
         <div class="profile-section">
           <h2>Order History</h2>
           <div data-orders-list>
-          <div class="order-row">
-            <div>
-              <strong>#VRD-2847</strong>
-              <div style="font-size:0.85rem; color:var(--color-text-muted);">Jan 10, 2026 &middot; 3 items</div>
-            </div>
-            <div style="font-weight:600;">$127.00</div>
-            <span class="order-status delivered">Delivered</span>
-          </div>
-          <div class="order-row">
-            <div>
-              <strong>#VRD-2831</strong>
-              <div style="font-size:0.85rem; color:var(--color-text-muted);">Dec 28, 2025 &middot; 2 items</div>
-            </div>
-            <div style="font-weight:600;">$86.00</div>
-            <span class="order-status shipped">Shipped</span>
-          </div>
-          <div class="order-row">
-            <div>
-              <strong>#VRD-2819</strong>
-              <div style="font-size:0.85rem; color:var(--color-text-muted);">Dec 15, 2025 &middot; 1 item</div>
-            </div>
-            <div style="font-weight:600;">$45.00</div>
-            <span class="order-status delivered">Delivered</span>
-          </div>
-          <div class="order-row">
-            <div>
-              <strong>#VRD-2805</strong>
-              <div style="font-size:0.85rem; color:var(--color-text-muted);">Nov 30, 2025 &middot; 4 items</div>
-            </div>
-            <div style="font-weight:600;">$194.00</div>
-            <span class="order-status delivered">Delivered</span>
-          </div>
-          </div>
-        </div>
-
-        <!-- Quick Links -->
-        <div class="profile-section">
-          <h2>Quick Links</h2>
-          <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <a href="wishlist.html" class="btn btn-secondary">My Wishlist (3)</a>
-            <a href="cart.html" class="btn btn-secondary">My Cart (4)</a>
-            <a href="products.html" class="btn btn-ghost">Browse Plants</a>
+            <p style="color:var(--color-text-muted);text-align:center;padding:24px;">Loading orders...</p>
           </div>
         </div>
       </main>
@@ -191,7 +150,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="assets/images/logo.svg" alt="Gulcu baba" class="footer-logo" width="140" height="32">
+          <h3 style="font-size: 1.5rem; margin-bottom: 12px; color: var(--color-white);">GÜLÇÜ BABA</h3>
           <p>We believe every space deserves a touch of nature.</p>
         </div>
         <div>
@@ -229,9 +188,10 @@
     </div>
   </footer>
 
-  <script src="js/api.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/profile.js"></script>
+  <script src="js/api.js?v=5"></script>
+  <script src="js/main.js?v=2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+  <script src="js/profile.js?v=2"></script>
   <script src="js/auth-navigation.js"></script>
   <script src="js/site-settings.js"></script>
 </body>
