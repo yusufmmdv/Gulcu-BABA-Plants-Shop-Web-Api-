@@ -69,5 +69,6 @@ namespace PlantsShop.Infrastructure.Data
         public DbSet<Blog> Blogs => Set<Blog>();
         public DbSet<ProductReview> ProductReviews => Set<ProductReview>();
         public DbSet<ChatMessage> ChatMessages => Set<ChatMessage>();
+        public DbSet<Banner> Banners => Set<Banner>();
     }
 }

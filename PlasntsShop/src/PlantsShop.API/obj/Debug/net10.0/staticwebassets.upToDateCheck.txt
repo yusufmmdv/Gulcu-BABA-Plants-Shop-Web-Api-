@@ -1,77 +1,13 @@
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\js\auth-navigation.js
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\admin-panel\users.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\index.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\admin-panel\edit-product.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\add-product.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\admin-panel\settings.json
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\admin-panel\dashboard.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\admin-panel\products.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\profile.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\users.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\admin-panel\js\admin.js
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\dashboard.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\admin-panel\orders.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\admin-panel\settings.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\admin-panel\js\api.js
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\login.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\admin-panel\css\admin.css
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\debug-admin-login.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\admin\dashboard.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\js\admin.js
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\products.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\settings.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\edit-product.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\orders.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\diagnose-redirect.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\admin-panel\login.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\js\login.js
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\admin-panel\index.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\fix-admin-role.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\css\admin.css
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\admin-panel\package.json
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\admin-panel\add-product.html
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\package.json
-C:\Users\gudtr\Desktop\FINAL PROJECT\PlasntsShop\src\PlantsShop.API\wwwroot\js\api.js
 wwwroot\.gitignore
-wwwroot\add-product.html
 wwwroot\admin-panel\.gitignore
-wwwroot\admin-panel\add-product.html
-wwwroot\admin-panel\css\admin.css
-wwwroot\admin-panel\dashboard.html
-wwwroot\admin-panel\edit-product.html
-wwwroot\admin-panel\index.html
-wwwroot\admin-panel\js\admin.js
-wwwroot\admin-panel\js\api.js
-wwwroot\admin-panel\login.html
-wwwroot\admin-panel\orders.html
-wwwroot\admin-panel\package.json
-wwwroot\admin-panel\products.html
-wwwroot\admin-panel\settings.html
-wwwroot\admin-panel\settings.json
-wwwroot\admin-panel\users.html
-wwwroot\admin\dashboard.html
-wwwroot\css\admin.css
-wwwroot\dashboard.html
-wwwroot\debug-admin-login.html
-wwwroot\diagnose-redirect.html
-wwwroot\edit-product.html
-wwwroot\fix-admin-role.html
-wwwroot\index.html
-wwwroot\js\admin.js
-wwwroot\js\api.js
-wwwroot\js\auth-navigation.js
-wwwroot\js\login.js
-wwwroot\login.html
-wwwroot\orders.html
-wwwroot\package.json
-wwwroot\products.html
-wwwroot\profile.html
-wwwroot\settings.html
+wwwroot\uploads\12fa718f-2aa6-4b65-a79c-fa4668e58abd.jpg
+wwwroot\uploads\24fa43da-de96-4a3b-9180-6bef234502dc.jpg
+wwwroot\uploads\50dbde82-4da3-43b8-b984-dd55c3656f46.jpg
 wwwroot\uploads\56e2fe8c-e80b-43d6-873b-c98feb1a4c41.png
+wwwroot\uploads\954d5093-1779-4d72-8d47-1a0a44693fda.jpeg
 wwwroot\uploads\b8e4d7d5-3c8c-48ca-998d-9ce9ef97a870.png
 wwwroot\uploads\products\3abf8d35-1eda-4194-b0ce-9a7501e0d671.png
 wwwroot\uploads\products\735c0882-61f6-4c56-b1a0-f1af691181a9.png
 wwwroot\uploads\products\afbfd160-dff7-47bd-80ce-c98587c278aa.jpg
 wwwroot\uploads\products\d5f9d6a6-7438-402c-afa7-aaf430b695ec.jpg
 wwwroot\uploads\products\d695b20b-8873-47de-9538-367aa6938e5b.jpg
-wwwroot\users.html

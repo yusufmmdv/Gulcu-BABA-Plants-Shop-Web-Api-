@@ -1,4 +1,4 @@
-/* ============================================
+﻿/* ============================================
    VERDANT - Online Plant Shop
    Clean, Minimal, Modern Design
    Soft Green Color Palette
@@ -343,6 +343,8 @@ p {
 .hero {
   padding: 60px 0 80px;
   background-color: var(--color-accent);
+  position: relative;
+  overflow: hidden;
 }
 
 .hero-inner {
@@ -2212,4 +2214,235 @@ p {
     align-items: flex-start;
     gap: 12px;
   }
+}
+
+/* --- Toast Notifications --- */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--color-white);
+  box-shadow: 0 8px 24px rgba(45,51,25,0.14), 0 2px 8px rgba(45,51,25,0.08);
+  pointer-events: auto;
+  animation: toastSlideIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  overflow: hidden;
+  max-width: 380px;
+  min-width: 280px;
+  border: 1px solid var(--color-border-light);
+}
+
+@keyframes toastSlideIn {
+  from { transform: translateX(420px) scale(0.95); opacity: 0; }
+  to   { transform: translateX(0) scale(1);        opacity: 1; }
+}
+
+.toast-hiding {
+  animation: toastSlideOut 0.3s ease-in forwards;
+}
+
+@keyframes toastSlideOut {
+  from { transform: translateX(0);     opacity: 1; max-height: 120px; margin-bottom: 0; }
+  to   { transform: translateX(420px); opacity: 0; max-height: 0;    margin-bottom: -10px; }
+}
+
+.toast-success { border-left: 4px solid var(--color-success); }
+.toast-error   { border-left: 4px solid var(--color-error); }
+.toast-warning { border-left: 4px solid #E67E22; }
+.toast-info    { border-left: 4px solid #2980B9; }
+
+.toast-icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+
+.toast-success .toast-icon { background: #f0fdf4; color: var(--color-success); }
+.toast-error   .toast-icon { background: #fff0f0; color: var(--color-error); }
+.toast-warning .toast-icon { background: #fffbeb; color: #E67E22; }
+.toast-info    .toast-icon { background: #eff6ff; color: #2980B9; }
+
+.toast-icon svg { display: block; }
+
+.toast-body { flex: 1; min-width: 0; }
+
+.toast-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  margin-bottom: 3px;
+  line-height: 1.3;
+}
+
+.toast-msg {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  flex-shrink: 0;
+  transition: color var(--transition), background var(--transition);
+  margin-top: 1px;
+}
+
+.toast-close:hover {
+  color: var(--color-text);
+  background: var(--color-accent);
+}
+
+.toast-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  border-radius: 0 0 0 10px;
+  animation: toastProgress 4s linear forwards;
+}
+
+.toast-success .toast-progress { background: var(--color-success); }
+.toast-error   .toast-progress { background: var(--color-error); }
+.toast-warning .toast-progress { background: #E67E22; }
+.toast-info    .toast-progress { background: #2980B9; }
+
+@keyframes toastProgress {
+  from { width: 100%; }
+  to   { width: 0%; }
+}
+
+@media (max-width: 768px) {
+  .toast-container {
+    bottom: 16px;
+    right: 12px;
+    left: 12px;
+  }
+  .toast { max-width: none; min-width: 0; }
+}
+
+/* --- Yandex Map Section --- */
+.map-section {
+  padding: 60px 0 0;
+  margin-bottom: 60px;
+}
+
+.map-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.map-subtitle {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 28px;
+}
+
+.map-wrapper {
+  width: 100%;
+  line-height: 0;
+  border-top: 3px solid var(--color-primary);
+}
+
+.map-wrapper iframe {
+  display: block;
+  width: 100%;
+  height: 400px;
+  border: none;
+}
+
+@media (max-width: 768px) {
+  .map-wrapper iframe { height: 280px; }
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+  .product-grid      { grid-template-columns: repeat(3, 1fr); }
+  .wishlist-grid     { grid-template-columns: repeat(3, 1fr); }
+  .footer-grid       { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  h1 { font-size: 2.2rem; }
+  h2 { font-size: 1.75rem; }
+
+  .mobile-toggle { display: flex; }
+
+  .header-nav {
+    display: none;
+    position: absolute;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    background: var(--color-white);
+    flex-direction: column;
+    padding: 16px;
+    border-bottom: 1px solid var(--color-border-light);
+    box-shadow: var(--shadow-md);
+    z-index: 99;
+  }
+
+  .header-nav.open { display: flex; }
+
+  .hero-inner        { flex-direction: column; gap: 40px; }
+  .hero-image        { max-width: 100%; }
+  .hero-content h1   { font-size: 2.4rem; }
+
+  .product-grid      { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .categories-grid   { grid-template-columns: repeat(2, 1fr); }
+  .blog-grid         { grid-template-columns: 1fr; }
+  .wishlist-grid     { grid-template-columns: repeat(2, 1fr); }
+
+  .cart-layout       { flex-direction: column; }
+  .cart-summary      { width: 100%; position: static; }
+
+  .checkout-layout   { flex-direction: column; }
+  .checkout-summary  { width: 100%; position: static; }
+
+  .contact-layout    { flex-direction: column; }
+  .contact-form-container { max-width: 100%; }
+
+  .profile-layout    { flex-direction: column; }
+  .profile-sidebar   { width: 100%; }
+
+  .products-layout   { flex-direction: column; }
+  .products-sidebar  { width: 100%; }
+
+  .footer-grid       { grid-template-columns: 1fr; gap: 32px; }
+  .footer-bottom     { flex-direction: column; gap: 16px; text-align: center; }
+
+  .newsletter-form   { flex-direction: column; }
+
+  .product-detail-inner { flex-direction: column; }
+  .product-detail-gallery { max-width: 100%; }
+
+  .blog-post-header h1 { font-size: 1.9rem; }
 }

@@ -125,26 +125,15 @@ async function adminDeleteCategory(categoryId) {
  */
 async function adminGetOrders(page = 1, pageSize = 10, filters = {}) {
   try {
-    const response = await apiCall('/orders/all');
-    let orders = Array.isArray(response) ? response : (response.items || response.data || []);
+    const params = new URLSearchParams({ page, pageSize });
+    if (filters.search) params.append('search', filters.search);
+    if (filters.status) params.append('status', filters.status);
 
-    if (filters && filters.search) {
-      const q = filters.search.toLowerCase();
-      orders = orders.filter(o =>
-        String(o.id).includes(q) ||
-        (o.customerName && o.customerName.toLowerCase().includes(q))
-      );
-    }
-
-    if (filters && filters.status) {
-      orders = orders.filter(o => o.status === filters.status);
-    }
-
-    const start = (page - 1) * pageSize;
+    const response = await apiCall(`/orders/all?${params}`);
     return {
-      data: orders.slice(start, start + pageSize),
-      totalPages: Math.ceil(orders.length / pageSize) || 1,
-      totalCount: orders.length
+      data: response.data || [],
+      totalPages: response.totalPages || 1,
+      totalCount: response.totalCount || 0
     };
   } catch (error) {
     console.error('Error fetching orders:', error);

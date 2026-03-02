@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using PlantsShop.Application.DTOs.Auth;
 using PlantsShop.Application.Interfaces;
@@ -24,6 +25,7 @@ namespace PlantsShop.API.Controllers
 
         [HttpPost("register")]
         [AllowAnonymous]
+        [EnableRateLimiting("auth")]
         public async Task<IActionResult> Register(RegisterDto dto)
         {
             try
@@ -83,6 +85,7 @@ namespace PlantsShop.API.Controllers
 
         [HttpPost("login")]
         [AllowAnonymous]
+        [EnableRateLimiting("auth")]
         public async Task<IActionResult> Login(LoginDto dto)
         {
             try
@@ -183,6 +186,24 @@ namespace PlantsShop.API.Controllers
             {
                 return BadRequest(new { error = ex.Message });
             }
+        }
+
+        [HttpPost("forgot-password")]
+        [AllowAnonymous]
+        public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordDto dto)
+        {
+            await _authService.ForgotPasswordAsync(dto.Email);
+            return Ok(new { message = "If this email is registered, a reset link has been sent." });
+        }
+
+        [HttpPost("reset-password")]
+        [AllowAnonymous]
+        public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordDto dto)
+        {
+            var success = await _authService.ResetPasswordAsync(dto.UserId, dto.Token, dto.NewPassword);
+            if (!success)
+                return BadRequest(new { error = "Invalid or expired reset link." });
+            return Ok(new { message = "Password reset successfully." });
         }
     }
 }

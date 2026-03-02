@@ -1,0 +1,171 @@
+﻿(async function () {
+  var KEY = 'siteSettings';
+  var s;
+  try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { s = {}; }
+
+  var page = document.body.getAttribute('data-page');
+
+  // =============================================
+  // Hero Banner Slider (homepage only)
+  // =============================================
+  if (page === 'home' && typeof API !== 'undefined') {
+    try {
+      const allBanners = await API.getAllBannersPublic();
+      const banners = Array.isArray(allBanners) ? allBanners : [];
+
+      if (banners.length > 0) {
+        var heroSection   = document.querySelector('.hero');
+        var titleEl       = document.querySelector('[data-banner-title]');
+        var subtitleEl    = document.querySelector('[data-banner-subtitle]');
+        var heroImg       = document.querySelector('.hero-image img');
+        var promoBanner   = document.getElementById('promoBanner');
+        var promoBg       = document.querySelector('[data-promo-image]');
+        var promoTitle    = document.querySelector('[data-promo-title]');
+        var promoSubtitle = document.querySelector('[data-promo-subtitle]');
+
+        // Default slide (first banner with image, or first banner)
+        var defaultBg = 'assets/images/hero-plant.jpg';
+
+        // Dot indicators container
+        if (banners.length > 1 && heroSection) {
+          var dotsWrap = document.createElement('div');
+          dotsWrap.id = 'banner-dots';
+          dotsWrap.style.cssText = 'position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:10;';
+          banners.forEach(function(_, i) {
+            var dot = document.createElement('button');
+            dot.setAttribute('data-dot', i);
+            dot.setAttribute('aria-label', 'Banner ' + (i + 1));
+            dot.style.cssText = 'width:10px;height:10px;border-radius:50%;border:2px solid white;background:' + (i === 0 ? 'white' : 'transparent') + ';cursor:pointer;padding:0;transition:background .3s;';
+            dot.onclick = function() { goToSlide(parseInt(this.getAttribute('data-dot'))); };
+            dotsWrap.appendChild(dot);
+          });
+          if (getComputedStyle(heroSection).position === 'static') {
+            heroSection.style.position = 'relative';
+          }
+          heroSection.appendChild(dotsWrap);
+        }
+
+        var currentSlide = 0;
+        var timer = null;
+
+        function applySlide(index) {
+          var b = banners[index];
+          if (!b) return;
+
+          // Fade transition
+          if (heroSection) heroSection.style.transition = 'opacity 0.5s';
+
+          if (titleEl    && b.title)    titleEl.textContent    = b.title;
+          if (subtitleEl && b.subtitle) subtitleEl.textContent = b.subtitle;
+
+          var imgUrl = b.imageUrl || defaultBg;
+          if (heroImg) {
+            heroImg.style.transition = 'opacity 0.5s';
+            heroImg.style.opacity = '0';
+            setTimeout(function() {
+              heroImg.src = imgUrl;
+              heroImg.style.opacity = '1';
+            }, 300);
+          }
+
+          if (promoBg) {
+            promoBg.style.transition = 'background-image 0.5s';
+            promoBg.style.backgroundImage = 'url(' + imgUrl + ')';
+          }
+          if (promoTitle    && b.title)    promoTitle.textContent    = b.title;
+          if (promoSubtitle && b.subtitle) promoSubtitle.textContent = b.subtitle;
+
+          // Update dots
+          document.querySelectorAll('[data-dot]').forEach(function(dot) {
+            var i = parseInt(dot.getAttribute('data-dot'));
+            dot.style.background = i === index ? 'white' : 'transparent';
+          });
+        }
+
+        function goToSlide(index) {
+          currentSlide = (index + banners.length) % banners.length;
+          applySlide(currentSlide);
+          restartTimer();
+        }
+
+        function nextSlide() {
+          goToSlide(currentSlide + 1);
+        }
+
+        function restartTimer() {
+          if (timer) clearInterval(timer);
+          if (banners.length > 1) {
+            timer = setInterval(nextSlide, 10000);
+          }
+        }
+
+        applySlide(0);
+        restartTimer();
+
+        // Prev/Next arrow buttons
+        if (banners.length > 1 && heroSection) {
+          var btnStyle = 'position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.2);border:none;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:18px;color:white;z-index:10;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);transition:background .2s;';
+          var prevBtn = document.createElement('button');
+          prevBtn.innerHTML = '&#8249;';
+          prevBtn.setAttribute('aria-label', 'Previous banner');
+          prevBtn.style.cssText = btnStyle + 'left:16px;';
+          prevBtn.onmouseover = function() { this.style.background = 'rgba(255,255,255,0.4)'; };
+          prevBtn.onmouseout  = function() { this.style.background = 'rgba(255,255,255,0.2)'; };
+          prevBtn.onclick = function() { goToSlide(currentSlide - 1); };
+
+          var nextBtn = document.createElement('button');
+          nextBtn.innerHTML = '&#8250;';
+          nextBtn.setAttribute('aria-label', 'Next banner');
+          nextBtn.style.cssText = btnStyle + 'right:16px;';
+          nextBtn.onmouseover = function() { this.style.background = 'rgba(255,255,255,0.4)'; };
+          nextBtn.onmouseout  = function() { this.style.background = 'rgba(255,255,255,0.2)'; };
+          nextBtn.onclick = function() { goToSlide(currentSlide + 1); };
+
+          heroSection.appendChild(prevBtn);
+          heroSection.appendChild(nextBtn);
+        }
+
+      } else {
+        // No banners in DB — try active banner fallback
+        try {
+          const bannerData = await API.getActiveBanner();
+          if (bannerData && bannerData.isActive) {
+            var titleEl    = document.querySelector('[data-banner-title]');
+            var subtitleEl = document.querySelector('[data-banner-subtitle]');
+            if (titleEl    && bannerData.title)    titleEl.textContent    = bannerData.title;
+            if (subtitleEl && bannerData.subtitle) subtitleEl.textContent = bannerData.subtitle;
+            if (bannerData.imageUrl) {
+              var promoBg = document.querySelector('[data-promo-image]');
+              if (promoBg) promoBg.style.backgroundImage = 'url(' + bannerData.imageUrl + ')';
+            }
+          }
+        } catch (_) {}
+      }
+    } catch (err) {
+      console.log('Banner slider not loaded:', err);
+    }
+  }
+
+  // Apply banner from localStorage (fallback for non-home pages)
+  if (page && s.banners && s.banners[page]) {
+    var titleEl    = document.querySelector('[data-banner-title]');
+    var subtitleEl = document.querySelector('[data-banner-subtitle]');
+    if (titleEl    && s.banners[page].title)    titleEl.textContent    = s.banners[page].title;
+    if (subtitleEl && s.banners[page].subtitle) subtitleEl.textContent = s.banners[page].subtitle;
+  }
+
+  // Apply contact info (only on contact page)
+  if (page === 'contact' && s.contact) {
+    var c = s.contact;
+    var addr   = document.querySelector('[data-contact-address]');
+    var phone  = document.querySelector('[data-contact-phone]');
+    var email1 = document.querySelector('[data-contact-email1]');
+    var email2 = document.querySelector('[data-contact-email2]');
+    var hours  = document.querySelector('[data-contact-hours]');
+    if (addr   && c.address) addr.textContent   = c.address;
+    if (phone  && c.phone)   phone.textContent  = c.phone;
+    if (email1 && c.email1)  email1.textContent = c.email1;
+    if (email2 && c.email2)  email2.textContent = c.email2;
+    if (hours  && c.hours)   hours.textContent  = c.hours;
+  }
+})();

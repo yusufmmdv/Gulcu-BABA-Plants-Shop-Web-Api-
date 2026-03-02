@@ -28,6 +28,17 @@ namespace PlantsShop.API.Controllers
         public async Task<IActionResult> CreateOrder(CreateOrderDto dto)
         {
             var order = await _service.CreateOrderFromCartAsync(GetUserId(), dto);
+
+            await _hubContext.Clients.Group("Admins")
+                .SendAsync("NewOrderCreated", new
+                {
+                    orderId = order.Id,
+                    customerEmail = order.UserEmail,
+                    totalAmount = order.TotalAmount,
+                    itemCount = order.Items?.Count() ?? 0,
+                    createdAt = DateTime.UtcNow
+                });
+
             return CreatedAtAction(nameof(GetOrderById), new { id = order.Id }, order);
         }
 
@@ -51,10 +62,28 @@ namespace PlantsShop.API.Controllers
 
         [HttpGet("all")]
         [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> GetAllOrders()
+        public async Task<IActionResult> GetAllOrders(
+            [FromQuery] int page = 1,
+            [FromQuery] int pageSize = 10,
+            [FromQuery] string? status = null,
+            [FromQuery] string? search = null)
         {
-            var orders = await _service.GetAllOrdersAsync();
-            return Ok(orders);
+            var result = await _service.GetAllOrdersPagedAsync(page, pageSize, status, search);
+            return Ok(new
+            {
+                data = result.Items,
+                totalPages = result.TotalPages,
+                totalCount = result.TotalCount,
+                currentPage = result.PageNumber
+            });
+        }
+
+        [HttpGet("dashboard")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> GetDashboardStats()
+        {
+            var stats = await _service.GetDashboardStatsAsync();
+            return Ok(stats);
         }
 
         [HttpPatch("{id}/status")]
@@ -70,6 +99,14 @@ namespace PlantsShop.API.Controllers
             await _hubContext.Clients.Group("Admins")
                 .SendAsync("AdminOrderUpdated", new { orderId = id, status = statusName });
 
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
+        public async Task<IActionResult> DeleteOrder(int id)
+        {
+            await _service.DeleteOrderAsync(id);
             return NoContent();
         }
     }

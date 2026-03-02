@@ -19,7 +19,9 @@ function getOrderStatusBadge(val) {
 
 function formatDate(dateString) {
   if (!dateString) return '—';
-  return new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  const d = new Date(dateString);
+  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+    + ' ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
 }
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -73,26 +75,29 @@ async function loadOrders() {
       return;
     }
 
-    tbody.innerHTML = orders.map(o => {
+    tbody.innerHTML = orders.map((o, index) => {
       const statusName = o.statusName || getOrderStatusName(o.status);
       const badgeClass = getOrderStatusBadge(o.status !== undefined ? o.status : statusName);
       return `
         <tr>
           <td class="td-bold">#${o.id}</td>
           <td>${o.customerEmail || o.userEmail || o.userId || '—'}</td>
-          <td class="hide-md td-muted">${formatDate(o.createdAt)}</td>
+          <td class="hide-md td-muted">${formatDate(o.orderDate || o.createdAt)}</td>
           <td class="hide-sm td-muted">${(o.items || []).length || '—'}</td>
           <td class="td-bold">$${parseFloat(o.totalAmount || 0).toFixed(2)}</td>
           <td class="hide-sm"><span class="payment-paid">Paid</span></td>
           <td>
             <select class="form-select" style="height:2rem;font-size:0.75rem;" onchange="updateOrderStatus(${o.id}, this.value)">
-              ${ORDER_STATUS_NAMES.map((s, i) => `<option value="${i}" ${(typeof o.status === 'number' ? o.status : i) === i && statusName === s ? 'selected' : ''} ${statusName === s ? 'selected' : ''}>${s}</option>`).join('')}
+              ${ORDER_STATUS_NAMES.map((s, i) => `<option value="${i}" ${(typeof o.status === 'number' ? o.status === i : statusName === s) ? 'selected' : ''}>${s}</option>`).join('')}
             </select>
           </td>
           <td style="text-align:right">
             <div class="actions-row">
               <button class="btn-icon" title="View" onclick="viewOrderDetails(${o.id})">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+              <button class="btn-icon btn-icon-danger" title="Delete" onclick="deleteOrderHandler(${o.id})">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
               </button>
             </div>
           </td>
@@ -143,7 +148,7 @@ async function updateOrderStatus(orderId, statusValue) {
     showSuccess('Order status updated');
     loadOrders();
   } catch (e) {
-    alert('Failed to update status: ' + e.message);
+    showAdminToast('Failed to update status: ' + e.message, 'error');
     loadOrders();
   }
 }
@@ -166,18 +171,18 @@ async function viewOrderDetails(orderId) {
           </button>
         </div>
         <p style="font-size:0.875rem;color:var(--muted-fg);margin-bottom:0.5rem;"><strong>Status:</strong> ${order.statusName || getOrderStatusName(order.status)}</p>
-        <p style="font-size:0.875rem;color:var(--muted-fg);margin-bottom:0.5rem;"><strong>Date:</strong> ${formatDate(order.createdAt)}</p>
+        <p style="font-size:0.875rem;color:var(--muted-fg);margin-bottom:0.5rem;"><strong>Date:</strong> ${formatDate(order.orderDate || order.createdAt)}</p>
         <p style="font-size:0.875rem;color:var(--muted-fg);margin-bottom:0.5rem;"><strong>Shipping:</strong> ${order.shippingAddress || '—'}</p>
-        <p style="font-size:0.875rem;color:var(--muted-fg);margin-bottom:1rem;"><strong>Phone:</strong> ${order.phoneNumber || '—'}</p>
+        <p style="font-size:0.875rem;color:var(--muted-fg);margin-bottom:1rem;"><strong>Phone:</strong> ${order.contactPhone || order.phoneNumber || '—'}</p>
         <div style="border-top:1px solid var(--border);padding-top:1rem;">
           <h3 style="font-size:0.875rem;font-weight:600;margin-bottom:0.75rem;">Items</h3>
           ${(order.items || []).map(item => `
             <div style="display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0;border-bottom:1px solid var(--border);">
               <div>
                 <div style="font-size:0.875rem;font-weight:500;">${item.productName || item.name || '—'}</div>
-                <div style="font-size:0.75rem;color:var(--muted-fg);">Qty: ${item.quantity}</div>
+                <div style="font-size:0.75rem;color:var(--muted-fg);">Qty: ${item.quantity} &nbsp;&middot;&nbsp; $${parseFloat(item.unitPrice || 0).toFixed(2)} each</div>
               </div>
-              <div style="font-size:0.875rem;font-weight:600;">$${((item.priceAtOrder || item.price || 0) * item.quantity).toFixed(2)}</div>
+              <div style="font-size:0.875rem;font-weight:600;">$${parseFloat(item.totalPrice || (item.unitPrice * item.quantity) || 0).toFixed(2)}</div>
             </div>
           `).join('')}
           <div style="display:flex;justify-content:space-between;margin-top:1rem;font-weight:600;">
@@ -190,7 +195,7 @@ async function viewOrderDetails(orderId) {
     document.body.appendChild(modal);
     modal.addEventListener('click', function(e) { if (e.target === modal) modal.remove(); });
   } catch (e) {
-    alert('Failed to load order: ' + e.message);
+    showAdminToast('Failed to load order: ' + e.message, 'error');
   }
 }
 
@@ -207,6 +212,13 @@ function startAdminOrdersHub() {
     .withAutomaticReconnect()
     .configureLogging(signalR.LogLevel.Warning)
     .build();
+
+  connection.on('NewOrderCreated', function (data) {
+    showAdminToast(`New order #${data.orderId} — $${parseFloat(data.totalAmount || 0).toFixed(2)}`, 'info');
+    if (ordersCurrentPage === 1 && !ordersStatusFilter) {
+      loadOrders();
+    }
+  });
 
   connection.on('AdminOrderUpdated', function (data) {
     updateAdminOrderStatusInDOM(data.orderId, data.status);
@@ -229,5 +241,20 @@ function updateAdminOrderStatusInDOM(orderId, statusStr) {
     row.style.transition = 'background 0.4s';
     row.style.background = 'rgba(16,185,129,0.08)';
     setTimeout(function () { row.style.background = ''; }, 1500);
+  }
+}
+
+async function deleteOrderHandler(orderId) {
+  const confirmed = await adminConfirm('Delete Order', 'Delete this order? This cannot be undone.', 'Delete');
+  if (!confirmed) return;
+  try {
+    await adminDeleteOrder(orderId);
+    showSuccess('Order deleted');
+    if (ordersCurrentPage > 1 && document.querySelectorAll('#orders-table-body tr').length === 1) {
+      ordersCurrentPage--;
+    }
+    loadOrders();
+  } catch (e) {
+    showAdminToast('Failed to delete order: ' + e.message, 'error');
   }
 }

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PlantsShop.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+76098cab864df4db5da78c2ac237da053aea9cc7")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ccae927bec283b15c19d9b6d6822e5aab86f33e0")]
 [assembly: System.Reflection.AssemblyProductAttribute("PlantsShop.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PlantsShop.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

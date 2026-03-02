@@ -191,5 +191,182 @@ namespace PlantsShop.Infrastructure.Services
 
             await client.SendMailAsync(mail);
         }
+
+        public async Task SendPasswordResetAsync(string toEmail, string userName, string resetLink)
+        {
+            var smtpHost = _config["Email:SmtpHost"]!;
+            var smtpPort = int.Parse(_config["Email:SmtpPort"]!);
+            var smtpUser = _config["Email:SmtpUser"]!;
+            var smtpPass = _config["Email:SmtpPass"]!;
+            var fromName = _config["Email:FromName"] ?? "Gulcu Baba";
+
+            var subject = "Reset your Gulcu Baba password";
+            var body = $@"<!DOCTYPE html>
+<html lang=""en"">
+<head>
+  <meta charset=""UTF-8"">
+  <meta name=""viewport"" content=""width=device-width, initial-scale=1.0"">
+  <title>Reset your password</title>
+</head>
+<body style=""margin:0;padding:0;background-color:#f3f4f6;font-family:'Segoe UI',Arial,sans-serif;"">
+  <table width=""100%"" cellpadding=""0"" cellspacing=""0"" style=""background:#f3f4f6;padding:40px 0;"">
+    <tr>
+      <td align=""center"">
+        <table width=""580"" cellpadding=""0"" cellspacing=""0"" style=""background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);max-width:580px;width:100%;"">
+          <tr>
+            <td style=""background:linear-gradient(135deg,#1b4332 0%,#2d6a4f 100%);padding:40px 48px;text-align:center;"">
+              <h1 style=""color:#ffffff;margin:0;font-size:26px;font-weight:700;letter-spacing:1px;"">Gulcu Baba</h1>
+              <p style=""color:#b7e4c7;margin:6px 0 0;font-size:14px;"">Password Reset Request</p>
+            </td>
+          </tr>
+          <tr>
+            <td style=""padding:48px;"">
+              <h2 style=""color:#1a1a1a;font-size:22px;margin:0 0 16px;"">Hi {userName},</h2>
+              <p style=""color:#4b5563;font-size:15px;line-height:1.7;margin:0 0 24px;"">
+                We received a request to reset your password. Click the button below to set a new password.
+              </p>
+              <table width=""100%"" cellpadding=""0"" cellspacing=""0"">
+                <tr>
+                  <td align=""center"" style=""padding:8px 0 32px;"">
+                    <a href=""{resetLink}"" style=""display:inline-block;background:linear-gradient(135deg,#1b4332,#2d6a4f);color:#ffffff;text-decoration:none;padding:16px 40px;border-radius:50px;font-size:15px;font-weight:600;letter-spacing:0.5px;box-shadow:0 4px 14px rgba(45,106,79,0.4);"">
+                      Reset My Password
+                    </a>
+                  </td>
+                </tr>
+              </table>
+              <hr style=""border:none;border-top:1px solid #e5e7eb;margin:0 0 24px;"">
+              <p style=""color:#6b7280;font-size:13px;line-height:1.6;margin:0 0 8px;"">
+                If the button doesn't work, copy and paste this link:
+              </p>
+              <p style=""margin:0 0 24px;"">
+                <a href=""{resetLink}"" style=""color:#2d6a4f;font-size:12px;word-break:break-all;"">{resetLink}</a>
+              </p>
+              <table width=""100%"" cellpadding=""0"" cellspacing=""0"">
+                <tr>
+                  <td style=""background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:16px 20px;"">
+                    <p style=""color:#166534;font-size:13px;margin:0;line-height:1.6;"">
+                      This link expires in <strong>1 hour</strong>.<br>
+                      If you didn't request a password reset, you can safely ignore this email.
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style=""background:#f9fafb;border-top:1px solid #e5e7eb;padding:24px 48px;text-align:center;"">
+              <p style=""color:#9ca3af;font-size:12px;margin:0;"">2026 Gulcu Baba. All rights reserved.</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>";
+
+            using var client = new SmtpClient(smtpHost, smtpPort)
+            {
+                EnableSsl = true,
+                Credentials = new NetworkCredential(smtpUser, smtpPass)
+            };
+
+            var mail = new MailMessage
+            {
+                From = new MailAddress(smtpUser, fromName),
+                Subject = subject,
+                Body = body,
+                IsBodyHtml = true
+            };
+            mail.To.Add(toEmail);
+
+            await client.SendMailAsync(mail);
+        }
+
+        public async Task SendOrderStatusUpdateAsync(string toEmail, string userName, int orderId, string newStatus, decimal totalAmount)
+        {
+            var smtpHost = _config["Email:SmtpHost"]!;
+            var smtpPort = int.Parse(_config["Email:SmtpPort"]!);
+            var smtpUser = _config["Email:SmtpUser"]!;
+            var smtpPass = _config["Email:SmtpPass"]!;
+            var fromName = _config["Email:FromName"] ?? "Gulcu Baba";
+
+            var statusEmoji = newStatus switch
+            {
+                "Processing" => "??",
+                "Shipped"    => "??",
+                "Delivered"  => "?",
+                "Cancelled"  => "?",
+                _            => "??"
+            };
+
+            var subject = $"Order #{orderId} Update — {newStatus}";
+            var body = $@"<!DOCTYPE html>
+<html lang=""en"">
+<head><meta charset=""UTF-8""><meta name=""viewport"" content=""width=device-width,initial-scale=1.0""><title>Order Update</title></head>
+<body style=""margin:0;padding:0;background:#f3f4f6;font-family:'Segoe UI',Arial,sans-serif;"">
+  <table width=""100%"" cellpadding=""0"" cellspacing=""0"" style=""background:#f3f4f6;padding:40px 0;"">
+    <tr><td align=""center"">
+      <table width=""580"" cellpadding=""0"" cellspacing=""0"" style=""background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.08);max-width:580px;width:100%;"">
+        <tr>
+          <td style=""background:linear-gradient(135deg,#1b4332 0%,#2d6a4f 100%);padding:36px 48px;text-align:center;"">
+            <div style=""font-size:40px;margin-bottom:8px;"">{statusEmoji}</div>
+            <h1 style=""color:#fff;margin:0;font-size:24px;font-weight:700;"">Order Status Updated</h1>
+            <p style=""color:#b7e4c7;margin:6px 0 0;font-size:14px;"">Gulcu Baba — Your Plant Store</p>
+          </td>
+        </tr>
+        <tr>
+          <td style=""padding:40px 48px;"">
+            <p style=""color:#374151;font-size:15px;margin:0 0 20px;"">Hi <strong>{userName}</strong>,</p>
+            <p style=""color:#4b5563;font-size:15px;line-height:1.7;margin:0 0 28px;"">
+              Your order status has been updated. Here are the details:
+            </p>
+            <table width=""100%"" cellpadding=""0"" cellspacing=""0"" style=""background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;margin-bottom:28px;"">
+              <tr><td style=""padding:16px 24px;border-bottom:1px solid #d1fae5;"">
+                <span style=""color:#6b7280;font-size:13px;"">Order Number</span>
+                <div style=""color:#111827;font-size:16px;font-weight:700;margin-top:2px;"">#{orderId}</div>
+              </td></tr>
+              <tr><td style=""padding:16px 24px;border-bottom:1px solid #d1fae5;"">
+                <span style=""color:#6b7280;font-size:13px;"">New Status</span>
+                <div style=""color:#166534;font-size:16px;font-weight:700;margin-top:2px;"">{statusEmoji} {newStatus}</div>
+              </td></tr>
+              <tr><td style=""padding:16px 24px;"">
+                <span style=""color:#6b7280;font-size:13px;"">Order Total</span>
+                <div style=""color:#111827;font-size:16px;font-weight:700;margin-top:2px;"">${totalAmount:F2}</div>
+              </td></tr>
+            </table>
+            <p style=""color:#6b7280;font-size:13px;margin:0;"">
+              Questions? Reply to this email or contact us at our website.
+            </p>
+          </td>
+        </tr>
+        <tr>
+          <td style=""background:#f9fafb;border-top:1px solid #e5e7eb;padding:20px 48px;text-align:center;"">
+            <p style=""color:#9ca3af;font-size:12px;margin:0;"">© 2026 Gulcu Baba. All rights reserved.</p>
+          </td>
+        </tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>";
+
+            using var client = new SmtpClient(smtpHost, smtpPort)
+            {
+                EnableSsl = true,
+                Credentials = new NetworkCredential(smtpUser, smtpPass)
+            };
+
+            var mail = new MailMessage
+            {
+                From = new MailAddress(smtpUser, fromName),
+                Subject = subject,
+                Body = body,
+                IsBodyHtml = true
+            };
+            mail.To.Add(toEmail);
+
+            await client.SendMailAsync(mail);
+        }
     }
 }

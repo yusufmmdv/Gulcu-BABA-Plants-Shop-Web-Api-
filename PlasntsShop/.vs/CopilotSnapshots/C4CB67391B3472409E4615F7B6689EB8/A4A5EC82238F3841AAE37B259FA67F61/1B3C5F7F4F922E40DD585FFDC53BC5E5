@@ -1,0 +1,274 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - PlantsShop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .profile-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            max-width: 600px;
+            width: 100%;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .profile-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .profile-header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .profile-body {
+            padding: 40px 30px;
+        }
+
+        .success-message {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .success-message h2 {
+            color: #2e7d32;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .success-message p {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .user-info {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .user-info h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #666;
+        }
+
+        .info-value {
+            color: #333;
+            font-family: 'Courier New', monospace;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .badge-user {
+            background: #2196F3;
+            color: white;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .action-card {
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .action-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-card h4 {
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .action-card p {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-logout {
+            background: #dc3545;
+            color: white;
+            width: 100%;
+        }
+
+        .btn-logout:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div class="profile-container">
+        <div class="profile-header">
+            <h1>?? User Profile</h1>
+            <p>Welcome to your profile</p>
+        </div>
+
+        <div class="profile-body">
+            <div class="success-message">
+                <h2>? Successfully Logged In!</h2>
+                <p>You have been successfully redirected to your profile page.</p>
+            </div>
+
+            <div class="user-info">
+                <h3>?? Your Information</h3>
+                <div class="info-row">
+                    <span class="info-label">Email:</span>
+                    <span class="info-value" id="userEmail">Loading...</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Roles:</span>
+                    <span class="info-value" id="userRoles">Loading...</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Token Expires:</span>
+                    <span class="info-value" id="tokenExpiry">Loading...</span>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 15px;">? Quick Actions</h3>
+            <div class="actions">
+                <div class="action-card" onclick="alert('This is a placeholder. Add your view orders functionality here.')">
+                    <h4>?? Orders</h4>
+                    <p>My orders</p>
+                </div>
+                <div class="action-card" onclick="alert('This is a placeholder. Add your cart functionality here.')">
+                    <h4>?? Cart</h4>
+                    <p>View cart</p>
+                </div>
+                <div class="action-card" onclick="alert('This is a placeholder. Add your wishlist functionality here.')">
+                    <h4>?? Wishlist</h4>
+                    <p>My wishlist</p>
+                </div>
+            </div>
+
+            <button class="btn btn-logout" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script>
+        // Protect user page
+        if (!requireAuth()) {
+            // Will redirect automatically if not authenticated
+        }
+
+        // Load user info
+        window.addEventListener('DOMContentLoaded', () => {
+            const userData = API.getUserData();
+            
+            if (userData) {
+                document.getElementById('userEmail').textContent = userData.email || 'N/A';
+                
+                if (userData.roles && userData.roles.length > 0) {
+                    document.getElementById('userRoles').innerHTML = userData.roles.map(role => 
+                        `<span class="badge badge-user">${role}</span>`
+                    ).join(' ');
+                } else {
+                    document.getElementById('userRoles').textContent = 'No roles';
+                }
+                
+                if (userData.expireAt) {
+                    const expireDate = new Date(userData.expireAt);
+                    document.getElementById('tokenExpiry').textContent = expireDate.toLocaleString();
+                } else {
+                    document.getElementById('tokenExpiry').textContent = 'N/A';
+                }
+            }
+        });
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                API.logout();
+            }
+        }
+    </script>
+</body>
+</html>

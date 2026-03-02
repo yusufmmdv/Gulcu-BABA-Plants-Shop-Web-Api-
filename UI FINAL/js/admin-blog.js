@@ -373,7 +373,7 @@ async function openEditBlogModal(postId) {
     }
     modal.style.display = 'flex';
   } catch (e) {
-    alert('Failed to load post: ' + e.message);
+    showAdminToast('Failed to load post: ' + e.message, 'error');
   }
 }
 
@@ -436,13 +436,14 @@ function showBlogFormError(message) {
 }
 
 async function deleteBlogPost(postId, title) {
-  if (!confirmDelete(title)) return;
+  const confirmed = await adminConfirm('Delete Post', `Delete "${title}"? This cannot be undone.`, 'Delete');
+  if (!confirmed) return;
   try {
     await adminDeleteBlogPost(postId);
     showSuccess('Blog post deleted');
     loadBlogPosts();
   } catch (e) {
-    alert('Failed to delete: ' + e.message);
+    showAdminToast('Failed to delete: ' + e.message, 'error');
   }
 }
 
@@ -462,6 +463,6 @@ async function toggleBlogPublish(postId, currentlyPublished) {
     showSuccess(currentlyPublished ? 'Post unpublished' : 'Post published successfully!');
     loadBlogPosts();
   } catch (e) {
-    alert('Failed to update status: ' + e.message);
+    showAdminToast('Failed to update status: ' + e.message, 'error');
   }
 }

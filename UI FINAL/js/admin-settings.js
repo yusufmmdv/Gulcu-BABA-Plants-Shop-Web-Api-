@@ -1,5 +1,6 @@
 (function () {
   const KEY = 'siteSettings';
+  const MAX_SLIDES = 5;
 
   const DEFAULTS = {
     contact: {
@@ -20,12 +21,11 @@
     }
   };
 
+  var currentSlides = [];
+  var slideFiles = {};
+
   function getSettings() {
-    try {
-      return JSON.parse(localStorage.getItem(KEY)) || {};
-    } catch (e) {
-      return {};
-    }
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
   }
 
   function deepMerge(defaults, saved) {
@@ -40,8 +40,132 @@
     return result;
   }
 
+  function renderSlides() {
+    var list = document.getElementById('hero-slides-list');
+    var addBtn = document.getElementById('add-slide-btn');
+    if (!list) return;
+    list.innerHTML = '';
+    slideFiles = {};
+
+    currentSlides.forEach(function (slide, i) {
+      var card = document.createElement('div');
+      card.style.cssText = 'background:var(--bg-secondary,#f9fafb);border:1px solid var(--border,#e5e7eb);border-radius:8px;padding:14px;position:relative;';
+
+      var label = document.createElement('div');
+      label.style.cssText = 'font-weight:600;font-size:0.85rem;margin-bottom:10px;color:var(--color-text-muted,#6b7280);text-transform:uppercase;letter-spacing:.05em;';
+      label.textContent = 'Slide ' + (i + 1);
+
+      var removeBtn = document.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.innerHTML = '&times;';
+      removeBtn.setAttribute('aria-label', 'Remove slide');
+      removeBtn.style.cssText = 'position:absolute;top:10px;right:10px;background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--color-text-muted,#9ca3af);line-height:1;';
+      removeBtn.onclick = (function (idx) {
+        return function () {
+          currentSlides.splice(idx, 1);
+          renderSlides();
+        };
+      })(i);
+
+      var grid = document.createElement('div');
+      grid.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:10px;';
+
+      function inputGroup(lbl, id, val, placeholder) {
+        var wrap = document.createElement('div');
+        var l = document.createElement('label');
+        l.htmlFor = id; l.textContent = lbl;
+        l.style.cssText = 'font-size:0.8rem;font-weight:500;display:block;margin-bottom:4px;';
+        var inp = document.createElement('input');
+        inp.className = 'form-input form-input-sm';
+        inp.type = 'text'; inp.id = id; inp.value = val || ''; inp.placeholder = placeholder || '';
+        wrap.appendChild(l); wrap.appendChild(inp);
+        return wrap;
+      }
+
+      grid.appendChild(inputGroup('Title', 'slide-' + i + '-title', slide.title, 'Slide title'));
+      grid.appendChild(inputGroup('Subtitle', 'slide-' + i + '-subtitle', slide.subtitle, 'Slide subtitle'));
+
+      var imgWrap = document.createElement('div');
+      imgWrap.style.cssText = 'grid-column:1/-1;';
+
+      var imgLabel = document.createElement('label');
+      imgLabel.htmlFor = 'slide-' + i + '-file';
+      imgLabel.textContent = 'Slide Image';
+      imgLabel.style.cssText = 'font-size:0.8rem;font-weight:500;display:block;margin-bottom:4px;';
+
+      var fileInput = document.createElement('input');
+      fileInput.type = 'file';
+      fileInput.id = 'slide-' + i + '-file';
+      fileInput.accept = 'image/png,image/jpeg,image/webp';
+      fileInput.style.cssText = 'display:block;width:100%;font-size:0.82rem;margin-bottom:6px;';
+
+      var preview = document.createElement('img');
+      preview.style.cssText = 'width:100%;max-height:140px;object-fit:cover;border-radius:6px;border:1px solid var(--border,#e5e7eb);' + (slide.imageUrl ? '' : 'display:none;');
+      if (slide.imageUrl) preview.src = slide.imageUrl;
+
+      fileInput.addEventListener('change', (function (idx, prev) {
+        return function () {
+          var file = this.files[0];
+          if (!file) return;
+          slideFiles[idx] = file;
+          var reader = new FileReader();
+          reader.onload = function (e) { prev.src = e.target.result; prev.style.display = 'block'; };
+          reader.readAsDataURL(file);
+        };
+      })(i, preview));
+
+      imgWrap.appendChild(imgLabel);
+      imgWrap.appendChild(fileInput);
+      imgWrap.appendChild(preview);
+      grid.appendChild(imgWrap);
+
+      // Reverse layout checkbox
+      var reverseWrap = document.createElement('div');
+      reverseWrap.style.cssText = 'grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:4px;';
+      var reverseChk = document.createElement('input');
+      reverseChk.type = 'checkbox';
+      reverseChk.id = 'slide-' + i + '-reverse';
+      reverseChk.checked = !!slide.reverse;
+      reverseChk.style.cssText = 'width:15px;height:15px;cursor:pointer;accent-color:var(--primary,#3a8f5c);';
+      var reverseLabel = document.createElement('label');
+      reverseLabel.htmlFor = 'slide-' + i + '-reverse';
+      reverseLabel.textContent = 'Reverse layout (image left, text right)';
+      reverseLabel.style.cssText = 'font-size:0.82rem;cursor:pointer;user-select:none;';
+      reverseWrap.appendChild(reverseChk);
+      reverseWrap.appendChild(reverseLabel);
+      grid.appendChild(reverseWrap);
+
+      card.appendChild(label);
+      card.appendChild(removeBtn);
+      card.appendChild(grid);
+      list.appendChild(card);
+    });
+
+    if (addBtn) addBtn.style.display = currentSlides.length >= MAX_SLIDES ? 'none' : '';
+  }
+
   function loadForm() {
-    const s = deepMerge(DEFAULTS, getSettings());
+    var saved = getSettings();
+    var s = deepMerge(DEFAULTS, saved);
+
+    if (Array.isArray(saved.heroSlides) && saved.heroSlides.length) {
+      currentSlides = saved.heroSlides.map(function (sl) {
+        return { title: sl.title || '', subtitle: sl.subtitle || '', imageUrl: sl.imageUrl || '', reverse: !!sl.reverse };
+      });
+    } else {
+      currentSlides = [{ title: 'Bring Nature Into Your Home', subtitle: 'Discover our curated collection of premium indoor plants', imageUrl: '', reverse: false }];
+    }
+
+    renderSlides();
+
+    var addBtn = document.getElementById('add-slide-btn');
+    if (addBtn) {
+      addBtn.onclick = function () {
+        if (currentSlides.length >= MAX_SLIDES) return;
+        currentSlides.push({ title: '', subtitle: '', imageUrl: '', reverse: false });
+        renderSlides();
+      };
+    }
 
     // Contact
     document.getElementById('contact-address').value = s.contact.address;
@@ -59,8 +183,41 @@
     });
   }
 
-  function saveSettings() {
-    const s = deepMerge(DEFAULTS, getSettings());
+  async function saveSettings() {
+    var saved = getSettings();
+    var s = deepMerge(DEFAULTS, saved);
+    var token = localStorage.getItem('authToken');
+
+    var slides = currentSlides.map(function (sl, i) {
+      var titleVal    = (document.getElementById('slide-' + i + '-title')    || {}).value || '';
+      var subtitleVal = (document.getElementById('slide-' + i + '-subtitle') || {}).value || '';
+      var reverseEl   = document.getElementById('slide-' + i + '-reverse');
+      var reverseVal  = reverseEl ? reverseEl.checked : false;
+      return { title: titleVal.trim(), subtitle: subtitleVal.trim(), imageUrl: sl.imageUrl || '', reverse: reverseVal };
+    });
+
+    for (var j = 0; j < slides.length; j++) {
+      if (!slideFiles[j]) continue;
+      try {
+        var formData = new FormData();
+        formData.append('file', slideFiles[j]);
+        var resp = await fetch('http://localhost:5000/api/upload', {
+          method: 'POST',
+          headers: token ? { 'Authorization': 'Bearer ' + token } : {},
+          body: formData
+        });
+        if (resp.ok) {
+          var data = await resp.json();
+          var url = data.url || data.imageUrl || data.path || '';
+          if (url && !url.startsWith('http')) url = 'http://localhost:5000' + url;
+          if (url) slides[j].imageUrl = url;
+        }
+      } catch (err) {
+        console.error('Slide image upload error:', err);
+      }
+    }
+
+    s.heroSlides = slides;
 
     // Contact
     s.contact.address = document.getElementById('contact-address').value.trim() || DEFAULTS.contact.address;
@@ -73,41 +230,20 @@
     ['home', 'products', 'blog', 'contact', 'profile', 'wishlist', 'cart'].forEach(function (page) {
       var titleEl    = document.getElementById('banner-' + page + '-title');
       var subtitleEl = document.getElementById('banner-' + page + '-subtitle');
-      if (!s.banners[page]) s.banners[page] = {};
-      if (titleEl)    s.banners[page].title    = titleEl.value.trim()    || DEFAULTS.banners[page].title;
-      if (subtitleEl) s.banners[page].subtitle = subtitleEl.value.trim() || DEFAULTS.banners[page].subtitle;
+      s.banners[page] = {
+        title:    titleEl.value.trim()    || DEFAULTS.banners[page].title,
+        subtitle: subtitleEl.value.trim() || DEFAULTS.banners[page].subtitle
+      };
     });
 
     localStorage.setItem(KEY, JSON.stringify(s));
-
-    // Show success notification if admin.js showSuccess is available
-    if (typeof showSuccess === 'function') {
-      showSuccess('Settings saved successfully!');
-    } else {
-      showToast();
-    }
   }
 
-  function showToast() {
-    var toast = document.createElement('div');
-    toast.textContent = '? Settings saved!';
-    toast.style.cssText = 'position:fixed;bottom:24px;right:24px;background:#3a8f5c;color:#fff;padding:12px 20px;border-radius:8px;font-size:0.9rem;z-index:9999;box-shadow:0 4px 12px rgba(0,0,0,0.15);';
-    document.body.appendChild(toast);
-    setTimeout(function () { toast.remove(); }, 3000);
-  }
+  document.addEventListener('DOMContentLoaded', loadForm);
 
-  document.addEventListener('DOMContentLoaded', function () {
-    loadForm();
+  window.saveAdminSettings = async function () {
+    await saveSettings();
+    showAdminToast('Settings saved successfully!', 'success');
+  };
 
-    // Wire the Save Settings button
-    var saveBtns = document.querySelectorAll('.btn-primary');
-    saveBtns.forEach(function (btn) {
-      if (btn.textContent.trim().indexOf('Save') !== -1) {
-        btn.addEventListener('click', function (e) {
-          e.preventDefault();
-          saveSettings();
-        });
-      }
-    });
-  });
 })();

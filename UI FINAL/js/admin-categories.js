@@ -170,7 +170,7 @@ async function saveCategory(e) {
     closeCategoryModal();
     loadCategories();
   } catch (err) {
-    alert('Error: ' + err.message);
+    showAdminToast('Error: ' + err.message, 'error');
   } finally {
     btn.disabled = false;
     btn.textContent = editingCategoryId ? 'Save Changes' : 'Create';
@@ -199,12 +199,13 @@ async function adminUploadCategoryImage(categoryId, file) {
 }
 
 async function deleteCategory(id, name) {
-  if (!confirmDelete(name)) return;
+  const confirmed = await adminConfirm('Delete Category', `Delete "${name}"? This cannot be undone.`, 'Delete');
+  if (!confirmed) return;
   try {
     await adminDeleteCategory(id);
     showSuccess('Category deleted');
     loadCategories();
   } catch (e) {
-    alert('Failed to delete: ' + e.message);
+    showAdminToast('Failed to delete: ' + e.message, 'error');
   }
 }

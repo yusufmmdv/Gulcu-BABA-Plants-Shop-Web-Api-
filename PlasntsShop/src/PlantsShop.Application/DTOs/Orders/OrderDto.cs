@@ -10,6 +10,7 @@ namespace PlantsShop.Application.DTOs.Orders
         public List<OrderItemDto> Items { get; set; } = new();
         public decimal TotalAmount { get; set; }
         public OrderStatus Status { get; set; }
+        public string StatusName => Status.ToString();
         public DateTime OrderDate { get; set; }
         public string? ShippingAddress { get; set; }
         public string? ContactPhone { get; set; }

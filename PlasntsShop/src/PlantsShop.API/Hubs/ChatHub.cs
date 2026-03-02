@@ -113,9 +113,12 @@ namespace PlantsShop.API.Hubs
             if (Context.User?.IsInRole("Admin") != true) return;
 
             var history = await _chatRepo.GetConversationAsync(targetUserId);
+            var userEmail = history.FirstOrDefault(m => !m.IsFromAdmin)?.UserEmail ?? targetUserId;
+
             await Clients.Caller.SendAsync("LoadUserHistory", new
             {
                 UserId = targetUserId,
+                UserEmail = userEmail,
                 Messages = history.Select(m => new
                 {
                     m.Id,
@@ -139,13 +142,14 @@ namespace PlantsShop.API.Hubs
 
             foreach (var uid in userIds)
             {
-                var messages = await _chatRepo.GetConversationAsync(uid, 1);
+                var messages = await _chatRepo.GetConversationAsync(uid);
                 var last = messages.LastOrDefault();
+                var userEmail = messages.FirstOrDefault(m => !m.IsFromAdmin)?.UserEmail ?? uid;
                 var unread = await _chatRepo.GetUnreadCountAsync(uid);
                 list.Add(new
                 {
                     UserId = uid,
-                    UserEmail = last?.UserEmail ?? uid,
+                    UserEmail = userEmail,
                     LastMessage = last?.Message ?? "",
                     LastSentAt = last?.SentAt,
                     UnreadCount = unread

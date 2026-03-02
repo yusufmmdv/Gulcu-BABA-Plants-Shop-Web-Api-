@@ -10,5 +10,7 @@ namespace PlantsShop.Application.Interfaces
         Task<string> GenerateEmailConfirmationTokenAsync(string email);
         Task<bool> ConfirmEmailAsync(string userId, string token);
         Task<AuthResponseDto> GoogleLoginAsync(string idToken);
+        Task ForgotPasswordAsync(string email);
+        Task<bool> ResetPasswordAsync(string userId, string token, string newPassword);
     }
 }

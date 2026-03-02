@@ -361,7 +361,7 @@ async function openProductEditModal(productId) {
 
     document.getElementById('product-edit-modal').style.display = 'flex';
   } catch (e) {
-    alert('Failed to load product: ' + e.message);
+    showAdminToast('Failed to load product: ' + e.message, 'error');
   }
 }
 
@@ -394,20 +394,21 @@ async function saveProductEdit(e) {
     showSuccess('Product updated successfully');
     loadProducts();
   } catch (e) {
-    alert('Failed to update: ' + e.message);
+    showAdminToast('Failed to update: ' + e.message, 'error');
   } finally {
     btn.disabled = false; btn.textContent = 'Save Changes';
   }
 }
 
 async function deleteProduct(id, name) {
-  if (!confirmDelete(name)) return;
+  const confirmed = await adminConfirm('Delete Product', `Delete "${name}"? This cannot be undone.`, 'Delete');
+  if (!confirmed) return;
   try {
     await adminDeleteProduct(id);
     showSuccess('Product deleted');
     loadProducts();
   } catch (e) {
-    alert('Failed to delete: ' + e.message);
+    showAdminToast('Failed to delete: ' + e.message, 'error');
   }
 }
 

@@ -21,12 +21,18 @@ async function loadCartSummary() {
         itemsContainer.innerHTML = '<p style="text-align:center;padding:24px;color:#6b7280;">Your cart is empty.</p>';
       }
       updateSummary(0);
+      disablePlaceOrderBtn('Your cart is empty.');
       return;
     }
+
+    const outOfStockItems = items.filter(i => i.productStock !== undefined && i.quantity > i.productStock);
 
     if (itemsContainer) {
       itemsContainer.innerHTML = items.map(item => {
         const img = resolveImg(item.productImageUrl);
+        const stockWarning = (item.productStock !== undefined && item.quantity > item.productStock)
+          ? `<p style="color:#e53e3e;font-size:0.75rem;margin-top:4px;">Only ${item.productStock} in stock (you have ${item.quantity})</p>`
+          : '';
         return `
           <div class="checkout-item">
             <div class="checkout-item-image">
@@ -35,11 +41,17 @@ async function loadCartSummary() {
             <div class="checkout-item-info">
               <h4>${item.productName}</h4>
               <p>Qty: ${item.quantity}</p>
+              ${stockWarning}
             </div>
             <div class="checkout-item-price">$${(item.price * item.quantity).toFixed(2)}</div>
           </div>
         `;
       }).join('');
+    }
+
+    if (outOfStockItems.length > 0) {
+      const names = outOfStockItems.map(i => `${i.productName} (available: ${i.productStock})`).join(', ');
+      disablePlaceOrderBtn(`Insufficient stock for: ${names}. Please update your cart.`);
     }
 
     const subtotal = cart.totalAmount != null
@@ -51,6 +63,19 @@ async function loadCartSummary() {
       itemsContainer.innerHTML = '<p style="text-align:center;padding:24px;color:#6b7280;">Could not load cart.</p>';
     }
   }
+}
+
+function disablePlaceOrderBtn(reason) {
+  const btn = document.querySelector('[data-place-order-btn]');
+  if (!btn) return;
+  btn.disabled = true;
+  btn.title = reason;
+  btn.style.opacity = '0.5';
+  btn.style.cursor = 'not-allowed';
+  const notice = document.createElement('p');
+  notice.style.cssText = 'color:#e53e3e;font-size:0.875rem;margin-top:0.75rem;text-align:center;';
+  notice.textContent = reason;
+  btn.parentElement.insertAdjacentElement('afterend', notice);
 }
 
 function resolveImg(url) {
@@ -109,7 +134,7 @@ function setupCheckoutForm() {
         window.location.href = 'profile.html';
       }, 1500);
     } catch (error) {
-      API.handleAPIError(error);
+      API.showNotification(error.message || 'Failed to place order. Please try again.', 'error');
     } finally {
       if (btn) { btn.disabled = false; btn.textContent = 'Place Order'; }
     }

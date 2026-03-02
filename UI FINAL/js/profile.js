@@ -76,14 +76,13 @@ function displayOrders(orders) {
   const STATUS_NAMES = ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled'];
 
   ordersContainer.innerHTML = orders.map((order, index) => {
-    const displayNum = orders.length - index;
     const statusStr = typeof order.status === 'string' ? order.status : (STATUS_NAMES[order.status] || 'Pending');
     const dateVal = order.orderDate || order.createdAt;
     const itemCount = order.items ? order.items.length : 0;
     return `
     <div class="order-row">
       <div>
-        <strong>Order #${displayNum}</strong>
+        <strong>Order #${order.id}</strong>
         <div style="font-size:0.85rem;color:var(--color-text-muted);">
           ${dateVal ? new Date(dateVal).toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' }) : 'N/A'}
           ${itemCount > 0 ? ` &middot; ${itemCount} item${itemCount > 1 ? 's' : ''}` : ''}
@@ -92,7 +91,7 @@ function displayOrders(orders) {
       </div>
       <div style="font-weight:600;">$${order.totalAmount != null ? order.totalAmount.toFixed(2) : '0.00'}</div>
       <span class="order-status ${statusStr.toLowerCase()}">${statusStr}</span>
-      <button class="btn btn-small" onclick="viewOrderDetails('${order.id}', ${displayNum})">View Details</button>
+      <button class="btn btn-small" onclick="viewOrderDetails('${order.id}', ${order.id})">View Details</button>
     </div>
   `}).join('');
 }
@@ -112,7 +111,7 @@ function showOrderModal(order, displayNum) {
 
   const STATUS_NAMES = ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled'];
   const statusStr = typeof order.status === 'string' ? order.status : (STATUS_NAMES[order.status] || 'Pending');
-  const title = displayNum != null ? `Order #${displayNum}` : `Order #${order.id}`;
+  const title = `Order #${order.id}`;
 
   function resolveImg(url) {
     if (!url) return 'assets/images/plant-1.jpg';

@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reset Password - Verdant</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .auth-page { min-height: 70vh; display: flex; align-items: center; justify-content: center; padding: 60px 20px; }
+    .auth-card { background: #fff; border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); padding: 48px 40px; max-width: 460px; width: 100%; }
+    .auth-card h1 { font-size: 1.6rem; color: #1a1a1a; margin-bottom: 8px; }
+    .auth-subtitle { color: #6b7280; font-size: 0.95rem; margin-bottom: 28px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-weight: 500; margin-bottom: 6px; font-size: 0.9rem; color: #374151; }
+    .form-group input { width: 100%; padding: 11px 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.95rem; box-sizing: border-box; transition: border-color 0.2s; }
+    .form-group input:focus { outline: none; border-color: #2d6a4f; box-shadow: 0 0 0 3px rgba(45,106,79,0.1); }
+    .form-link { text-align: center; margin-top: 20px; font-size: 0.9rem; color: #6b7280; }
+    .form-link a { color: var(--color-primary); font-weight: 500; text-decoration: none; }
+    #rp-msg { display: none; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 14px 16px; color: #166534; font-size: 0.9rem; margin-bottom: 16px; }
+    #rp-err { display: none; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 14px 16px; color: #991b1b; font-size: 0.9rem; margin-bottom: 16px; }
+    .invalid-link { text-align: center; padding: 20px 0; }
+    .invalid-link span { font-size: 48px; display: block; margin-bottom: 16px; }
+    .invalid-link p { color: #6b7280; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+
+  <header class="header" role="banner">
+    <div class="container header-inner">
+      <div class="header-logo">
+        <a href="index.html" aria-label="Verdant Home">
+          <img src="assets/images/GULCU BABAA green.jpg" alt="Gulcu baba" width="360" height="88">
+        </a>
+      </div>
+      <nav class="header-nav" role="navigation" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="products.html">All Products</a>
+        <a href="blog.html">Blog</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-card" id="rp-card">
+      <h1>Set New Password</h1>
+      <p class="auth-subtitle">Choose a strong password for your account.</p>
+
+      <div id="rp-msg"></div>
+      <div id="rp-err"></div>
+
+      <form id="rp-form">
+        <div class="form-group">
+          <label for="rp-password">New Password</label>
+          <input type="password" id="rp-password" placeholder="Minimum 6 characters" required>
+        </div>
+        <div class="form-group">
+          <label for="rp-confirm">Confirm Password</label>
+          <input type="password" id="rp-confirm" placeholder="Repeat your password" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg" id="rp-btn">Reset Password</button>
+      </form>
+
+      <div class="form-link">
+        <a href="login.html">Back to Login</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <p>2026 Gulcu baba. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js?v=5"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const userId = params.get('userId');
+    const token = params.get('token');
+
+    if (!userId || !token) {
+      document.getElementById('rp-card').innerHTML = `
+        <div class="invalid-link">
+          <span>⚠️</span>
+          <h1>Invalid Link</h1>
+          <p>This password reset link is invalid or has expired. Please request a new one.</p>
+          <a href="forgot-password.html" class="btn btn-primary btn-lg">Request New Link</a>
+        </div>
+      `;
+    }
+
+    document.getElementById('rp-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const newPassword = document.getElementById('rp-password').value;
+      const confirm = document.getElementById('rp-confirm').value;
+      const btn = document.getElementById('rp-btn');
+      const msgEl = document.getElementById('rp-msg');
+      const errEl = document.getElementById('rp-err');
+
+      msgEl.style.display = 'none';
+      errEl.style.display = 'none';
+
+      if (newPassword !== confirm) {
+        errEl.textContent = 'Passwords do not match.';
+        errEl.style.display = 'block';
+        return;
+      }
+      if (newPassword.length < 6) {
+        errEl.textContent = 'Password must be at least 6 characters.';
+        errEl.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Resetting...';
+
+      try {
+        await API.request('/auth/reset-password', {
+          method: 'POST',
+          body: JSON.stringify({ userId, token, newPassword })
+        });
+        document.getElementById('rp-form').style.display = 'none';
+        msgEl.innerHTML = 'Your password has been reset successfully. <a href="login.html" style="color:#166534;font-weight:600;">Sign in now →</a>';
+        msgEl.style.display = 'block';
+      } catch (err) {
+        errEl.textContent = err.message || 'Failed to reset password. The link may have expired.';
+        errEl.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Reset Password';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -81,20 +81,26 @@
   </div>
 
   <!-- Hero Section -->
-  <section class="hero">
-    <div class="container hero-inner">
-      <div class="hero-content">
-        <h1 data-banner-title>Bring Nature Into Your Home</h1>
-        <p data-banner-subtitle>Discover our curated collection of premium indoor plants, hand-picked to transform your living space into a lush, green sanctuary.</p>
-        <div class="hero-actions">
-          <a href="products.html" class="btn btn-primary btn-lg">Shop All Plants</a>
-          <a href="blog.html" class="btn btn-secondary btn-lg">Plant Care Guide</a>
+  <section class="hero" id="hero-slider" style="position:relative;overflow:hidden;">
+    <div id="hero-slides-wrap" style="display:flex;transition:transform 0.5s ease;height:100%;">
+      <!-- slides injected by site-settings.js -->
+      <div class="hero-slide" style="min-width:100%;flex-shrink:0;">
+        <div class="container hero-inner">
+          <div class="hero-image">
+            <img id="hero-slide-img" src="assets/images/hero-plant.jpg" alt="Hero plant">
+          </div>
+          <div class="hero-content">
+            <h1 data-banner-title>Bring Nature Into Your Home</h1>
+            <p data-banner-subtitle>Discover our curated collection of premium indoor plants, hand-picked to transform your living space into a lush, green sanctuary.</p>
+            <div class="hero-actions">
+              <a href="products.html" class="btn btn-primary btn-lg">Shop All Plants</a>
+              <a href="blog.html" class="btn btn-secondary btn-lg">Plant Care Guide</a>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="hero-image">
-        <img src="assets/images/hero-plant.jpg" alt="Beautiful monstera plant in a modern living room">
-      </div>
     </div>
+    <!-- dots and arrows injected by site-settings.js -->
   </section>
 
   <!-- Featured Plants -->
@@ -175,7 +181,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <p>2026 GÜLÇÜ BABA. All rights reserved.</p>
+        <p>&copy; 2026 GÜLÇÜ BABA. All rights reserved.</p>
         <div class="footer-social">
           <a href="#" aria-label="Instagram">
             <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
@@ -196,7 +202,7 @@
   <script src="js/chat.js"></script>
   <script src="js/main.js?v=2"></script>
   <script src="js/auth-navigation.js"></script>
-  <script src="js/site-settings.js"></script>
+  <script src="js/site-settings.js?v=3"></script>
   <script>
     document.addEventListener('DOMContentLoaded', async function () {
       // Mobile nav toggle

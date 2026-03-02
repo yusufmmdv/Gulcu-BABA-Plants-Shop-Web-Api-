@@ -1,13 +1,14 @@
 ﻿using Google.Apis.Auth;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
-using Microsoft.IdentityModel.Tokens;
+using Microsoft.Extensions.Logging;
 using PlantsShop.Application.DTOs.Auth;
 using PlantsShop.Application.Interfaces;
 using PlantsShop.Domain.Identity;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
+using Microsoft.IdentityModel.Tokens;
 
 namespace PlantsShop.Application.Services
 {
@@ -16,12 +17,14 @@ namespace PlantsShop.Application.Services
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly IConfiguration _config;
         private readonly IEmailService _emailService;
+        private readonly ILogger<AuthService> _logger;
 
-        public AuthService(UserManager<ApplicationUser> userManager, IConfiguration config, IEmailService emailService)
+        public AuthService(UserManager<ApplicationUser> userManager, IConfiguration config, IEmailService emailService, ILogger<AuthService> logger)
         {
             _userManager = userManager;
             _config = config;
             _emailService = emailService;
+            _logger = logger;
         }
 
         public async Task RegisterAsync(RegisterDto dto)
@@ -37,20 +40,21 @@ namespace PlantsShop.Application.Services
 
             var result = await _userManager.CreateAsync(user, dto.Password);
             if (!result.Succeeded)
-                throw new Exception(string.Join(", ", result.Errors.Select(e => e.Description)));
+            {
+                var errors = string.Join(", ", result.Errors.Select(e => e.Description));
+                _logger.LogWarning("Registration failed for {Email}: {Errors}", dto.Email, errors);
+                throw new Exception(errors);
+            }
 
             await _userManager.AddToRoleAsync(user, "User");
+            _logger.LogInformation("New user registered: {Email}", dto.Email);
 
             var token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
             var encodedToken = Uri.EscapeDataString(token);
             var frontendUrl = _config["App:FrontendUrl"] ?? "http://localhost:5500";
             var confirmationLink = $"{frontendUrl}/email-confirm.html?userId={user.Id}&token={encodedToken}";
 
-            await _emailService.SendEmailConfirmationAsync(
-                user.Email!,
-                $"{user.FirstName} {user.LastName}".Trim(),
-                confirmationLink
-            );
+            await _emailService.SendEmailConfirmationAsync(user.Email!, $"{user.FirstName} {user.LastName}".Trim(), confirmationLink);
         }
 
         public async Task RegisterAdminAsync(RegisterDto dto)
@@ -68,17 +72,22 @@ namespace PlantsShop.Application.Services
                 throw new Exception(string.Join(", ", result.Errors.Select(e => e.Description)));
 
             await _userManager.AddToRoleAsync(user, "Admin");
+            _logger.LogInformation("New admin registered: {Email}", dto.Email);
         }
 
         public async Task<AuthResponseDto> LoginAsync(LoginDto dto)
         {
             var user = await _userManager.FindByEmailAsync(dto.Email);
             if (user == null || !await _userManager.CheckPasswordAsync(user, dto.Password))
+            {
+                _logger.LogWarning("Failed login attempt for {Email}", dto.Email);
                 throw new Exception("Invalid credentials");
+            }
 
             if (!user.EmailConfirmed)
                 throw new Exception("EMAIL_NOT_CONFIRMED");
 
+            _logger.LogInformation("User logged in: {Email}", dto.Email);
             return await BuildAuthResponseAsync(user);
         }
 
@@ -95,12 +104,7 @@ namespace PlantsShop.Application.Services
             var frontendUrl = _config["App:FrontendUrl"] ?? "http://localhost:5500";
             var confirmationLink = $"{frontendUrl}/email-confirm.html?userId={user.Id}&token={encodedToken}";
 
-            await _emailService.SendEmailConfirmationAsync(
-                user.Email!,
-                $"{user.FirstName} {user.LastName}".Trim(),
-                confirmationLink
-            );
-
+            await _emailService.SendEmailConfirmationAsync(user.Email!, $"{user.FirstName} {user.LastName}".Trim(), confirmationLink);
             return confirmationLink;
         }
 
@@ -111,6 +115,12 @@ namespace PlantsShop.Application.Services
 
             var decodedToken = Uri.UnescapeDataString(token);
             var result = await _userManager.ConfirmEmailAsync(user, decodedToken);
+
+            if (result.Succeeded)
+                _logger.LogInformation("Email confirmed for user {UserId}", userId);
+            else
+                _logger.LogWarning("Email confirmation failed for user {UserId}", userId);
+
             return result.Succeeded;
         }
 
@@ -128,6 +138,7 @@ namespace PlantsShop.Application.Services
             }
             catch
             {
+                _logger.LogWarning("Invalid Google token received");
                 throw new Exception("Invalid Google token");
             }
 
@@ -148,6 +159,7 @@ namespace PlantsShop.Application.Services
                     throw new Exception(string.Join(", ", result.Errors.Select(e => e.Description)));
 
                 await _userManager.AddToRoleAsync(user, "User");
+                _logger.LogInformation("New user registered via Google: {Email}", payload.Email);
             }
             else if (!user.EmailConfirmed)
             {
@@ -155,7 +167,46 @@ namespace PlantsShop.Application.Services
                 await _userManager.UpdateAsync(user);
             }
 
+            _logger.LogInformation("User logged in via Google: {Email}", payload.Email);
             return await BuildAuthResponseAsync(user);
+        }
+
+        public async Task ForgotPasswordAsync(string email)
+        {
+            var user = await _userManager.FindByEmailAsync(email);
+            if (user == null || !user.EmailConfirmed)
+            {
+                _logger.LogWarning("Forgot password requested for unknown/unconfirmed email: {Email}", email);
+                return;
+            }
+
+            var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+            var encodedToken = Uri.EscapeDataString(token);
+            var frontendUrl = _config["App:FrontendUrl"] ?? "http://localhost:5500";
+            var resetLink = $"{frontendUrl}/reset-password.html?userId={user.Id}&token={encodedToken}";
+
+            var name = $"{user.FirstName} {user.LastName}".Trim();
+            if (string.IsNullOrEmpty(name)) name = user.Email!;
+
+            await _emailService.SendPasswordResetAsync(user.Email!, name, resetLink);
+            _logger.LogInformation("Password reset email sent to {Email}", email);
+        }
+
+        public async Task<bool> ResetPasswordAsync(string userId, string token, string newPassword)
+        {
+            var user = await _userManager.FindByIdAsync(userId);
+            if (user == null) return false;
+
+            var decodedToken = Uri.UnescapeDataString(token);
+            var result = await _userManager.ResetPasswordAsync(user, decodedToken, newPassword);
+
+            if (result.Succeeded)
+                _logger.LogInformation("Password reset successfully for user {UserId}", userId);
+            else
+                _logger.LogWarning("Password reset failed for user {UserId}: {Errors}", userId,
+                    string.Join(", ", result.Errors.Select(e => e.Description)));
+
+            return result.Succeeded;
         }
 
         private async Task<AuthResponseDto> BuildAuthResponseAsync(ApplicationUser user)

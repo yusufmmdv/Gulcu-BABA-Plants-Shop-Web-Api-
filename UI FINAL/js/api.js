@@ -316,12 +316,57 @@ const API = {
     },
 
     async markMessageAsRead(id) {
-        return await this.request(`/contact/${id}/mark-read`, {
-            method: 'PATCH'
+        return await this.request(`/contact/${id}/read`, {
+            method: 'PUT'
         });
     },
 
-    // BLOG
+    // BANNER ENDPOINTS
+    async getActiveBanner() {
+        return await this.request('/banners/active');
+    },
+
+    async getAllBannersPublic() {
+        return await this.request('/banners/all');
+    },
+
+    async getBanners() {
+        return await this.request('/banners');
+    },
+
+    async createBanner(data) {
+        return await this.request('/banners', {
+            method: 'POST',
+            body: JSON.stringify(data)
+        });
+    },
+
+    async updateBanner(id, data) {
+        return await this.request(`/banners/${id}`, {
+            method: 'PUT',
+            body: JSON.stringify(data)
+        });
+    },
+
+    async activateBanner(id) {
+        return await this.request(`/banners/${id}/activate`, {
+            method: 'PUT'
+        });
+    },
+
+    async deactivateBanner(id) {
+        return await this.request(`/banners/${id}/deactivate`, {
+            method: 'PUT'
+        });
+    },
+
+    async deleteBanner(id) {
+        return await this.request(`/banners/${id}`, {
+            method: 'DELETE'
+        });
+    },
+
+    // BLOG ENDPOINTS
     async getBlogs() {
         return await this.request('/blog/published');
     },
@@ -330,27 +375,19 @@ const API = {
         return await this.request(`/blog/${id}`);
     },
 
-    async createBlog(blogData) {
-        return await this.request('/blog', {
-            method: 'POST',
-            body: JSON.stringify(blogData)
-        });
+    // PROFILE ENDPOINTS
+    async getProfile() {
+        return await this.request('/auth/profile');
     },
 
-    async updateBlog(id, blogData) {
-        return await this.request(`/blog/${id}`, {
+    async updateProfile(profileData) {
+        return await this.request('/auth/profile', {
             method: 'PUT',
-            body: JSON.stringify(blogData)
+            body: JSON.stringify(profileData)
         });
     },
 
-    async deleteBlog(id) {
-        return await this.request(`/blog/${id}`, {
-            method: 'DELETE'
-        });
-    },
-
-    // REVIEWS
+    // REVIEWS ENDPOINTS
     async getProductReviews(productId) {
         return await this.request(`/reviews/product/${productId}`);
     },
@@ -370,92 +407,70 @@ const API = {
 
     // UPLOAD
     async uploadImage(file) {
+        const token = this.getToken();
         const formData = new FormData();
         formData.append('file', file);
-
-        const token = this.getToken();
-        const headers = {};
-        if (token) headers['Authorization'] = `Bearer ${token}`;
-
-        const response = await fetch(`${API_CONFIG.baseURL}/upload`, {
+        const res = await fetch(`${API_CONFIG.baseURL}/upload`, {
             method: 'POST',
-            headers,
-            body: formData
+            headers: token ? { 'Authorization': 'Bearer ' + token } : {}
+            , body: formData
         });
-
-        if (response.status === 401) {
-            this.clearAuth();
-            window.location.href = 'login.html';
-            throw new Error('Unauthorized - please login');
+        if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.error || 'Upload failed');
         }
-
-        if (!response.ok) {
-            const err = await response.json().catch(() => ({}));
-            throw new Error(err.error || `Upload failed (${response.status})`);
-        }
-
-        return await response.json(); // { url: '...' }
+        return await res.json();
     },
 
-    // PROFILE
-    async getProfile() {
-        return await this.request('/auth/profile');
-    },
-
-    async updateProfile(profileData) {
-        return await this.request('/auth/profile', {
-            method: 'PUT',
-            body: JSON.stringify(profileData)
-        });
-    },
-
+    // HELPERS
     handleAPIError(error) {
         console.error('API Error:', error);
-        if (error && error.message) {
-            if (error.message.includes('Unauthorized')) {
-                this.clearAuth();
-                window.location.href = 'login.html';
-                return;
-            }
-            this.showNotification(error.message, 'error');
-        } else {
-            this.showNotification('Something went wrong. Please try again.', 'error');
+        if (error.message && error.message.includes('Unauthorized')) {
+            this.clearAuth();
+            window.location.href = 'login.html';
         }
     },
 
-    showNotification(message, type = 'info') {
+    showNotification(message, type = 'success') {
         const icons = {
-            success: 'Success',
-            error: 'Error',
-            warning: 'Warning',
-            info: 'Info'
+            success: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+            error:   '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+            warning: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+            info:    '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>'
         };
+        const titles = { success: 'Success', error: 'Error', warning: 'Warning', info: 'Info' };
+        const closeIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
 
-        let container = document.querySelector('.toast-container');
-        if (!container) {
-            container = document.createElement('div');
-            container.className = 'toast-container';
-            document.body.appendChild(container);
-        }
+        const container = document.querySelector('.toast-container') || (() => {
+            const c = document.createElement('div');
+            c.className = 'toast-container';
+            document.body.appendChild(c);
+            return c;
+        })();
 
         const toast = document.createElement('div');
         toast.className = `toast toast-${type}`;
         toast.innerHTML = `
+            <span class="toast-icon">${icons[type] || icons.info}</span>
             <div class="toast-body">
-                <p class="toast-title">${icons[type] || 'Info'}</p>
+                <p class="toast-title">${titles[type] || 'Notice'}</p>
                 <p class="toast-msg">${message}</p>
             </div>
-            <button class="toast-close" onclick="this.closest('.toast').remove()">x</button>
+            <button class="toast-close" aria-label="Close">${closeIcon}</button>
             <div class="toast-progress"></div>
         `;
 
         container.appendChild(toast);
 
-        setTimeout(() => {
+        const close = () => {
             toast.classList.add('toast-hiding');
             setTimeout(() => toast.remove(), 300);
-        }, 4000);
-    }
+        };
+
+        toast.querySelector('.toast-close').addEventListener('click', close);
+        setTimeout(close, 4000);
+    },
+
 };
 
 function requireAuth() {

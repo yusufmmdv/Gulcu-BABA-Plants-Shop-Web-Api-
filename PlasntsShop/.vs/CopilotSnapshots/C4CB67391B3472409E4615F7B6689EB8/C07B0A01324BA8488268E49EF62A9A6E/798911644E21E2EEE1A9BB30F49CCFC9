@@ -1,0 +1,489 @@
+﻿// ============================================
+// GÜLÇÜ BABA - Internationalization (i18n)
+// Languages: EN, RU, AZ
+// ============================================
+
+(function () {
+  var LANG_KEY = 'lang';
+
+  var translations = {
+    en: {
+      // Nav
+      nav_home: 'Home',
+      nav_products: 'All Products',
+      nav_blog: 'Blog',
+      nav_contact: 'Contact Us',
+      // Hero (fallback if no slider)
+      hero_title: 'Bring Nature Into Your Home',
+      hero_subtitle: 'Discover our curated collection of premium indoor plants, hand-picked to transform your living space into a lush, green sanctuary.',
+      hero_shop: 'Shop All Plants',
+      hero_guide: 'Plant Care Guide',
+      // Sections
+      featured_title: 'Featured Plants',
+      featured_sub: 'Our most loved plants, chosen for their beauty, resilience, and ability to brighten any room.',
+      categories_title: 'Shop by Category',
+      categories_sub: 'Find the perfect plant for every room and every lifestyle.',
+      newsletter_title: 'Join Our Green Community',
+      newsletter_sub: 'Subscribe to receive plant care tips, exclusive offers, and first access to new arrivals.',
+      newsletter_placeholder: 'Enter your email address',
+      newsletter_btn: 'Subscribe',
+      newsletter_success: 'Subscribed!',
+      // Footer
+      footer_shop: 'Shop',
+      footer_all_plants: 'All Plants',
+      footer_tropical: 'Tropical',
+      footer_succulents: 'Succulents',
+      footer_lowlight: 'Low Light',
+      footer_pet: 'Pet Friendly',
+      footer_company: 'Company',
+      footer_blog: 'Blog',
+      footer_contact: 'Contact Us',
+      footer_about: 'About Us',
+      footer_shipping: 'Shipping',
+      footer_returns: 'Returns',
+      footer_account: 'Account',
+      footer_login: 'Login',
+      footer_register: 'Register',
+      footer_profile: 'My Profile',
+      footer_wishlist: 'Wishlist',
+      footer_cart: 'Cart',
+      footer_rights: '2026 GÜLÇÜ BABA. All rights reserved.',
+      // Products page
+      all_plants: 'All Plants',
+      filter_categories: 'Categories',
+      filter_price: 'Price Range',
+      filter_size: 'Size',
+      filter_difficulty: 'Difficulty',
+      sort_featured: 'Featured',
+      sort_price_asc: 'Price: Low to High',
+      sort_price_desc: 'Price: High to Low',
+      sort_newest: 'Newest',
+      add_to_cart: 'Add to Cart',
+      add_to_wishlist: 'Add to wishlist',
+      loading: 'Loading...',
+      no_products: 'No products found.',
+      // Product detail
+      in_stock: 'In Stock',
+      out_of_stock: 'Out of Stock',
+      quantity: 'Quantity',
+      buy_now: 'Buy Now',
+      care_light: 'Light',
+      care_water: 'Water',
+      care_temp: 'Temperature',
+      care_difficulty: 'Difficulty',
+      care_size: 'Size',
+      care_guide: 'Care Guide',
+      // Cart
+      cart_title: 'Your Cart',
+      cart_empty: 'Your cart is empty',
+      cart_empty_sub: 'Looks like you haven\'t added any plants yet.',
+      continue_shopping: 'Continue Shopping',
+      order_summary: 'Order Summary',
+      subtotal: 'Subtotal',
+      shipping: 'Shipping',
+      free: 'Free',
+      total: 'Total',
+      checkout: 'Proceed to Checkout',
+      remove: 'Remove',
+      // Checkout
+      checkout_title: 'Checkout',
+      shipping_info: 'Shipping Information',
+      first_name: 'First Name',
+      last_name: 'Last Name',
+      email: 'Email Address',
+      phone: 'Phone Number',
+      address: 'Address',
+      city: 'City',
+      country: 'Country',
+      notes: 'Order Notes (optional)',
+      place_order: 'Place Order',
+      back_to_cart: 'Back to Cart',
+      // Auth
+      login_title: 'Welcome Back',
+      login_sub: 'Sign in to your account',
+      password: 'Password',
+      forgot_password: 'Forgot password?',
+      sign_in: 'Sign In',
+      no_account: "Don't have an account?",
+      sign_up: 'Sign up',
+      register_title: 'Create Account',
+      register_sub: 'Join the GÜLÇÜ BABA community',
+      full_name: 'Full Name',
+      confirm_password: 'Confirm Password',
+      create_account: 'Create Account',
+      have_account: 'Already have an account?',
+      sign_in_link: 'Sign in',
+      // Profile
+      profile_title: 'My Account',
+      my_orders: 'My Orders',
+      my_profile: 'My Profile',
+      my_wishlist: 'Wishlist',
+      logout: 'Logout',
+      save_changes: 'Save Changes',
+      // Wishlist
+      wishlist_title: 'Your Wishlist',
+      wishlist_empty: 'Your wishlist is empty',
+      wishlist_empty_sub: 'Save plants you love to find them later.',
+      // Blog
+      blog_title: 'The Gülçü Baba Journal',
+      read_more: 'Read More',
+      // Contact
+      contact_title: 'Get in Touch',
+      contact_sub: "Have a question? We'd love to hear from you.",
+      your_name: 'Your Name',
+      subject: 'Subject',
+      message: 'Message',
+      send_message: 'Send Message',
+      // Search
+      search_placeholder: 'Search for plants, pots, accessories...',
+      popular_searches: 'Popular Searches',
+      // Page banners
+      banner_products_title: 'All Plants',
+      banner_products_sub: 'Discover our full collection of hand-picked indoor plants',
+      banner_blog_title: 'The Gulcu baba Journal',
+      banner_blog_sub: 'Plant care tips, styling ideas, and green inspiration',
+      banner_contact_title: 'Get in Touch',
+      banner_contact_sub: "Have a question? We'd love to hear from you.",
+    },
+
+    ru: {
+      nav_home: 'Главная',
+      nav_products: 'Все растения',
+      nav_blog: 'Блог',
+      nav_contact: 'Контакты',
+      hero_title: 'Принесите природу в ваш дом',
+      hero_subtitle: 'Откройте для себя коллекцию премиальных комнатных растений, подобранных вручную для преображения вашего пространства.',
+      hero_shop: 'Все растения',
+      hero_guide: 'Руководство по уходу',
+      featured_title: 'Популярные растения',
+      featured_sub: 'Наши самые любимые растения, выбранные за красоту, стойкость и способность украсить любую комнату.',
+      categories_title: 'Покупки по категориям',
+      categories_sub: 'Найдите идеальное растение для каждой комнаты и образа жизни.',
+      newsletter_title: 'Присоединяйтесь к нашему зелёному сообществу',
+      newsletter_sub: 'Подпишитесь, чтобы получать советы по уходу, эксклюзивные предложения и первый доступ к новинкам.',
+      newsletter_placeholder: 'Введите ваш email',
+      newsletter_btn: 'Подписаться',
+      newsletter_success: 'Подписка оформлена!',
+      footer_shop: 'Магазин',
+      footer_all_plants: 'Все растения',
+      footer_tropical: 'Тропические',
+      footer_succulents: 'Суккуленты',
+      footer_lowlight: 'Теневыносливые',
+      footer_pet: 'Безопасно для питомцев',
+      footer_company: 'Компания',
+      footer_blog: 'Блог',
+      footer_contact: 'Контакты',
+      footer_about: 'О нас',
+      footer_shipping: 'Доставка',
+      footer_returns: 'Возвраты',
+      footer_account: 'Аккаунт',
+      footer_login: 'Войти',
+      footer_register: 'Регистрация',
+      footer_profile: 'Мой профиль',
+      footer_wishlist: 'Избранное',
+      footer_cart: 'Корзина',
+      footer_rights: '2026 GÜLÇÜ BABA. Все права защищены.',
+      all_plants: 'Все растения',
+      filter_categories: 'Категории',
+      filter_price: 'Диапазон цен',
+      filter_size: 'Размер',
+      filter_difficulty: 'Сложность',
+      sort_featured: 'Популярные',
+      sort_price_asc: 'Цена: по возрастанию',
+      sort_price_desc: 'Цена: по убыванию',
+      sort_newest: 'Новинки',
+      add_to_cart: 'В корзину',
+      add_to_wishlist: 'В избранное',
+      loading: 'Загрузка...',
+      no_products: 'Товары не найдены.',
+      in_stock: 'В наличии',
+      out_of_stock: 'Нет в наличии',
+      quantity: 'Количество',
+      buy_now: 'Купить сейчас',
+      care_light: 'Свет',
+      care_water: 'Полив',
+      care_temp: 'Температура',
+      care_difficulty: 'Сложность',
+      care_size: 'Размер',
+      care_guide: 'Руководство по уходу',
+      cart_title: 'Ваша корзина',
+      cart_empty: 'Корзина пуста',
+      cart_empty_sub: 'Похоже, вы ещё не добавили ни одного растения.',
+      continue_shopping: 'Продолжить покупки',
+      order_summary: 'Сумма заказа',
+      subtotal: 'Сумма',
+      shipping: 'Доставка',
+      free: 'Бесплатно',
+      total: 'Итого',
+      checkout: 'Перейти к оформлению',
+      remove: 'Удалить',
+      checkout_title: 'Оформление заказа',
+      shipping_info: 'Информация о доставке',
+      first_name: 'Имя',
+      last_name: 'Фамилия',
+      email: 'Email',
+      phone: 'Телефон',
+      address: 'Адрес',
+      city: 'Город',
+      country: 'Страна',
+      notes: 'Примечание к заказу (необязательно)',
+      place_order: 'Оформить заказ',
+      back_to_cart: 'Вернуться в корзину',
+      login_title: 'С возвращением',
+      login_sub: 'Войдите в свой аккаунт',
+      password: 'Пароль',
+      forgot_password: 'Забыли пароль?',
+      sign_in: 'Войти',
+      no_account: 'Нет аккаунта?',
+      sign_up: 'Зарегистрироваться',
+      register_title: 'Создать аккаунт',
+      register_sub: 'Присоединяйтесь к сообществу GÜLÇÜ BABA',
+      full_name: 'Полное имя',
+      confirm_password: 'Подтвердите пароль',
+      create_account: 'Создать аккаунт',
+      have_account: 'Уже есть аккаунт?',
+      sign_in_link: 'Войти',
+      profile_title: 'Мой аккаунт',
+      my_orders: 'Мои заказы',
+      my_profile: 'Мой профиль',
+      my_wishlist: 'Избранное',
+      logout: 'Выйти',
+      save_changes: 'Сохранить изменения',
+      wishlist_title: 'Избранное',
+      wishlist_empty: 'Список избранного пуст',
+      wishlist_empty_sub: 'Сохраняйте понравившиеся растения, чтобы найти их позже.',
+      blog_title: 'Журнал Gülçü Baba',
+      read_more: 'Читать далее',
+      contact_title: 'Свяжитесь с нами',
+      contact_sub: 'Есть вопрос? Мы рады помочь.',
+      your_name: 'Ваше имя',
+      subject: 'Тема',
+      message: 'Сообщение',
+      send_message: 'Отправить сообщение',
+      search_placeholder: 'Поиск растений, горшков, аксессуаров...',
+      popular_searches: 'Популярные запросы',
+      banner_products_title: 'Все растения',
+      banner_products_sub: 'Откройте нашу полную коллекцию комнатных растений',
+      banner_blog_title: 'Журнал Gülçü Baba',
+      banner_blog_sub: 'Советы по уходу за растениями, идеи оформления и зелёное вдохновение',
+      banner_contact_title: 'Свяжитесь с нами',
+      banner_contact_sub: 'Есть вопрос? Мы рады помочь.',
+    },
+
+    az: {
+      nav_home: 'Ana Səhifə',
+      nav_products: 'Bütün Bitkilər',
+      nav_blog: 'Bloq',
+      nav_contact: 'Bizimlə Əlaqə',
+      hero_title: 'Təbiəti Evinizə Gətirin',
+      hero_subtitle: 'Yaşayış məkanınızı yaşıl bir sığınacağa çevirmək üçün əl ilə seçilmiş premium daxili bitkilər kolleksiyamızı kəşf edin.',
+      hero_shop: 'Bütün Bitkilər',
+      hero_guide: 'Qulluq Bələdçisi',
+      featured_title: 'Seçilmiş Bitkilər',
+      featured_sub: 'Gözəlliyi, davamlılığı və hər otağı canlandırma qabiliyyəti ilə seçilmiş ən sevdiyimiz bitkilər.',
+      categories_title: 'Kateqoriyaya görə Alış-veriş',
+      categories_sub: 'Hər otaq və hər həyat tərzi üçün mükəmməl bitkini tapın.',
+      newsletter_title: 'Yaşıl İcmamıza Qoşulun',
+      newsletter_sub: 'Bitki qulluğu məsləhətləri, eksklüziv təkliflər və yeni məhsullara ilk giriş üçün abunə olun.',
+      newsletter_placeholder: 'E-mail ünvanınızı daxil edin',
+      newsletter_btn: 'Abunə ol',
+      newsletter_success: 'Abunə oldunuz!',
+      footer_shop: 'Mağaza',
+      footer_all_plants: 'Bütün Bitkilər',
+      footer_tropical: 'Tropik',
+      footer_succulents: 'Sukkulentlər',
+      footer_lowlight: 'Az İşıq',
+      footer_pet: 'Ev Heyvanları üçün Təhlükəsiz',
+      footer_company: 'Şirkət',
+      footer_blog: 'Bloq',
+      footer_contact: 'Bizimlə Əlaqə',
+      footer_about: 'Haqqımızda',
+      footer_shipping: 'Çatdırılma',
+      footer_returns: 'Geri Qaytarma',
+      footer_account: 'Hesab',
+      footer_login: 'Daxil Ol',
+      footer_register: 'Qeydiyyat',
+      footer_profile: 'Mənim Profilim',
+      footer_wishlist: 'İstək Siyahısı',
+      footer_cart: 'Səbət',
+      footer_rights: '2026 GÜLÇÜ BABA. Bütün hüquqlar qorunur.',
+      all_plants: 'Bütün Bitkilər',
+      filter_categories: 'Kateqoriyalar',
+      filter_price: 'Qiymət Aralığı',
+      filter_size: 'Ölçü',
+      filter_difficulty: 'Çətinlik',
+      sort_featured: 'Seçilmiş',
+      sort_price_asc: 'Qiymət: Azdan Çoxa',
+      sort_price_desc: 'Qiymət: Çoxdan Aza',
+      sort_newest: 'Ən Yeni',
+      add_to_cart: 'Səbətə Əlavə Et',
+      add_to_wishlist: 'İstək siyahısına əlavə et',
+      loading: 'Yüklənir...',
+      no_products: 'Məhsul tapılmadı.',
+      in_stock: 'Stokda var',
+      out_of_stock: 'Stokda yoxdur',
+      quantity: 'Miqdar',
+      buy_now: 'İndi Al',
+      care_light: 'İşıq',
+      care_water: 'Su',
+      care_temp: 'Temperatur',
+      care_difficulty: 'Çətinlik',
+      care_size: 'Ölçü',
+      care_guide: 'Qulluq Bələdçisi',
+      cart_title: 'Səbətiniz',
+      cart_empty: 'Səbətiniz boşdur',
+      cart_empty_sub: 'Hələ heç bir bitki əlavə etməmisiniz.',
+      continue_shopping: 'Alış-verişə Davam Et',
+      order_summary: 'Sifariş Xülasəsi',
+      subtotal: 'Ara cəm',
+      shipping: 'Çatdırılma',
+      free: 'Pulsuz',
+      total: 'Cəmi',
+      checkout: 'Sifarişi Rəsmiləşdir',
+      remove: 'Sil',
+      checkout_title: 'Sifarişin Rəsmiləşdirilməsi',
+      shipping_info: 'Çatdırılma Məlumatları',
+      first_name: 'Ad',
+      last_name: 'Soyad',
+      email: 'E-mail',
+      phone: 'Telefon',
+      address: 'Ünvan',
+      city: 'Şəhər',
+      country: 'Ölkə',
+      notes: 'Sifariş qeydləri (isteğe bağlı)',
+      place_order: 'Sifariş Ver',
+      back_to_cart: 'Səbətə Qayıt',
+      login_title: 'Xoş Gəldiniz',
+      login_sub: 'Hesabınıza daxil olun',
+      password: 'Şifrə',
+      forgot_password: 'Şifrəni unutmusunuz?',
+      sign_in: 'Daxil Ol',
+      no_account: 'Hesabınız yoxdur?',
+      sign_up: 'Qeydiyyatdan keç',
+      register_title: 'Hesab Yaradın',
+      register_sub: 'GÜLÇÜ BABA icmasına qoşulun',
+      full_name: 'Ad Soyad',
+      confirm_password: 'Şifrəni Təsdiqlə',
+      create_account: 'Hesab Yarat',
+      have_account: 'Artıq hesabınız var?',
+      sign_in_link: 'Daxil olun',
+      profile_title: 'Mənim Hesabım',
+      my_orders: 'Sifarişlərim',
+      my_profile: 'Mənim Profilim',
+      my_wishlist: 'İstək Siyahısı',
+      logout: 'Çıxış',
+      save_changes: 'Dəyişiklikləri Saxla',
+      wishlist_title: 'İstək Siyahısı',
+      wishlist_empty: 'İstək siyahınız boşdur',
+      wishlist_empty_sub: 'Sevdiyiniz bitkiləri sonra tapmaq üçün saxlayın.',
+      blog_title: 'Gülçü Baba Jurnalı',
+      read_more: 'Daha Çox Oxu',
+      contact_title: 'Bizimlə Əlaqə',
+      contact_sub: 'Sualınız var? Sizinlə əlaqə saxlamağı sevirik.',
+      your_name: 'Adınız',
+      subject: 'Mövzu',
+      message: 'Mesaj',
+      send_message: 'Mesaj Göndər',
+      search_placeholder: 'Bitki, qazan, aksesuar axtar...',
+      popular_searches: 'Populyar Axtarışlar',
+      banner_products_title: 'Bütün Bitkilər',
+      banner_products_sub: 'Əl ilə seçilmiş daxili bitkilərimizin tam kolleksiyasını kəşf edin',
+      banner_blog_title: 'Gülçü Baba Jurnalı',
+      banner_blog_sub: 'Bitki qulluğu məsləhətləri, dizayn ideyaları və yaşıl ilham',
+      banner_contact_title: 'Bizimlə Əlaqə',
+      banner_contact_sub: 'Sualınız var? Sizinlə əlaqə saxlamağı sevirik.',
+    }
+  };
+
+  // Current language
+  var currentLang = localStorage.getItem(LANG_KEY) || 'en';
+
+  function t(key) {
+    var tr = translations[currentLang];
+    return (tr && tr[key]) || translations['en'][key] || key;
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+    localStorage.setItem(LANG_KEY, lang);
+    applyTranslations();
+    updateLangSwitcher();
+  }
+
+  function applyTranslations() {
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n');
+      var attr = el.getAttribute('data-i18n-attr');
+      if (attr) {
+        el.setAttribute(attr, t(key));
+      } else {
+        el.textContent = t(key);
+      }
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
+    });
+    // Update html lang attribute
+    document.documentElement.lang = currentLang;
+  }
+
+  function updateLangSwitcher() {
+    document.querySelectorAll('.lang-btn').forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+    });
+  }
+
+  function buildLangSwitcher() {
+    var wrap = document.createElement('div');
+    wrap.className = 'lang-switcher';
+    wrap.setAttribute('aria-label', 'Language selector');
+
+    var langs = [
+      {
+        code: 'en', label: 'English',
+        svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 15"><rect width="20" height="15" fill="#012169"/><path d="M0,0 L20,15 M20,0 L0,15" stroke="#fff" stroke-width="3"/><path d="M0,0 L20,15 M20,0 L0,15" stroke="#C8102E" stroke-width="2"/><path d="M10,0 V15 M0,7.5 H20" stroke="#fff" stroke-width="5"/><path d="M10,0 V15 M0,7.5 H20" stroke="#C8102E" stroke-width="3"/></svg>'
+      },
+      {
+        code: 'ru', label: 'Русский',
+        svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 15"><rect width="20" height="5" fill="#fff"/><rect y="5" width="20" height="5" fill="#0039A6"/><rect y="10" width="20" height="5" fill="#D52B1E"/></svg>'
+      },
+      {
+        code: 'az', label: 'Azərbaycan',
+        svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 15"><rect width="20" height="5" fill="#0092BC"/><rect y="5" width="20" height="5" fill="#E8192C"/><rect y="10" width="20" height="5" fill="#00AF66"/><circle cx="9" cy="7.5" r="2.2" fill="#fff"/><circle cx="9.7" cy="7.5" r="1.7" fill="#E8192C"/><polygon points="12.5,7.5 13.2,7.1 12.9,7.9" fill="#fff"/></svg>'
+      }
+    ];
+
+    langs.forEach(function (l) {
+      var btn = document.createElement('button');
+      btn.className = 'lang-btn' + (l.code === currentLang ? ' active' : '');
+      btn.setAttribute('data-lang', l.code);
+      btn.setAttribute('aria-label', l.label);
+      btn.setAttribute('title', l.label);
+      btn.innerHTML = l.svg;
+      btn.addEventListener('click', function () { setLang(l.code); });
+      wrap.appendChild(btn);
+    });
+
+    return wrap;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    // Inject lang switcher into header-actions
+    var headerActions = document.querySelector('.header-actions');
+    if (headerActions) {
+      var switcher = buildLangSwitcher();
+      // Insert before the mobile toggle button
+      var mobileToggle = headerActions.querySelector('.mobile-toggle');
+      if (mobileToggle) {
+        headerActions.insertBefore(switcher, mobileToggle);
+      } else {
+        headerActions.appendChild(switcher);
+      }
+    }
+
+    applyTranslations();
+  });
+
+  // Expose globally
+  window.i18n = { t: t, setLang: setLang, getLang: function () { return currentLang; } };
+})();

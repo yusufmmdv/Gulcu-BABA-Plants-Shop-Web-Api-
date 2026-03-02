@@ -13,7 +13,8 @@ namespace PlantsShop.Application.Mapping
             CreateMap<CartItem, CartItemDto>()
                 .ForMember(dest => dest.ProductName, opt => opt.MapFrom(src => src.Product != null ? src.Product.Name : string.Empty))
                 .ForMember(dest => dest.ProductImageUrl, opt => opt.MapFrom(src => src.Product != null ? src.Product.ImageUrl : null))
-                .ForMember(dest => dest.Price, opt => opt.MapFrom(src => src.PriceAtAdd));
+                .ForMember(dest => dest.Price, opt => opt.MapFrom(src => src.PriceAtAdd))
+                .ForMember(dest => dest.ProductStock, opt => opt.MapFrom(src => src.Product != null ? src.Product.Stock : 0));
         }
     }
 }

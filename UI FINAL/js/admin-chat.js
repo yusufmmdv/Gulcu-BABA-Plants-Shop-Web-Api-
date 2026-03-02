@@ -31,6 +31,9 @@ function initAdminChat() {
   chatConnection.on('LoadUserHistory', function (data) {
     activeUserId = data.userId;
     renderChatMessages(data.messages, data.userId);
+    // Update header with correct user email from server
+    const header = document.getElementById('admin-chat-user-header');
+    if (header && data.userEmail) header.textContent = data.userEmail;
     // Refresh conversation list to update unread counts
     chatConnection.invoke('LoadConversationList').catch(console.error);
   });

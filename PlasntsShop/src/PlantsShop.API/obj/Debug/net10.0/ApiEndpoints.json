@@ -22,6 +22,22 @@
   },
   {
     "ContainingType": "PlantsShop.API.Controllers.AuthController",
+    "Method": "ForgotPassword",
+    "RelativePath": "api/auth/forgot-password",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "PlantsShop.Application.DTOs.Auth.ForgotPasswordDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "PlantsShop.API.Controllers.AuthController",
     "Method": "GoogleLogin",
     "RelativePath": "api/auth/google",
     "HttpMethod": "POST",
@@ -128,8 +144,139 @@
   },
   {
     "ContainingType": "PlantsShop.API.Controllers.AuthController",
+    "Method": "ResetPassword",
+    "RelativePath": "api/auth/reset-password",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "PlantsShop.Application.DTOs.Auth.ResetPasswordDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "PlantsShop.API.Controllers.AuthController",
     "Method": "GetAllUsers",
     "RelativePath": "api/auth/users",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "PlantsShop.API.Controllers.BannersController",
+    "Method": "GetAll",
+    "RelativePath": "api/banners",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "PlantsShop.API.Controllers.BannersController",
+    "Method": "Create",
+    "RelativePath": "api/banners",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "req",
+        "Type": "PlantsShop.API.Controllers.CreateBannerRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "PlantsShop.API.Controllers.BannersController",
+    "Method": "Update",
+    "RelativePath": "api/banners/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "req",
+        "Type": "PlantsShop.API.Controllers.CreateBannerRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "PlantsShop.API.Controllers.BannersController",
+    "Method": "Delete",
+    "RelativePath": "api/banners/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "PlantsShop.API.Controllers.BannersController",
+    "Method": "Activate",
+    "RelativePath": "api/banners/{id}/activate",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "PlantsShop.API.Controllers.BannersController",
+    "Method": "Deactivate",
+    "RelativePath": "api/banners/{id}/deactivate",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "PlantsShop.API.Controllers.BannersController",
+    "Method": "GetActive",
+    "RelativePath": "api/banners/active",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "PlantsShop.API.Controllers.BannersController",
+    "Method": "GetAllPublic",
+    "RelativePath": "api/banners/all",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -545,6 +692,22 @@
   },
   {
     "ContainingType": "PlantsShop.API.Controllers.OrdersController",
+    "Method": "DeleteOrder",
+    "RelativePath": "api/Orders/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "PlantsShop.API.Controllers.OrdersController",
     "Method": "UpdateOrderStatus",
     "RelativePath": "api/Orders/{id}/status",
     "HttpMethod": "PATCH",
@@ -568,6 +731,37 @@
     "ContainingType": "PlantsShop.API.Controllers.OrdersController",
     "Method": "GetAllOrders",
     "RelativePath": "api/Orders/all",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "page",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "pageSize",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "status",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "search",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "PlantsShop.API.Controllers.OrdersController",
+    "Method": "GetDashboardStats",
+    "RelativePath": "api/Orders/dashboard",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
