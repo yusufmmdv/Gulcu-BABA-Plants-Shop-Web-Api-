@@ -2,10 +2,13 @@ wwwroot\.gitignore
 wwwroot\admin-panel\.gitignore
 wwwroot\uploads\12fa718f-2aa6-4b65-a79c-fa4668e58abd.jpg
 wwwroot\uploads\24fa43da-de96-4a3b-9180-6bef234502dc.jpg
+wwwroot\uploads\377597d2-0f0c-4ebc-bab0-8428d5bdcbb2.jpg
 wwwroot\uploads\50dbde82-4da3-43b8-b984-dd55c3656f46.jpg
 wwwroot\uploads\56e2fe8c-e80b-43d6-873b-c98feb1a4c41.png
 wwwroot\uploads\954d5093-1779-4d72-8d47-1a0a44693fda.jpeg
+wwwroot\uploads\9f5b057b-d4b9-4c03-9ef8-def40f5ce596.jpg
 wwwroot\uploads\b8e4d7d5-3c8c-48ca-998d-9ce9ef97a870.png
+wwwroot\uploads\f1db0607-52a0-4456-8cba-7860636ae8db.jpg
 wwwroot\uploads\products\3abf8d35-1eda-4194-b0ce-9a7501e0d671.png
 wwwroot\uploads\products\735c0882-61f6-4c56-b1a0-f1af691181a9.png
 wwwroot\uploads\products\afbfd160-dff7-47bd-80ce-c98587c278aa.jpg

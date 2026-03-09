@@ -1,6 +1,8 @@
 // Products Page JavaScript
 let allProducts = [];
-let activeCategoryId = null;
+let filteredProducts = [];
+let currentPage = 1;
+const PAGE_SIZE = 8;
 
 function resolveImageUrl(url) {
   if (!url) return null;
@@ -59,32 +61,25 @@ function getSearchQuery() {
 }
 
 function applyFilters() {
-  // Category
   const categoryRadio = document.querySelector('input[name="category"]:checked');
   const categoryId = categoryRadio && categoryRadio.value ? parseInt(categoryRadio.value) : null;
 
-  // Light checkboxes
   const checkedLights = [...document.querySelectorAll('input[name="light"]:checked')]
     .map(cb => cb.dataset.value.toLowerCase());
 
-  // Price range
   const priceSlider = document.getElementById('price-range');
   const maxPrice = priceSlider ? parseFloat(priceSlider.value) : 150;
 
-  // Size checkboxes
   const checkedSizes = [...document.querySelectorAll('input[name="size"]:checked')]
     .map(cb => cb.dataset.value);
 
-  // Sort
   const sortSelect = document.querySelector('select[aria-label="Sort products"]');
   const sortVal = sortSelect ? sortSelect.value : '';
 
-  // Search query from URL
   const searchQuery = getSearchQuery();
 
   let result = [...allProducts];
 
-  // Filter: search
   if (searchQuery) {
     result = result.filter(p =>
       (p.name && p.name.toLowerCase().includes(searchQuery)) ||
@@ -94,12 +89,10 @@ function applyFilters() {
     );
   }
 
-  // Filter: category
   if (categoryId) {
     result = result.filter(p => p.categoryId === categoryId);
   }
 
-  // Filter: light
   if (checkedLights.length > 0) {
     result = result.filter(p => {
       if (!p.careLight) return false;
@@ -108,25 +101,24 @@ function applyFilters() {
     });
   }
 
-  // Filter: price
   result = result.filter(p => p.price <= maxPrice);
 
-  // Filter: size
   if (checkedSizes.length > 0) {
     result = result.filter(p =>
       p.size && checkedSizes.some(s => p.size.toLowerCase() === s.toLowerCase())
     );
   }
 
-  // Sort
   if (sortVal.includes('Low to High')) result.sort((a, b) => a.price - b.price);
   else if (sortVal.includes('High to Low')) result.sort((a, b) => b.price - a.price);
   else if (sortVal.includes('Newest')) result.sort((a, b) => (b.id || 0) - (a.id || 0));
 
-  displayProducts(result);
+  filteredProducts = result;
+  currentPage = 1;
+
+  displayPage();
   updateResultsCount(result.length, allProducts.length);
 
-  // Show search banner if query present
   const searchQuery2 = getSearchQuery();
   if (searchQuery2) {
     const banner = document.querySelector('[data-banner-subtitle]');
@@ -135,6 +127,15 @@ function applyFilters() {
 }
 
 // ==================== DISPLAY ====================
+
+function displayPage() {
+  const totalPages = Math.ceil(filteredProducts.length / PAGE_SIZE);
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const pageProducts = filteredProducts.slice(start, start + PAGE_SIZE);
+
+  displayProducts(pageProducts);
+  renderPagination(totalPages);
+}
 
 function displayProducts(products) {
   const productsGrid = document.querySelector('[data-products-grid]') ||
@@ -175,6 +176,61 @@ function displayProducts(products) {
   }).join('');
 }
 
+function renderPagination(totalPages) {
+  const nav = document.querySelector('.pagination');
+  if (!nav) return;
+
+  if (totalPages <= 1) {
+    nav.style.display = 'none';
+    return;
+  }
+
+  nav.style.display = 'flex';
+
+  let html = `<a href="#" aria-label="Previous page" id="pg-prev" ${currentPage === 1 ? 'style="pointer-events:none;opacity:0.4"' : ''}>&laquo;</a>`;
+
+  for (let i = 1; i <= totalPages; i++) {
+    if (i === currentPage) {
+      html += `<span class="active" aria-current="page">${i}</span>`;
+    } else {
+      html += `<a href="#" data-page="${i}">${i}</a>`;
+    }
+  }
+
+  html += `<a href="#" aria-label="Next page" id="pg-next" ${currentPage === totalPages ? 'style="pointer-events:none;opacity:0.4"' : ''}>&raquo;</a>`;
+
+  nav.innerHTML = html;
+
+  nav.querySelectorAll('a[data-page]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      currentPage = parseInt(a.dataset.page);
+      displayPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  const prev = nav.querySelector('#pg-prev');
+  if (prev && currentPage > 1) {
+    prev.addEventListener('click', e => {
+      e.preventDefault();
+      currentPage--;
+      displayPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  const next = nav.querySelector('#pg-next');
+  if (next && currentPage < totalPages) {
+    next.addEventListener('click', e => {
+      e.preventDefault();
+      currentPage++;
+      displayPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+}
+
 function setLoadingState(isLoading) {
   const productsGrid = document.querySelector('[data-products-grid]') ||
                        document.querySelector('.products-grid') ||
@@ -201,23 +257,19 @@ function updateResultsCount(visibleCount, totalCount) {
 // ==================== EVENT LISTENERS ====================
 
 function setupEventListeners() {
-  // Category radios
   const categoryContainer = document.getElementById('category-filters');
   if (categoryContainer) {
     categoryContainer.addEventListener('change', applyFilters);
   }
 
-  // Light checkboxes
   document.querySelectorAll('input[name="light"]').forEach(cb => {
     cb.addEventListener('change', applyFilters);
   });
 
-  // Size checkboxes
   document.querySelectorAll('input[name="size"]').forEach(cb => {
     cb.addEventListener('change', applyFilters);
   });
 
-  // Price range slider
   const priceSlider = document.getElementById('price-range');
   const priceLabel = document.getElementById('price-max-label');
   if (priceSlider) {
@@ -227,7 +279,6 @@ function setupEventListeners() {
     });
   }
 
-  // Sort
   const sortSelect = document.querySelector('select[aria-label="Sort products"]');
   if (sortSelect) {
     sortSelect.addEventListener('change', applyFilters);

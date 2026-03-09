@@ -6,7 +6,6 @@ const ADMIN_API_BASE = 'http://localhost:5000/api';
 async function apiCall(endpoint, method = 'GET', body = null) {
   const token = localStorage.getItem('authToken');
 
-  // Check token expiry before sending request
   const userData = JSON.parse(localStorage.getItem('userData') || 'null');
   if (!token || (userData && userData.expireAt && new Date(userData.expireAt) < new Date())) {
     localStorage.removeItem('authToken');
@@ -30,11 +29,24 @@ async function apiCall(endpoint, method = 'GET', body = null) {
     throw new Error('Unauthorized');
   }
 
-  if (response.status === 204) return null;
+  if (response.status === 204 || response.status === 205) return null;
 
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.message || data.error || `Error ${response.status}`);
-  return data;
+  const contentType = response.headers.get('content-type') || '';
+  const hasJson = contentType.includes('application/json');
+
+  if (!response.ok) {
+    let errMsg = `Error ${response.status}`;
+    if (hasJson) {
+      try {
+        const errData = await response.json();
+        errMsg = errData.message || errData.error || errData.title || errMsg;
+      } catch (_) {}
+    }
+    throw new Error(errMsg);
+  }
+
+  if (!hasJson) return null;
+  return response.json();
 }
 
 // ==================== Auth helpers ====================

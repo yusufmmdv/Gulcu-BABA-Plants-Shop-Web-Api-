@@ -237,42 +237,43 @@
 
       // Load featured products from API
       const container = document.getElementById('featuredProducts');
-      if (!container) return;
-      try {
-        const products = await API.getProducts();
-        const list = Array.isArray(products) ? products : (products.data || []);
-        const featured = list.filter(p => p.isActive !== false).slice(0, 4);
-        if (featured.length === 0) {
-          container.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px;color:#6b7280;">No products available.</p>';
-          return;
+      if (container) {
+        try {
+          const products = await API.getProducts();
+          const list = Array.isArray(products) ? products : (products.data || []);
+          const featured = list.filter(p => p.isActive !== false).slice(0, 4);
+          if (featured.length === 0) {
+            container.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px;color:#6b7280;">No products available.</p>';
+          } else {
+            container.innerHTML = featured.map(p => {
+              const img = (p.imageUrl && p.imageUrl.startsWith('http')) ? p.imageUrl : (p.imageUrl ? 'http://localhost:5000' + p.imageUrl : 'assets/images/plant-1.jpg');
+              const cat = p.categoryName || p.category || 'Plant';
+              const price = p.price != null ? parseFloat(p.price).toFixed(2) : '0.00';
+              return `
+                <div class="product-card">
+                  <a href="product.html?id=${p.id}">
+                    <div class="product-card-image">
+                      <img src="${img}" alt="${p.name}" loading="lazy" onerror="this.src='assets/images/plant-1.jpg'">
+                      <button class="product-card-wishlist" aria-label="Add to wishlist" type="button" onclick="event.preventDefault(); API.addToWishlist(${p.id}).catch(()=>{})">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                      </button>
+                    </div>
+                    <div class="product-card-body">
+                      <h3>${p.name}</h3>
+                      <div class="product-card-category">${cat}</div>
+                      <div class="product-card-footer">
+                        <span class="product-card-price">$${price}</span>
+                        <button class="btn btn-primary btn-sm" onclick="event.preventDefault(); API.addToCart(${p.id}, 1).then(()=>API.showNotification('Added to cart!','success')).catch(e=>API.showNotification(e.message,'error'))">Add to Cart</button>
+                      </div>
+                    </div>
+                  </a>
+                </div>
+              `;
+            }).join('');
+          }
+        } catch (err) {
+          container.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px;color:#999;">Failed to load products.</p>';
         }
-        container.innerHTML = featured.map(p => {
-          const img = (p.imageUrl && p.imageUrl.startsWith('http')) ? p.imageUrl : (p.imageUrl ? 'http://localhost:5000' + p.imageUrl : 'assets/images/plant-1.jpg');
-          const cat = p.categoryName || p.category || 'Plant';
-          const price = p.price != null ? parseFloat(p.price).toFixed(2) : '0.00';
-          return `
-            <div class="product-card">
-              <a href="product.html?id=${p.id}">
-                <div class="product-card-image">
-                  <img src="${img}" alt="${p.name}" loading="lazy" onerror="this.src='assets/images/plant-1.jpg'">
-                  <button class="product-card-wishlist" aria-label="Add to wishlist" type="button" onclick="event.preventDefault(); API.addToWishlist(${p.id}).catch(()=>{})">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                  </button>
-                </div>
-                <div class="product-card-body">
-                  <h3>${p.name}</h3>
-                  <div class="product-card-category">${cat}</div>
-                  <div class="product-card-footer">
-                    <span class="product-card-price">$${price}</span>
-                    <button class="btn btn-primary btn-sm" onclick="event.preventDefault(); API.addToCart(${p.id}, 1).then(()=>API.showNotification('Added to cart!','success')).catch(e=>API.showNotification(e.message,'error'))">Add to Cart</button>
-                  </div>
-                </div>
-              </a>
-            </div>
-          `;
-        }).join('');
-      } catch (err) {
-        container.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px;color:#999;">Failed to load products.</p>';
       }
 
       // Load categories from API

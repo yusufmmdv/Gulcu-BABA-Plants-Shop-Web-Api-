@@ -599,56 +599,6 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "PlantsShop.API.Controllers.DebugController",
-    "Method": "GetAllUsers",
-    "RelativePath": "api/Debug/all-users",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "PlantsShop.API.Controllers.DebugController",
-    "Method": "CheckAdmin",
-    "RelativePath": "api/Debug/check-admin",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "PlantsShop.API.Controllers.DebugController",
-    "Method": "CheckRoles",
-    "RelativePath": "api/Debug/check-roles",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "PlantsShop.API.Controllers.DebugController",
-    "Method": "FixAdminRole",
-    "RelativePath": "api/Debug/fix-admin-role",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "PlantsShop.API.Controllers.DebugController",
-    "Method": "ResetAdmin",
-    "RelativePath": "api/Debug/reset-admin",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": []
-  },
-  {
     "ContainingType": "PlantsShop.API.Controllers.OrdersController",
     "Method": "CreateOrder",
     "RelativePath": "api/Orders",

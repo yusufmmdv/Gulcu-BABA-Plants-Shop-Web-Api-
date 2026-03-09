@@ -481,6 +481,10 @@
     {
       "AbsoluteMoniker": "D:0:0:{3033BFF4-1E66-234C-3E05-9A9845A8AE69}|src\\PlantsShop.Application\\PlantsShop.Application.csproj|c:\\users\\gudtr\\desktop\\final project\\plasntsshop\\src\\plantsshop.application\\mapping\\orderprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{3033BFF4-1E66-234C-3E05-9A9845A8AE69}|src\\PlantsShop.Application\\PlantsShop.Application.csproj|solutionrelative:src\\plantsshop.application\\mapping\\orderprofile.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\gudtr\\Desktop\\FINAL PROJECT\\PlasntsShop\\.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:.gitignore||{3B902123-F8A7-4915-9F01-361F908088D0}"
     }
   ],
   "DocumentGroupContainers": [
@@ -490,33 +494,19 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 135,
-              "Title": "OrderDto.cs",
-              "DocumentMoniker": "C:\\Users\\gudtr\\Desktop\\FINAL PROJECT\\PlasntsShop\\src\\PlantsShop.Application\\DTOs\\Orders\\OrderDto.cs",
-              "RelativeDocumentMoniker": "src\\PlantsShop.Application\\DTOs\\Orders\\OrderDto.cs",
-              "ToolTip": "C:\\Users\\gudtr\\Desktop\\FINAL PROJECT\\PlasntsShop\\src\\PlantsShop.Application\\DTOs\\Orders\\OrderDto.cs",
-              "RelativeToolTip": "src\\PlantsShop.Application\\DTOs\\Orders\\OrderDto.cs",
-              "ViewState": "AgIAABAAAAAAAAAAAMBUwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-02T18:58:04.844Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 134,
-              "Title": "404.html",
-              "DocumentMoniker": "C:\\Users\\gudtr\\Desktop\\FINAL PROJECT\\UI FINAL\\404.html",
-              "RelativeDocumentMoniker": "..\\UI FINAL\\404.html",
-              "ToolTip": "C:\\Users\\gudtr\\Desktop\\FINAL PROJECT\\UI FINAL\\404.html",
-              "RelativeToolTip": "..\\UI FINAL\\404.html",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAK4AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T18:44:59.018Z",
-              "EditorCaption": ""
+              "DocumentIndex": 139,
+              "Title": ".gitignore",
+              "DocumentMoniker": "C:\\Users\\gudtr\\Desktop\\FINAL PROJECT\\PlasntsShop\\.gitignore",
+              "RelativeDocumentMoniker": ".gitignore",
+              "ToolTip": "C:\\Users\\gudtr\\Desktop\\FINAL PROJECT\\PlasntsShop\\.gitignore",
+              "RelativeToolTip": ".gitignore",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001001|",
+              "WhenOpened": "2026-03-02T20:30:11.456Z"
             },
             {
               "$type": "Document",
@@ -528,8 +518,7 @@
               "RelativeToolTip": "src\\PlantsShop.Application\\DTOs\\Orders\\DashboardStatsDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-02T18:31:34.387Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T18:31:34.387Z"
             },
             {
               "$type": "Document",
@@ -541,8 +530,7 @@
               "RelativeToolTip": "..\\UI FINAL\\js\\i18n.js",
               "ViewState": "AgIAAOUBAAAAAAAAAEBVwOoBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-03-02T17:40:08.421Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:40:08.421Z"
             },
             {
               "$type": "Document",
@@ -554,8 +542,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\-433982620\\edit-product.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:01:34.01Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:01:34.01Z"
             },
             {
               "$type": "Document",
@@ -567,8 +554,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\-433982620\\dashboard.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:01:16.997Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:01:16.997Z"
             },
             {
               "$type": "Document",
@@ -585,6 +571,30 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 134,
+              "Title": "404.html",
+              "DocumentMoniker": "C:\\Users\\gudtr\\Desktop\\FINAL PROJECT\\UI FINAL\\404.html",
+              "RelativeDocumentMoniker": "..\\UI FINAL\\404.html",
+              "ToolTip": "C:\\Users\\gudtr\\Desktop\\FINAL PROJECT\\UI FINAL\\404.html",
+              "RelativeToolTip": "..\\UI FINAL\\404.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAK4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-03-02T18:44:59.018Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 135,
+              "Title": "OrderDto.cs",
+              "DocumentMoniker": "C:\\Users\\gudtr\\Desktop\\FINAL PROJECT\\PlasntsShop\\src\\PlantsShop.Application\\DTOs\\Orders\\OrderDto.cs",
+              "RelativeDocumentMoniker": "src\\PlantsShop.Application\\DTOs\\Orders\\OrderDto.cs",
+              "ToolTip": "C:\\Users\\gudtr\\Desktop\\FINAL PROJECT\\PlasntsShop\\src\\PlantsShop.Application\\DTOs\\Orders\\OrderDto.cs",
+              "RelativeToolTip": "src\\PlantsShop.Application\\DTOs\\Orders\\OrderDto.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAMBUwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-02T18:58:04.844Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 138,
               "Title": "OrderProfile.cs",
               "DocumentMoniker": "C:\\Users\\gudtr\\Desktop\\FINAL PROJECT\\PlasntsShop\\src\\PlantsShop.Application\\Mapping\\OrderProfile.cs",
@@ -593,8 +603,7 @@
               "RelativeToolTip": "src\\PlantsShop.Application\\Mapping\\OrderProfile.cs",
               "ViewState": "AgIAABIAAAAAAAAAAABRwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-02T19:22:13.621Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T19:22:13.621Z"
             },
             {
               "$type": "Document",
@@ -606,8 +615,7 @@
               "RelativeToolTip": "src\\PlantsShop.Application\\Mapping\\CartProfile.cs",
               "ViewState": "AgIAABEAAAAAAAAAAABRwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-02T19:18:18.917Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T19:18:18.917Z"
             },
             {
               "$type": "Document",
@@ -619,8 +627,7 @@
               "RelativeToolTip": "src\\PlantsShop.Application\\DTOs\\Cart\\CartItemDto.cs",
               "ViewState": "AgIAAAoAAAAAAAAAAMBcwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-02T19:18:09.505Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T19:18:09.505Z"
             },
             {
               "$type": "Document",
@@ -632,8 +639,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\1764837244\\users.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:02:40.702Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:02:40.702Z"
             },
             {
               "$type": "Document",
@@ -645,8 +651,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\-433982620\\users.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:02:38.088Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:02:38.088Z"
             },
             {
               "$type": "Document",
@@ -658,8 +663,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\1764837244\\settings.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:02:31.845Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:02:31.845Z"
             },
             {
               "$type": "Document",
@@ -671,8 +675,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\-433982620\\settings.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:02:28.557Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:02:28.557Z"
             },
             {
               "$type": "Document",
@@ -684,8 +687,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\1764837244\\profile.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:02:24.154Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:02:24.154Z"
             },
             {
               "$type": "Document",
@@ -697,8 +699,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\1764837244\\products.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:02:20.894Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:02:20.894Z"
             },
             {
               "$type": "Document",
@@ -710,8 +711,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\-433982620\\products.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:02:16.528Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:02:16.528Z"
             },
             {
               "$type": "Document",
@@ -723,8 +723,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\1764837244\\orders.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:02:06.224Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:02:06.224Z"
             },
             {
               "$type": "Document",
@@ -736,8 +735,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\-433982620\\orders.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:02:02.181Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:02:02.181Z"
             },
             {
               "$type": "Document",
@@ -749,8 +747,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\1764837244\\login.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:01:56.384Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:01:56.384Z"
             },
             {
               "$type": "Document",
@@ -762,8 +759,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\-433982620\\login.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:01:52.609Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:01:52.609Z"
             },
             {
               "$type": "Document",
@@ -775,8 +771,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\1764837244\\index.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:01:48.801Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:01:48.801Z"
             },
             {
               "$type": "Document",
@@ -788,8 +783,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\-433982620\\index.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:01:44.659Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:01:44.659Z"
             },
             {
               "$type": "Document",
@@ -801,8 +795,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\1764837244\\fix-admin-role.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:01:40.387Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:01:40.387Z"
             },
             {
               "$type": "Document",
@@ -814,8 +807,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\1764837244\\edit-product.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:01:37.721Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:01:37.721Z"
             },
             {
               "$type": "Document",
@@ -827,8 +819,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\1764837244\\diagnose-redirect.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:01:31.348Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:01:31.348Z"
             },
             {
               "$type": "Document",
@@ -840,8 +831,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\1764837244\\debug-admin-login.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:01:28.081Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:01:28.081Z"
             },
             {
               "$type": "Document",
@@ -853,8 +843,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\-433982620\\add-product.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:00:49.221Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:00:49.221Z"
             },
             {
               "$type": "Document",
@@ -866,8 +855,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\1764837244\\dashboard.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:01:24.519Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:01:24.519Z"
             },
             {
               "$type": "Document",
@@ -879,8 +867,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\CopilotBaseline\\Deleted\\1453859493\\dashboard.html",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T17:01:20.924Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T17:01:20.924Z"
             },
             {
               "$type": "Document",
@@ -892,8 +879,7 @@
               "RelativeToolTip": "src\\PlantsShop.Domain\\Entities\\Banner.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-02T13:07:15.394Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T13:07:15.394Z"
             },
             {
               "$type": "Document",
@@ -905,8 +891,7 @@
               "RelativeToolTip": "..\\UI FINAL\\reset-password.html",
               "ViewState": "AgIAAH8AAAAAAAAAAGBnwIkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T11:57:46.74Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T11:57:46.74Z"
             },
             {
               "$type": "Document",
@@ -918,8 +903,7 @@
               "RelativeToolTip": "..\\UI FINAL\\forgot-password.html",
               "ViewState": "AgIAAF8AAAAAAAAAAABhwGYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T11:57:30.174Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T11:57:30.174Z"
             },
             {
               "$type": "Document",
@@ -931,8 +915,7 @@
               "RelativeToolTip": "src\\PlantsShop.Application\\DTOs\\Auth\\ResetPasswordDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-02T11:56:51.853Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T11:56:51.853Z"
             },
             {
               "$type": "Document",
@@ -944,8 +927,7 @@
               "RelativeToolTip": "src\\PlantsShop.Application\\DTOs\\Auth\\ForgotPasswordDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-02T11:56:48.138Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T11:56:48.138Z"
             },
             {
               "$type": "Document",
@@ -957,8 +939,7 @@
               "RelativeToolTip": "src\\PlantsShop.API\\Program.cs",
               "ViewState": "AgIAABsBAAAAAAAAAADgvwkAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-26T21:40:04.862Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-26T21:40:04.862Z"
             },
             {
               "$type": "Document",
@@ -970,8 +951,7 @@
               "RelativeToolTip": "..\\UI FINAL\\js\\admin-banners.js",
               "ViewState": "AgIAALUAAAAAAAAAAIBJwLcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-03-02T13:11:00.02Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T13:11:00.02Z"
             },
             {
               "$type": "Document",
@@ -983,8 +963,7 @@
               "RelativeToolTip": "..\\UI FINAL\\admin\\manage-banners.html",
               "ViewState": "AgIAAKkAAAAAAAAAAIBpwLQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-02T13:10:21.591Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T13:10:21.591Z"
             },
             {
               "$type": "Document",
@@ -996,8 +975,7 @@
               "RelativeToolTip": "src\\PlantsShop.API\\Controllers\\BannersController.cs",
               "ViewState": "AgIAAGgAAAAAAAAAAMBUwGsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-02T13:08:04.447Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T13:08:04.447Z"
             },
             {
               "$type": "Document",
@@ -1009,8 +987,7 @@
               "RelativeToolTip": "src\\PlantsShop.Application\\Services\\BannerService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAFIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-02T13:07:55.046Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T13:07:55.046Z"
             },
             {
               "$type": "Document",
@@ -1022,8 +999,7 @@
               "RelativeToolTip": "src\\PlantsShop.Infrastructure\\Repositories\\BannerRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-02T13:07:36.777Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T13:07:36.777Z"
             },
             {
               "$type": "Document",
@@ -1035,8 +1011,7 @@
               "RelativeToolTip": "src\\PlantsShop.Domain\\Interfaces\\IBannerRepository.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-02T13:07:27.563Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-02T13:07:27.563Z"
             },
             {
               "$type": "Document",
@@ -1048,8 +1023,7 @@
               "RelativeToolTip": "..\\UI FINAL\\login.html",
               "ViewState": "AgIAAHIAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-01T12:58:04.473Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-01T12:58:04.473Z"
             },
             {
               "$type": "Document",
@@ -1073,8 +1047,7 @@
               "RelativeToolTip": "src\\PlantsShop.Infrastructure\\Data\\AppDbContext.cs",
               "ViewState": "AgIAAEYAAAAAAAAAAIBYwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-01T14:33:24.187Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-01T14:33:24.187Z"
             },
             {
               "$type": "Document",
@@ -1134,8 +1107,7 @@
               "RelativeToolTip": "..\\UI FINAL\\admin\\chat.html",
               "ViewState": "AgIAACkBAAAAAAAAAABhwDABAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-03-01T16:34:46.709Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-01T16:34:46.709Z"
             },
             {
               "$type": "Document",
@@ -1147,8 +1119,7 @@
               "RelativeToolTip": "..\\UI FINAL\\js\\admin-chat.js",
               "ViewState": "AgIAAL4AAAAAAAAAAIBJwMAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-03-01T16:33:45.947Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-01T16:33:45.947Z"
             },
             {
               "$type": "Document",
@@ -1172,8 +1143,7 @@
               "RelativeToolTip": "src\\PlantsShop.API\\Hubs\\ChatHub.cs",
               "ViewState": "AgIAAJ8AAAAAAAAAAABRwKIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-01T16:31:03.88Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-01T16:31:03.88Z"
             },
             {
               "$type": "Document",
@@ -1221,8 +1191,7 @@
               "RelativeToolTip": "src\\PlantsShop.Application\\Services\\OrderService.cs",
               "ViewState": "AgIAAM4AAAAAAAAAAABRwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-01T16:25:04.463Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-01T16:25:04.463Z"
             },
             {
               "$type": "Document",
@@ -1342,8 +1311,7 @@
               "RelativeToolTip": "..\\UI FINAL\\js\\checkout.js",
               "ViewState": "AgIAAIwAAAAAAAAAAIBJwI4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-03-01T13:40:51.536Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-01T13:40:51.536Z"
             },
             {
               "$type": "Document",
@@ -1367,8 +1335,7 @@
               "RelativeToolTip": "src\\PlantsShop.API\\appsettings.json",
               "ViewState": "AgIAADcAAAAAAAAAAABRwDoAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-02-28T13:41:53.606Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-28T13:41:53.606Z"
             },
             {
               "$type": "Document",
@@ -1392,8 +1359,7 @@
               "RelativeToolTip": "..\\UI FINAL\\js\\login.js",
               "ViewState": "AgIAAOEAAAAAAAAAAIBJwAkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-02-28T13:43:24.285Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-28T13:43:24.285Z"
             },
             {
               "$type": "Document",
@@ -1417,8 +1383,7 @@
               "RelativeToolTip": "src\\PlantsShop.Infrastructure\\Services\\EmailService.cs",
               "ViewState": "AgIAAHABAAAAAAAAAEBVwHQBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-28T13:40:46.415Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-28T13:40:46.415Z"
             },
             {
               "$type": "Document",
@@ -1442,8 +1407,7 @@
               "RelativeToolTip": "..\\UI FINAL\\css\\styles.css",
               "ViewState": "AgIAAI0JAAAAAAAAAABRwJAJAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2026-02-28T17:24:19.724Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-28T17:24:19.724Z"
             },
             {
               "$type": "Document",
@@ -1453,7 +1417,7 @@
               "RelativeDocumentMoniker": "..\\UI FINAL\\js\\api.js",
               "ToolTip": "C:\\Users\\gudtr\\Desktop\\FINAL PROJECT\\UI FINAL\\js\\api.js",
               "RelativeToolTip": "..\\UI FINAL\\js\\api.js",
-              "ViewState": "AgIAAO0BAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAOwBAAAAAAAAAABRwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-02-26T22:08:18.969Z",
               "EditorCaption": ""
@@ -1468,8 +1432,7 @@
               "RelativeToolTip": "src\\PlantsShop.Application\\Interfaces\\IEmailService.cs",
               "ViewState": "AgIAAAcAAAAAAAAAAMBUwAoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-28T13:40:32.158Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-28T13:40:32.158Z"
             },
             {
               "$type": "Document",
@@ -1481,8 +1444,7 @@
               "RelativeToolTip": "..\\UI FINAL\\admin\\manage-users.html",
               "ViewState": "AgIAAGcAAAAAAAAAAABxwHcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-02-27T18:40:08.768Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T18:40:08.768Z"
             },
             {
               "$type": "Document",
@@ -1518,8 +1480,7 @@
               "RelativeToolTip": "..\\UI FINAL\\css\\admin.css",
               "ViewState": "AgIAAGAHAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2026-02-27T20:01:34.505Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T20:01:34.505Z"
             },
             {
               "$type": "Document",
@@ -1531,8 +1492,7 @@
               "RelativeToolTip": "..\\UI FINAL\\checkout.html",
               "ViewState": "AgIAAKAAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-02-27T21:04:06.612Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T21:04:06.612Z"
             },
             {
               "$type": "Document",
@@ -1592,8 +1552,7 @@
               "RelativeToolTip": "..\\UI FINAL\\js\\site-settings.js",
               "ViewState": "AgIAAHAAAAAAAAAAAIBJwHIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-02-27T19:45:11.094Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T19:45:11.094Z"
             },
             {
               "$type": "Document",
@@ -1605,8 +1564,7 @@
               "RelativeToolTip": "..\\UI FINAL\\js\\admin-settings.js",
               "ViewState": "AgIAAPYAAAAAAAAAAABRwPkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-02-27T19:45:03.763Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T19:45:03.763Z"
             },
             {
               "$type": "Document",
@@ -1618,8 +1576,7 @@
               "RelativeToolTip": "..\\UI FINAL\\admin\\settings.html",
               "ViewState": "AgIAABYBAAAAAAAAAABxwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-02-27T19:44:16.886Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T19:44:16.886Z"
             },
             {
               "$type": "Document",
@@ -1643,8 +1600,7 @@
               "RelativeToolTip": "..\\UI FINAL\\admin\\manage-products.html",
               "ViewState": "AgIAAFUAAAAAAAAAAOBvwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-02-27T11:43:40.366Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T11:43:40.366Z"
             },
             {
               "$type": "Document",
@@ -1656,8 +1612,7 @@
               "RelativeToolTip": "..\\UI FINAL\\js\\admin-blog.js",
               "ViewState": "AgIAANIBAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-02-27T11:48:31.18Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T11:48:31.18Z"
             },
             {
               "$type": "Document",
@@ -1693,8 +1648,7 @@
               "RelativeToolTip": "src\\PlantsShop.API\\Controllers\\OrdersController.cs",
               "ViewState": "AgIAAHAAAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T10:17:58.251Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T10:17:58.251Z"
             },
             {
               "$type": "Document",
@@ -1778,8 +1732,7 @@
               "RelativeToolTip": "src\\PlantsShop.Application\\Services\\CategoryService.cs",
               "ViewState": "AgIAAF8AAAAAAAAAAIBZwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T12:23:11.31Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T12:23:11.31Z"
             },
             {
               "$type": "Document",
@@ -1815,8 +1768,7 @@
               "RelativeToolTip": "..\\UI FINAL\\admin\\manage-blog.html",
               "ViewState": "AgIAAF4AAAAAAAAAAOBvwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-02-27T11:50:41.283Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T11:50:41.283Z"
             },
             {
               "$type": "Document",
@@ -1828,8 +1780,7 @@
               "RelativeToolTip": "..\\UI FINAL\\admin\\manage-orders.html",
               "ViewState": "AgIAAGAAAAAAAAAAACBjwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-02-27T11:50:21.762Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T11:50:21.762Z"
             },
             {
               "$type": "Document",
@@ -1841,8 +1792,7 @@
               "RelativeToolTip": "..\\UI FINAL\\admin\\manage-categories.html",
               "ViewState": "AgIAAGoAAAAAAAAAACBjwHIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-02-27T11:49:51.204Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T11:49:51.204Z"
             },
             {
               "$type": "Document",
@@ -1852,7 +1802,7 @@
               "RelativeDocumentMoniker": "..\\UI FINAL\\js\\admin-categories.js",
               "ToolTip": "C:\\Users\\gudtr\\Desktop\\FINAL PROJECT\\UI FINAL\\js\\admin-categories.js",
               "RelativeToolTip": "..\\UI FINAL\\js\\admin-categories.js",
-              "ViewState": "AgIAANEAAAAAAAAAAIBJwNMAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAANAAAAAAAAAAAABRwNMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-02-27T11:49:15.248Z",
               "EditorCaption": ""
@@ -1879,8 +1829,7 @@
               "RelativeToolTip": "..\\UI FINAL\\js\\admin-orders.js",
               "ViewState": "AgIAAAIBAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-02-27T11:47:36.471Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T11:47:36.471Z"
             },
             {
               "$type": "Document",
@@ -1892,8 +1841,7 @@
               "RelativeToolTip": "..\\UI FINAL\\js\\admin-products.js",
               "ViewState": "AgIAAJwBAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-02-27T11:45:55.548Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T11:45:55.548Z"
             },
             {
               "$type": "Document",
@@ -1905,8 +1853,7 @@
               "RelativeToolTip": "src\\PlantsShop.Application\\Services\\AuthService.cs",
               "ViewState": "AgIAAO4AAAAAAAAAAABRwPEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T10:17:19.178Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T10:17:19.178Z"
             },
             {
               "$type": "Document",
@@ -1930,8 +1877,7 @@
               "RelativeToolTip": "src\\PlantsShop.API\\Controllers\\AuthController.cs",
               "ViewState": "AgIAAMwAAAAAAAAAAEBVwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T10:13:57.654Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T10:13:57.654Z"
             },
             {
               "$type": "Document",
@@ -1943,8 +1889,7 @@
               "RelativeToolTip": "..\\UI FINAL\\admin\\dashboard.html",
               "ViewState": "AgIAAAoBAAAAAAAAAMBtwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-02-27T10:27:59Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T10:27:59Z"
             },
             {
               "$type": "Document",
@@ -1968,8 +1913,7 @@
               "RelativeToolTip": "src\\PlantsShop.Application\\Interfaces\\IAuthService.cs",
               "ViewState": "AgIAAA0AAAAAAAAAAMBUwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T10:18:35.174Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T10:18:35.174Z"
             },
             {
               "$type": "Document",
@@ -2017,8 +1961,7 @@
               "RelativeToolTip": "src\\PlantsShop.Application\\Services\\ProductService.cs",
               "ViewState": "AgIAAKEAAAAAAAAAAEBVwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T09:26:09.074Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T09:26:09.074Z"
             },
             {
               "$type": "Document",
@@ -2042,8 +1985,7 @@
               "RelativeToolTip": "..\\UI FINAL\\js\\admin-api.js",
               "ViewState": "AgIAAAYCAAAAAAAAAABRwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-02-27T09:26:32.904Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T09:26:32.904Z"
             },
             {
               "$type": "Document",
@@ -2055,8 +1997,7 @@
               "RelativeToolTip": "..\\UI FINAL\\admin\\add-product.html",
               "ViewState": "AgIAAPgAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-02-27T09:21:54.107Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T09:21:54.107Z"
             },
             {
               "$type": "Document",
@@ -2078,7 +2019,7 @@
               "RelativeDocumentMoniker": "..\\UI FINAL\\js\\admin.js",
               "ToolTip": "C:\\Users\\gudtr\\Desktop\\FINAL PROJECT\\UI FINAL\\js\\admin.js",
               "RelativeToolTip": "..\\UI FINAL\\js\\admin.js",
-              "ViewState": "AgIAALsBAAAAAAAAAIBJwAAAAAADAAAAAAAAAA==",
+              "ViewState": "AgIAAMcBAAAAAAAAAIBJwAAAAAADAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-02-26T22:08:19.026Z",
               "EditorCaption": ""
@@ -2091,7 +2032,7 @@
               "RelativeDocumentMoniker": "..\\UI FINAL\\index.html",
               "ToolTip": "C:\\Users\\gudtr\\Desktop\\FINAL PROJECT\\UI FINAL\\index.html",
               "RelativeToolTip": "..\\UI FINAL\\index.html",
-              "ViewState": "AgIAAD0BAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAADcBAAAAAAAAACBjwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
               "WhenOpened": "2026-02-26T22:08:19.076Z",
               "EditorCaption": ""
@@ -2104,7 +2045,7 @@
               "RelativeDocumentMoniker": "..\\UI FINAL\\products.html",
               "ToolTip": "C:\\Users\\gudtr\\Desktop\\FINAL PROJECT\\UI FINAL\\products.html",
               "RelativeToolTip": "..\\UI FINAL\\products.html",
-              "ViewState": "AgIAAMMAAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAALUAAAAAAAAAACBjwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
               "WhenOpened": "2026-02-26T22:08:19.217Z",
               "EditorCaption": ""
@@ -2119,8 +2060,7 @@
               "RelativeToolTip": "..\\UI FINAL\\profile.html",
               "ViewState": "AgIAAMcAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-02-26T22:08:19.258Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-26T22:08:19.258Z"
             },
             {
               "$type": "Document",
@@ -2132,8 +2072,7 @@
               "RelativeToolTip": "..\\UI FINAL\\wishlist.html",
               "ViewState": "AgIAAIMAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-02-26T22:08:19.304Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-26T22:08:19.304Z"
             },
             {
               "$type": "Document",
@@ -2145,8 +2084,7 @@
               "RelativeToolTip": "..\\UI FINAL\\contact.html",
               "ViewState": "AgIAABMBAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-02-26T22:08:19.343Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-26T22:08:19.343Z"
             },
             {
               "$type": "Document",
@@ -2158,8 +2096,7 @@
               "RelativeToolTip": "..\\UI FINAL\\register.html",
               "ViewState": "AgIAAIwAAAAAAAAAAABRwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-02-26T22:08:19.383Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-26T22:08:19.383Z"
             },
             {
               "$type": "Document",
@@ -2171,8 +2108,7 @@
               "RelativeToolTip": "..\\UI FINAL\\blog-post.html",
               "ViewState": "AgIAAKgAAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-02-27T00:26:34.389Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T00:26:34.389Z"
             },
             {
               "$type": "Document",
@@ -2184,8 +2120,7 @@
               "RelativeToolTip": "..\\UI FINAL\\blog.html",
               "ViewState": "AgIAAIMBAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-02-27T00:26:16.955Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T00:26:16.955Z"
             },
             {
               "$type": "Document",
@@ -2197,8 +2132,7 @@
               "RelativeToolTip": "..\\UI FINAL\\cart.html",
               "ViewState": "AgIAAJsAAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-02-27T00:25:38.007Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T00:25:38.007Z"
             },
             {
               "$type": "Document",
@@ -2210,8 +2144,7 @@
               "RelativeToolTip": "..\\UI FINAL\\js\\profile.js",
               "ViewState": "AgIAAPQAAAAAAAAAAABBwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-02-27T00:24:11.539Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T00:24:11.539Z"
             },
             {
               "$type": "Document",
@@ -2221,9 +2154,10 @@
               "RelativeDocumentMoniker": "..\\UI FINAL\\js\\products.js",
               "ToolTip": "C:\\Users\\gudtr\\Desktop\\FINAL PROJECT\\UI FINAL\\js\\products.js",
               "RelativeToolTip": "..\\UI FINAL\\js\\products.js",
-              "ViewState": "AgIAABMBAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAEYBAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-02-27T00:16:17.604Z"
+              "WhenOpened": "2026-02-27T00:16:17.604Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -2247,8 +2181,7 @@
               "RelativeToolTip": "..\\UI FINAL\\product.html",
               "ViewState": "AgIAAN4AAAAAAAAAAIBJwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
-              "WhenOpened": "2026-02-26T22:08:19.443Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-26T22:08:19.443Z"
             }
           ]
         }

@@ -977,66 +977,6 @@
         }
       }
     },
-    "/api/Debug/check-admin": {
-      "get": {
-        "tags": [
-          "Debug"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Debug/check-roles": {
-      "get": {
-        "tags": [
-          "Debug"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Debug/all-users": {
-      "get": {
-        "tags": [
-          "Debug"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Debug/fix-admin-role": {
-      "post": {
-        "tags": [
-          "Debug"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Debug/reset-admin": {
-      "post": {
-        "tags": [
-          "Debug"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
     "/api/Orders": {
       "post": {
         "tags": [
