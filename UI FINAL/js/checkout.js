@@ -8,7 +8,178 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   await loadCartSummary();
   setupCheckoutForm();
+  setupPaymentTabs();
+  setupCardInputs();
 });
+
+// ==================== PAYMENT TABS ====================
+
+let selectedPaymentMethod = 'card'; // 'card' | 'cash'
+
+function setupPaymentTabs() {
+  const tabs = document.querySelectorAll('.payment-tab');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      selectedPaymentMethod = tab.dataset.tab;
+
+      document.getElementById('panel-card').style.display = selectedPaymentMethod === 'card' ? 'block' : 'none';
+      document.getElementById('panel-cash').style.display = selectedPaymentMethod === 'cash' ? 'block' : 'none';
+    });
+  });
+}
+
+// ==================== CARD INPUTS / LIVE PREVIEW ====================
+
+function setupCardInputs() {
+  const numberInput  = document.getElementById('cardNumber');
+  const holderInput  = document.getElementById('cardHolder');
+  const expiryInput  = document.getElementById('cardExpiry');
+  const cvvInput     = document.getElementById('cardCvv');
+
+  const numPreview    = document.getElementById('card-number-preview');
+  const holderPreview = document.getElementById('card-holder-preview');
+  const expiryPreview = document.getElementById('card-expiry-preview');
+
+  if (!numberInput) return;
+
+  // Format card number: "1234 5678 9012 3456"
+  numberInput.addEventListener('input', () => {
+    let val = numberInput.value.replace(/\D/g, '').slice(0, 16);
+    let formatted = val.match(/.{1,4}/g)?.join(' ') || val;
+    numberInput.value = formatted;
+
+    // Live preview — mask first 12 digits
+    const raw = val.padEnd(16, '•');
+    const masked = raw.slice(0, 12).replace(/\d/g, '•') + raw.slice(12);
+    numPreview.textContent = (masked.match(/.{1,4}/g) || ['••••', '••••', '••••', '••••']).join(' ');
+
+    updateCardBrand(val);
+  });
+
+  // Cardholder name live preview
+  holderInput.addEventListener('input', () => {
+    const val = holderInput.value.trim().toUpperCase() || 'FULL NAME';
+    holderPreview.textContent = val.slice(0, 22);
+  });
+
+  // Expiry format: "MM/YY"
+  expiryInput.addEventListener('input', () => {
+    let val = expiryInput.value.replace(/\D/g, '').slice(0, 4);
+    if (val.length >= 3) val = val.slice(0, 2) + '/' + val.slice(2);
+    expiryInput.value = val;
+    expiryPreview.textContent = val || 'MM/YY';
+  });
+
+  // CVV — digits only
+  cvvInput.addEventListener('input', () => {
+    cvvInput.value = cvvInput.value.replace(/\D/g, '').slice(0, 4);
+  });
+}
+
+// Detect card brand by first digits
+function updateCardBrand(digits) {
+  const brandEl = document.getElementById('card-brand-preview');
+  const iconEl  = document.getElementById('card-type-icon');
+  if (!brandEl) return;
+
+  let brandSvg = '';
+  let iconSvg  = '';
+
+  if (/^4/.test(digits)) {
+    // Visa
+    brandSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 20" width="54" height="18">
+      <text x="0" y="16" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="white" letter-spacing="1">VISA</text>
+    </svg>`;
+    iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 20" width="36" height="14">
+      <text x="0" y="14" font-family="Arial,sans-serif" font-size="14" font-weight="bold" fill="#1a1f71">VISA</text>
+    </svg>`;
+  } else if (/^5[1-5]/.test(digits) || /^2[2-7]/.test(digits)) {
+    // Mastercard
+    brandSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="30" viewBox="0 0 48 30">
+      <circle cx="18" cy="15" r="12" fill="#eb001b" opacity="0.9"/>
+      <circle cx="30" cy="15" r="12" fill="#f79e1b" opacity="0.9"/>
+      <path d="M24 5.8a12 12 0 0 1 0 18.4A12 12 0 0 1 24 5.8z" fill="#ff5f00"/>
+    </svg>`;
+    iconSvg = brandSvg.replace('opacity="0.9"', 'opacity="1"');
+  } else if (/^3[47]/.test(digits)) {
+    // Amex
+    brandSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 24" width="54" height="18">
+      <rect width="72" height="24" rx="4" fill="white" opacity="0.15"/>
+      <text x="4" y="17" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="white">AMEX</text>
+    </svg>`;
+    iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 24" width="40" height="16">
+      <text x="0" y="14" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#007bc1">AMEX</text>
+    </svg>`;
+  } else {
+    // Default
+    brandSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="30" viewBox="0 0 48 30">
+      <circle cx="18" cy="15" r="12" fill="#eb001b" opacity="0.9"/>
+      <circle cx="30" cy="15" r="12" fill="#f79e1b" opacity="0.9"/>
+      <path d="M24 5.8a12 12 0 0 1 0 18.4A12 12 0 0 1 24 5.8z" fill="#ff5f00"/>
+    </svg>`;
+    iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A9E8A" stroke-width="1.5"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>`;
+  }
+
+  brandEl.innerHTML = brandSvg;
+  if (iconEl) iconEl.innerHTML = iconSvg;
+}
+
+// ==================== CARD VALIDATION ====================
+
+function validateCardForm() {
+  const number = document.getElementById('cardNumber')?.value.replace(/\s/g, '') || '';
+  const holder = document.getElementById('cardHolder')?.value.trim() || '';
+  const expiry = document.getElementById('cardExpiry')?.value || '';
+  const cvv    = document.getElementById('cardCvv')?.value || '';
+
+  if (number.length < 13 || number.length > 19) {
+    API.showNotification('Please enter a valid card number.', 'error');
+    return false;
+  }
+  if (!luhnCheck(number)) {
+    API.showNotification('Card number is invalid.', 'error');
+    return false;
+  }
+  if (holder.length < 2) {
+    API.showNotification('Please enter the cardholder name.', 'error');
+    return false;
+  }
+  const expiryMatch = expiry.match(/^(\d{2})\/(\d{2})$/);
+  if (!expiryMatch) {
+    API.showNotification('Please enter a valid expiry date (MM/YY).', 'error');
+    return false;
+  }
+  const month = parseInt(expiryMatch[1]);
+  const year  = parseInt('20' + expiryMatch[2]);
+  const now   = new Date();
+  if (month < 1 || month > 12 || year < now.getFullYear() || (year === now.getFullYear() && month < now.getMonth() + 1)) {
+    API.showNotification('Your card has expired.', 'error');
+    return false;
+  }
+  if (cvv.length < 3) {
+    API.showNotification('Please enter a valid CVV.', 'error');
+    return false;
+  }
+
+  return true;
+}
+
+// Luhn algorithm — basic card number validation
+function luhnCheck(num) {
+  let sum = 0;
+  let alt = false;
+  for (let i = num.length - 1; i >= 0; i--) {
+    let n = parseInt(num[i]);
+    if (alt) { n *= 2; if (n > 9) n -= 9; }
+    sum += n;
+    alt = !alt;
+  }
+  return sum % 10 === 0;
+}
+
+// ==================== CART SUMMARY ====================
 
 async function loadCartSummary() {
   const itemsContainer = document.querySelector('[data-checkout-items]');
@@ -100,6 +271,8 @@ function updateSummary(subtotal) {
   if (tot)   tot.textContent   = `$${total.toFixed(2)}`;
 }
 
+// ==================== CHECKOUT FORM ====================
+
 function setupCheckoutForm() {
   const form = document.querySelector('[data-checkout-form]');
   if (!form) return;
@@ -124,19 +297,24 @@ function setupCheckoutForm() {
       return;
     }
 
+    // Validate card if card payment selected
+    if (selectedPaymentMethod === 'card') {
+      if (!validateCardForm()) return;
+    }
+
     try {
-      if (btn) { btn.disabled = true; btn.textContent = 'Placing Order...'; }
+      if (btn) { btn.disabled = true; btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Processing...'; }
 
       await API.createOrder(shippingAddress, contactPhone);
 
-      API.showNotification('Order placed successfully!', 'success');
+      API.showNotification('Order placed successfully! ??', 'success');
       setTimeout(() => {
         window.location.href = 'profile.html';
       }, 1500);
     } catch (error) {
       API.showNotification(error.message || 'Failed to place order. Please try again.', 'error');
     } finally {
-      if (btn) { btn.disabled = false; btn.textContent = 'Place Order'; }
+      if (btn) { btn.disabled = false; btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Place Order'; }
     }
   });
 }

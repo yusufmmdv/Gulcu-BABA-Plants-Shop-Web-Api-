@@ -3,6 +3,13 @@
 // Minimal JavaScript for interactions
 // ============================================
 
+function resolveImageUrl(url, fallback) {
+  fallback = fallback || 'assets/images/plant-1.jpg';
+  if (!url) return fallback;
+  if (url.startsWith('http')) return url;
+  return 'http://localhost:5000' + url;
+}
+
 document.addEventListener('DOMContentLoaded', function () {
 
   // --- Load Featured Products from API ---
@@ -75,7 +82,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (products.length) {
       html += '<p>Plants</p>';
       products.slice(0, 4).forEach(function (p) {
-        var img = p.imageUrl ? p.imageUrl : 'assets/images/plant-1.jpg';
+        var img = resolveImageUrl(p.imageUrl || p.image);
         var price = p.price != null ? '$' + parseFloat(p.price).toFixed(2) : '';
         html += '<a href="product.html?id=' + p.id + '" class="search-result-item">' +
           '<img src="' + img + '" alt="' + p.name + '" onerror="this.src=\'assets/images/plant-1.jpg\'">' +
@@ -87,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (blogs.length) {
       html += '<p style="margin-top:12px;">Blog</p>';
       blogs.slice(0, 3).forEach(function (b) {
-        var img = b.imageUrl ? b.imageUrl : 'assets/images/blog-1.jpg';
+        var img = resolveImageUrl(b.imageUrl, 'assets/images/blog-1.jpg');
         html += '<a href="blog-post.html?id=' + b.id + '" class="search-result-item">' +
           '<img src="' + img + '" alt="' + b.title + '" onerror="this.src=\'assets/images/blog-1.jpg\'">' +
           '<div><span>' + b.title + '</span><small>Blog</small></div>' +
@@ -183,7 +190,7 @@ function loadFeaturedProducts() {
       featuredContainer.innerHTML = '';
 
       featured.forEach(function (product) {
-        const imageUrl = product.imageUrl || 'assets/images/plant-1.jpg';
+        const imageUrl = resolveImageUrl(product.imageUrl || product.image);
         const productCard = document.createElement('div');
         productCard.className = 'product-card';
         productCard.innerHTML = `
