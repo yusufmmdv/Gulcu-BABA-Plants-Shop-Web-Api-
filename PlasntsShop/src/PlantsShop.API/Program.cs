@@ -26,7 +26,7 @@ using Microsoft.OpenApi.Models;
 // Serilog bootstrap logger
 // ========================
 Log.Logger = new LoggerConfiguration()
-    .WriteTo.Console()
+    .WriteTo.Console(outputTemplate: "[{Timestamp:HH:mm:ss} {Level:u3}] {Message:lj}{NewLine}{Exception}")
     .CreateBootstrapLogger();
 
 try
@@ -38,8 +38,23 @@ try
     // ========================
     // Serilog from appsettings
     // ========================
-    builder.Host.UseSerilog((ctx, lc) =>
-        lc.ReadFrom.Configuration(ctx.Configuration));
+    builder.Host.UseSerilog((ctx, services, lc) =>
+    {
+        lc.MinimumLevel.Information()
+          .MinimumLevel.Override("Microsoft", Serilog.Events.LogEventLevel.Warning)
+          .MinimumLevel.Override("Microsoft.AspNetCore", Serilog.Events.LogEventLevel.Warning)
+          .MinimumLevel.Override("Microsoft.EntityFrameworkCore", Serilog.Events.LogEventLevel.Warning)
+          .Enrich.FromLogContext()
+          .WriteTo.Console(outputTemplate: "[{Timestamp:HH:mm:ss} {Level:u3}] {Message:lj}{NewLine}{Exception}")
+          .WriteTo.File(
+              path: "logs/log-.txt",
+              rollingInterval: Serilog.RollingInterval.Day,
+              retainedFileCountLimit: 30,
+              outputTemplate: "[{Timestamp:yyyy-MM-dd HH:mm:ss} {Level:u3}] {Message:lj}{NewLine}{Exception}",
+              buffered: false,
+              shared: true
+          );
+    });
 
     // ========================
     // Controllers
@@ -93,7 +108,10 @@ try
     // DbContext & Identity
     // ========================
     builder.Services.AddDbContext<AppDbContext>(options =>
-        options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    {
+        options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"),
+            sql => sql.CommandTimeout(30));
+    });
 
     builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
     {
@@ -145,10 +163,6 @@ try
     });
 
     builder.Services.AddAuthorization();
-
-    // ========================
-    // Repositories
-    // ========================
     builder.Services.AddScoped<IProductRepository, ProductRepository>();
     builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
     builder.Services.AddScoped<ICartRepository, CartRepository>();
@@ -159,10 +173,7 @@ try
     builder.Services.AddScoped<IProductReviewRepository, ProductReviewRepository>();
     builder.Services.AddScoped<IChatRepository, ChatRepository>();
     builder.Services.AddScoped<IBannerRepository, BannerRepository>();
-
-    // ========================
-    // Services
-    // ========================
+    builder.Services.AddScoped<ISiteSettingsRepository, SiteSettingsRepository>();
     builder.Services.AddScoped<ProductService>();
     builder.Services.AddScoped<CategoryService>();
     builder.Services.AddScoped<CartService>();
@@ -172,24 +183,13 @@ try
     builder.Services.AddScoped<BlogService>();
     builder.Services.AddScoped<ProductReviewService>();
     builder.Services.AddScoped<BannerService>();
+    builder.Services.AddScoped<SiteSettingsService>();
     builder.Services.AddScoped<IAuthService, AuthService>();
     builder.Services.AddScoped<IEmailService, EmailService>();
 
-    // ========================
-    // FluentValidation
-    // ========================
     builder.Services.AddFluentValidationAutoValidation();
     builder.Services.AddValidatorsFromAssemblyContaining<ProductValidator>();
-
-    // ========================
-    // Health Checks
-    // ========================
-    builder.Services.AddHealthChecks()
-        .AddDbContextCheck<AppDbContext>();
-
-    // ========================
-    // Rate Limiting
-    // ========================
+    builder.Services.AddHealthChecks();
     builder.Services.AddRateLimiter(options =>
     {
         options.AddFixedWindowLimiter("auth", limiter =>
@@ -199,13 +199,9 @@ try
             limiter.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
             limiter.QueueLimit = 0;
         });
-
         options.RejectionStatusCode = 429;
     });
 
-    // ========================
-    // Swagger with JWT
-    // ========================
     builder.Services.AddEndpointsApiExplorer();
     builder.Services.AddSwaggerGen(c =>
     {
@@ -231,30 +227,9 @@ try
         });
     });
 
-    // ========================
-    // SignalR
-    // ========================
     builder.Services.AddSignalR();
 
     var app = builder.Build();
-
-    // ========================
-    // Seed Database
-    // ========================
-    using (var scope = app.Services.CreateScope())
-    {
-        var services = scope.ServiceProvider;
-        var context = services.GetRequiredService<AppDbContext>();
-        var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
-        var userManager = services.GetRequiredService<UserManager<ApplicationUser>>();
-
-        await context.Database.MigrateAsync();
-
-        await DbInitializer.SeedRolesAsync(roleManager);
-        await DbInitializer.SeedAdminUserAsync(userManager);
-        await DbInitializer.SeedCategoriesAsync(context);
-        await DbInitializer.SeedProductsAsync(context);
-    }
 
     // ========================
     // Middleware

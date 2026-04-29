@@ -1482,6 +1482,47 @@
         }
       }
     },
+    "/api/site-settings": {
+      "get": {
+        "tags": [
+          "SiteSettings"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "SiteSettings"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SiteSettingsDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SiteSettingsDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SiteSettingsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/upload": {
       "post": {
         "tags": [
@@ -1609,6 +1650,14 @@
             "format": "int32"
           },
           "name": {
+            "type": "string",
+            "nullable": true
+          },
+          "nameRu": {
+            "type": "string",
+            "nullable": true
+          },
+          "nameAz": {
             "type": "string",
             "nullable": true
           },
@@ -1783,7 +1832,23 @@
             "type": "string",
             "nullable": true
           },
+          "nameRu": {
+            "type": "string",
+            "nullable": true
+          },
+          "nameAz": {
+            "type": "string",
+            "nullable": true
+          },
           "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "descriptionRu": {
+            "type": "string",
+            "nullable": true
+          },
+          "descriptionAz": {
             "type": "string",
             "nullable": true
           },
@@ -1905,6 +1970,112 @@
           "newPassword": {
             "type": "string",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SiteSettingsDto": {
+        "type": "object",
+        "properties": {
+          "currency": {
+            "type": "string",
+            "nullable": true
+          },
+          "logoUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "heroSlidesJson": {
+            "type": "string",
+            "nullable": true
+          },
+          "flatRateShipping": {
+            "type": "number",
+            "format": "double"
+          },
+          "freeShippingThreshold": {
+            "type": "number",
+            "format": "double"
+          },
+          "contactAddress": {
+            "type": "string",
+            "nullable": true
+          },
+          "contactPhone": {
+            "type": "string",
+            "nullable": true
+          },
+          "contactEmail1": {
+            "type": "string",
+            "nullable": true
+          },
+          "contactEmail2": {
+            "type": "string",
+            "nullable": true
+          },
+          "contactHours": {
+            "type": "string",
+            "nullable": true
+          },
+          "bannerHomeTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "bannerHomeSubtitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "bannerProductsTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "bannerProductsSubtitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "bannerBlogTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "bannerBlogSubtitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "bannerContactTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "bannerContactSubtitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "bannerProfileTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "bannerProfileSubtitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "bannerWishlistTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "bannerWishlistSubtitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "bannerCartTitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "bannerCartSubtitle": {
+            "type": "string",
+            "nullable": true
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
           }
         },
         "additionalProperties": false

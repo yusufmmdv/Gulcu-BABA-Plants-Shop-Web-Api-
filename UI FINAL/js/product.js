@@ -61,7 +61,7 @@ function renderProduct(product) {
   if (nameEl) nameEl.textContent = product.name;
 
   const priceEl = document.querySelector('[data-product-price]');
-  if (priceEl) priceEl.textContent = `$${price}`;
+  if (priceEl) priceEl.textContent = `${window.CURRENCY_SYMBOL || '$'}${price}`;
 
   const catEl = document.querySelector('[data-product-category]');
   if (catEl) catEl.textContent = categoryName;
@@ -123,7 +123,7 @@ async function loadRelatedProducts(categoryId, currentProductId) {
               <h3>${p.name}</h3>
               <div class="product-card-category">${cat}</div>
               <div class="product-card-footer">
-                <span class="product-card-price">$${price}</span>
+                <span class="product-card-price">${window.CURRENCY_SYMBOL || '$'}${price}</span>
                 <button class="btn btn-primary btn-sm" onclick="event.preventDefault(); relatedAddToCart(${p.id})">Add to Cart</button>
               </div>
             </div>
@@ -254,7 +254,7 @@ function renderReviews(reviews) {
   }).join('');
 }
 
-function renderStars(rating) {
+function renderStars(rating = 0) {
   let html = '';
   for (let i = 1; i <= 5; i++) {
     html += `<span class="star ${i <= Math.round(rating) ? 'filled' : ''}">&#9733;</span>`;

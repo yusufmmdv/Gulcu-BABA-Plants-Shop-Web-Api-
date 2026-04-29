@@ -15,12 +15,14 @@
       <div class="header-logo">
         <a href="index.html" aria-label="GÜLÇÜ BABA Home">
           <img src="assets/images/GULCU BABAA green.jpg" alt="GÜLÇÜ BABA" width="360" height="88">
+          <span class="header-brand-text" aria-hidden="true">Gülcü Baba</span>
         </a>
       </div>
       <nav class="header-nav" role="navigation" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="products.html" class="active">All Products</a>
         <a href="blog.html">Blog</a>
+        <a href="about.html">About Us</a>
         <a href="contact.html">Contact Us</a>
       </nav>
       <div class="header-actions">
@@ -99,8 +101,8 @@
         <h4>Price Range</h4>
         <input type="range" id="price-range" min="0" max="150" value="150" aria-label="Price range">
         <div class="price-range-labels">
-          <span>$0</span>
-          <span id="price-max-label">$150</span>
+          <span id="price-min-label">0</span>
+          <span id="price-max-label">150</span>
         </div>
       </div>
 
@@ -154,7 +156,7 @@
           <ul>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="contact.html">Contact Us</a></li>
-            <li><a href="#">About Us</a></li>
+            <li><a href="about.html">About Us</a></li>
             <li><a href="#">Shipping</a></li>
           </ul>
         </div>
@@ -180,10 +182,11 @@
 
   <script src="js/api.js?v=5"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+  <script src="js/site-settings.js"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/chat.js"></script>
   <script src="js/main.js?v=2"></script>
   <script src="js/products.js"></script>
   <script src="js/auth-navigation.js"></script>
-  <script src="js/site-settings.js"></script>
 </body>
 </html>

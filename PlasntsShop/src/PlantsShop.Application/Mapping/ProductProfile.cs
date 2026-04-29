@@ -10,7 +10,7 @@ namespace PlantsShop.Application.Mapping
         {
             CreateMap<Product, ProductDto>()
                 .ForMember(dest => dest.CategoryName, opt => opt.MapFrom(src => src.Category != null ? src.Category.Name : null));
-            
+
             CreateMap<ProductDto, Product>()
                 .ForMember(dest => dest.Category, opt => opt.Ignore());
         }

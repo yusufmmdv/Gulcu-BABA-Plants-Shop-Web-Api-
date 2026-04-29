@@ -918,6 +918,32 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "PlantsShop.API.Controllers.SiteSettingsController",
+    "Method": "Get",
+    "RelativePath": "api/site-settings",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "PlantsShop.API.Controllers.SiteSettingsController",
+    "Method": "Save",
+    "RelativePath": "api/site-settings",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "PlantsShop.Application.DTOs.SiteSettingsDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "PlantsShop.API.Controllers.UploadController",
     "Method": "Upload",
     "RelativePath": "api/upload",

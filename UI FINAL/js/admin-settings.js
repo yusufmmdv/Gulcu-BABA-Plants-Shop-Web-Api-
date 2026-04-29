@@ -1,8 +1,9 @@
 (function () {
-  const KEY = 'siteSettings';
-  const MAX_SLIDES = 5;
+  var API_URL = 'http://localhost:5000/api/site-settings';
+  var MAX_SLIDES = 5;
 
-  const DEFAULTS = {
+  var DEFAULTS = {
+    currency: 'USD',
     contact: {
       address: '123 Botanical Lane, Portland, OR 97205',
       phone: '(503) 555-0142',
@@ -23,21 +24,11 @@
 
   var currentSlides = [];
   var slideFiles = {};
+  var logoFile = null;
+  var currentLogoUrl = '';
 
-  function getSettings() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; }
-  }
-
-  function deepMerge(defaults, saved) {
-    const result = Object.assign({}, defaults);
-    for (const k in saved) {
-      if (saved[k] && typeof saved[k] === 'object' && !Array.isArray(saved[k])) {
-        result[k] = deepMerge(defaults[k] || {}, saved[k]);
-      } else {
-        result[k] = saved[k];
-      }
-    }
-    return result;
+  function getToken() {
+    return localStorage.getItem('adminToken') || localStorage.getItem('authToken') || '';
   }
 
   function renderSlides() {
@@ -119,7 +110,6 @@
       imgWrap.appendChild(preview);
       grid.appendChild(imgWrap);
 
-      // Reverse layout checkbox
       var reverseWrap = document.createElement('div');
       reverseWrap.style.cssText = 'grid-column:1/-1;display:flex;align-items:center;gap:8px;margin-top:4px;';
       var reverseChk = document.createElement('input');
@@ -144,16 +134,84 @@
     if (addBtn) addBtn.style.display = currentSlides.length >= MAX_SLIDES ? 'none' : '';
   }
 
-  function loadForm() {
-    var saved = getSettings();
-    var s = deepMerge(DEFAULTS, saved);
+  function renderLogoPreview(url) {
+    var wrap     = document.getElementById('logo-preview-wrap');
+    var img      = document.getElementById('logo-preview');
+    var removeBtn = document.getElementById('logo-remove-btn');
+    if (!wrap || !img) return;
+    if (url) {
+      img.src = url.startsWith('http') ? url : 'http://localhost:5000' + url;
+      wrap.style.display = 'block';
+      if (removeBtn) removeBtn.style.display = '';
+    } else {
+      wrap.style.display = 'none';
+      if (removeBtn) removeBtn.style.display = 'none';
+    }
+  }
 
-    if (Array.isArray(saved.heroSlides) && saved.heroSlides.length) {
-      currentSlides = saved.heroSlides.map(function (sl) {
+  function initLogoInput() {
+    var fileInput = document.getElementById('logo-file-input');
+    if (!fileInput) return;
+    fileInput.addEventListener('change', function () {
+      var file = this.files[0];
+      if (!file) return;
+      logoFile = file;
+      var nameEl = document.getElementById('logo-file-name');
+      if (nameEl) nameEl.textContent = file.name;
+      var reader = new FileReader();
+      reader.onload = function (e) { renderLogoPreview(e.target.result); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  window.removeLogo = function () {
+    logoFile = null;
+    currentLogoUrl = '';
+    var fileInput = document.getElementById('logo-file-input');
+    if (fileInput) fileInput.value = '';
+    var nameEl = document.getElementById('logo-file-name');
+    if (nameEl) nameEl.textContent = '';
+    renderLogoPreview('');
+  };
+
+  // Convert flat DTO from API into the form-friendly shape
+  function dtoToForm(dto) {
+    var slides = [];
+    try { slides = JSON.parse(dto.heroSlidesJson || '[]'); } catch (e) { slides = []; }
+    return {
+      logoUrl: dto.logoUrl || '',
+      currency: dto.currency || 'USD',
+      heroSlides: slides,
+      contact: {
+        address: dto.contactAddress || DEFAULTS.contact.address,
+        phone:   dto.contactPhone   || DEFAULTS.contact.phone,
+        email1:  dto.contactEmail1  || DEFAULTS.contact.email1,
+        email2:  dto.contactEmail2  || DEFAULTS.contact.email2,
+        hours:   dto.contactHours   || DEFAULTS.contact.hours
+      },
+      banners: {
+        home:     { title: dto.bannerHomeTitle     || DEFAULTS.banners.home.title,     subtitle: dto.bannerHomeSubtitle     || DEFAULTS.banners.home.subtitle     },
+        products: { title: dto.bannerProductsTitle || DEFAULTS.banners.products.title, subtitle: dto.bannerProductsSubtitle || DEFAULTS.banners.products.subtitle },
+        blog:     { title: dto.bannerBlogTitle     || DEFAULTS.banners.blog.title,     subtitle: dto.bannerBlogSubtitle     || DEFAULTS.banners.blog.subtitle     },
+        contact:  { title: dto.bannerContactTitle  || DEFAULTS.banners.contact.title,  subtitle: dto.bannerContactSubtitle  || DEFAULTS.banners.contact.subtitle  },
+        profile:  { title: dto.bannerProfileTitle  || DEFAULTS.banners.profile.title,  subtitle: dto.bannerProfileSubtitle  || DEFAULTS.banners.profile.subtitle  },
+        wishlist: { title: dto.bannerWishlistTitle || DEFAULTS.banners.wishlist.title, subtitle: dto.bannerWishlistSubtitle || DEFAULTS.banners.wishlist.subtitle },
+        cart:     { title: dto.bannerCartTitle     || DEFAULTS.banners.cart.title,     subtitle: dto.bannerCartSubtitle     || DEFAULTS.banners.cart.subtitle     }
+      }
+    };
+  }
+
+  function populateForm(s) {
+    // Logo
+    currentLogoUrl = s.logoUrl || '';
+    renderLogoPreview(currentLogoUrl);
+
+    if (Array.isArray(s.heroSlides) && s.heroSlides.length) {
+      currentSlides = s.heroSlides.map(function (sl) {
         return { title: sl.title || '', subtitle: sl.subtitle || '', imageUrl: sl.imageUrl || '', reverse: !!sl.reverse };
       });
     } else {
-      currentSlides = [{ title: 'Bring Nature Into Your Home', subtitle: 'Discover our curated collection of premium indoor plants', imageUrl: '', reverse: false }];
+      currentSlides = [{ title: DEFAULTS.banners.home.title, subtitle: DEFAULTS.banners.home.subtitle, imageUrl: '', reverse: false }];
     }
 
     renderSlides();
@@ -167,33 +225,65 @@
       };
     }
 
-    // Contact
     document.getElementById('contact-address').value = s.contact.address;
     document.getElementById('contact-phone').value   = s.contact.phone;
     document.getElementById('contact-email1').value  = s.contact.email1;
     document.getElementById('contact-email2').value  = s.contact.email2;
     document.getElementById('contact-hours').value   = s.contact.hours;
 
-    // Banners
     ['home', 'products', 'blog', 'contact', 'profile', 'wishlist', 'cart'].forEach(function (page) {
       var titleEl    = document.getElementById('banner-' + page + '-title');
       var subtitleEl = document.getElementById('banner-' + page + '-subtitle');
       if (titleEl)    titleEl.value    = s.banners[page] ? s.banners[page].title    : '';
       if (subtitleEl) subtitleEl.value = s.banners[page] ? s.banners[page].subtitle : '';
     });
+
+    var currencyEl = document.getElementById('currency');
+    if (currencyEl) currencyEl.value = s.currency || 'USD';
+  }
+
+  async function loadForm() {
+    try {
+      var resp = await fetch(API_URL);
+      if (!resp.ok) throw new Error('API error');
+      var dto = await resp.json();
+      populateForm(dtoToForm(dto));
+    } catch (e) {
+      populateForm(DEFAULTS);
+    }
   }
 
   async function saveSettings() {
-    var saved = getSettings();
-    var s = deepMerge(DEFAULTS, saved);
-    var token = localStorage.getItem('authToken');
+    var token = getToken();
 
+    // Upload logo if a new file was selected
+    var resolvedLogoUrl = currentLogoUrl;
+    if (logoFile) {
+      try {
+        var logoForm = new FormData();
+        logoForm.append('file', logoFile);
+        var logoResp = await fetch('http://localhost:5000/api/upload', {
+          method: 'POST',
+          headers: token ? { 'Authorization': 'Bearer ' + token } : {},
+          body: logoForm
+        });
+        if (logoResp.ok) {
+          var logoData = await logoResp.json();
+          var logoUrl = logoData.url || logoData.imageUrl || logoData.path || '';
+          if (logoUrl && !logoUrl.startsWith('http')) logoUrl = 'http://localhost:5000' + logoUrl;
+          if (logoUrl) resolvedLogoUrl = logoUrl;
+        }
+      } catch (err) {
+        console.error('Logo upload error:', err);
+      }
+    }
+
+    // Collect slides with uploaded images
     var slides = currentSlides.map(function (sl, i) {
       var titleVal    = (document.getElementById('slide-' + i + '-title')    || {}).value || '';
       var subtitleVal = (document.getElementById('slide-' + i + '-subtitle') || {}).value || '';
       var reverseEl   = document.getElementById('slide-' + i + '-reverse');
-      var reverseVal  = reverseEl ? reverseEl.checked : false;
-      return { title: titleVal.trim(), subtitle: subtitleVal.trim(), imageUrl: sl.imageUrl || '', reverse: reverseVal };
+      return { title: titleVal.trim(), subtitle: subtitleVal.trim(), imageUrl: sl.imageUrl || '', reverse: reverseEl ? reverseEl.checked : false };
     });
 
     for (var j = 0; j < slides.length; j++) {
@@ -201,13 +291,13 @@
       try {
         var formData = new FormData();
         formData.append('file', slideFiles[j]);
-        var resp = await fetch('http://localhost:5000/api/upload', {
+        var uploadResp = await fetch('http://localhost:5000/api/upload', {
           method: 'POST',
           headers: token ? { 'Authorization': 'Bearer ' + token } : {},
           body: formData
         });
-        if (resp.ok) {
-          var data = await resp.json();
+        if (uploadResp.ok) {
+          var data = await uploadResp.json();
           var url = data.url || data.imageUrl || data.path || '';
           if (url && !url.startsWith('http')) url = 'http://localhost:5000' + url;
           if (url) slides[j].imageUrl = url;
@@ -217,33 +307,63 @@
       }
     }
 
-    s.heroSlides = slides;
+    // Build flat DTO matching SiteSettingsDto
+    var dto = {
+      logoUrl:               resolvedLogoUrl,
+      currency:              (document.getElementById('currency') || {}).value || 'USD',
+      heroSlidesJson:        JSON.stringify(slides),
+      contactAddress:        (document.getElementById('contact-address') || {}).value || '',
+      contactPhone:          (document.getElementById('contact-phone')   || {}).value || '',
+      contactEmail1:         (document.getElementById('contact-email1')  || {}).value || '',
+      contactEmail2:         (document.getElementById('contact-email2')  || {}).value || '',
+      contactHours:          (document.getElementById('contact-hours')   || {}).value || '',
+      bannerHomeTitle:       (document.getElementById('banner-home-title')         || {}).value || '',
+      bannerHomeSubtitle:    (document.getElementById('banner-home-subtitle')      || {}).value || '',
+      bannerProductsTitle:   (document.getElementById('banner-products-title')     || {}).value || '',
+      bannerProductsSubtitle:(document.getElementById('banner-products-subtitle')  || {}).value || '',
+      bannerBlogTitle:       (document.getElementById('banner-blog-title')         || {}).value || '',
+      bannerBlogSubtitle:    (document.getElementById('banner-blog-subtitle')      || {}).value || '',
+      bannerContactTitle:    (document.getElementById('banner-contact-title')      || {}).value || '',
+      bannerContactSubtitle: (document.getElementById('banner-contact-subtitle')   || {}).value || '',
+      bannerProfileTitle:    (document.getElementById('banner-profile-title')      || {}).value || '',
+      bannerProfileSubtitle: (document.getElementById('banner-profile-subtitle')   || {}).value || '',
+      bannerWishlistTitle:   (document.getElementById('banner-wishlist-title')     || {}).value || '',
+      bannerWishlistSubtitle:(document.getElementById('banner-wishlist-subtitle')  || {}).value || '',
+      bannerCartTitle:       (document.getElementById('banner-cart-title')         || {}).value || '',
+      bannerCartSubtitle:    (document.getElementById('banner-cart-subtitle')      || {}).value || ''
+    };
 
-    // Contact
-    s.contact.address = document.getElementById('contact-address').value.trim() || DEFAULTS.contact.address;
-    s.contact.phone   = document.getElementById('contact-phone').value.trim()   || DEFAULTS.contact.phone;
-    s.contact.email1  = document.getElementById('contact-email1').value.trim()  || DEFAULTS.contact.email1;
-    s.contact.email2  = document.getElementById('contact-email2').value.trim()  || DEFAULTS.contact.email2;
-    s.contact.hours   = document.getElementById('contact-hours').value.trim()   || DEFAULTS.contact.hours;
-
-    // Banners
-    ['home', 'products', 'blog', 'contact', 'profile', 'wishlist', 'cart'].forEach(function (page) {
-      var titleEl    = document.getElementById('banner-' + page + '-title');
-      var subtitleEl = document.getElementById('banner-' + page + '-subtitle');
-      s.banners[page] = {
-        title:    titleEl.value.trim()    || DEFAULTS.banners[page].title,
-        subtitle: subtitleEl.value.trim() || DEFAULTS.banners[page].subtitle
-      };
+    var resp = await fetch(API_URL, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ' + token
+      },
+      body: JSON.stringify(dto)
     });
 
-    localStorage.setItem(KEY, JSON.stringify(s));
+    if (!resp.ok) {
+      var err = await resp.text();
+      throw new Error('Save failed: ' + err);
+    }
+
+    var saved = await resp.json();
+    currentLogoUrl = saved.logoUrl || resolvedLogoUrl;
+    logoFile = null;
   }
 
-  document.addEventListener('DOMContentLoaded', loadForm);
+  document.addEventListener('DOMContentLoaded', function () {
+    initLogoInput();
+    loadForm();
+  });
 
   window.saveAdminSettings = async function () {
-    await saveSettings();
-    showAdminToast('Settings saved successfully!', 'success');
+    try {
+      await saveSettings();
+      showAdminToast('Settings saved successfully!', 'success');
+    } catch (err) {
+      showAdminToast('Error: ' + err.message, 'error');
+    }
   };
 
 })();

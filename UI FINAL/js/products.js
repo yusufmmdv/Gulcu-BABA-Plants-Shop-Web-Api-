@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   await loadCategories();
   await loadProducts();
   setupEventListeners();
+  applyUrlCategory();
 });
 
 // ==================== DATA LOADING ====================
@@ -37,7 +38,10 @@ async function loadCategories() {
 async function loadProducts() {
   setLoadingState(true);
   try {
-    const products = await API.getProducts();
+    const [products] = await Promise.all([
+      API.getProducts(),
+      window.CURRENCY_READY || Promise.resolve()
+    ]);
     allProducts = Array.isArray(products) ? products : (products.data || []);
     applyFilters();
   } catch (error) {
@@ -109,9 +113,9 @@ function applyFilters() {
     );
   }
 
-  if (sortVal.includes('Low to High')) result.sort((a, b) => a.price - b.price);
-  else if (sortVal.includes('High to Low')) result.sort((a, b) => b.price - a.price);
-  else if (sortVal.includes('Newest')) result.sort((a, b) => (b.id || 0) - (a.id || 0));
+  if (sortVal === 'price-asc' || sortVal.includes('Low to High')) result.sort((a, b) => a.price - b.price);
+  else if (sortVal === 'price-desc' || sortVal.includes('High to Low')) result.sort((a, b) => b.price - a.price);
+  else if (sortVal === 'newest' || sortVal.includes('Newest')) result.sort((a, b) => (b.id || 0) - (a.id || 0));
 
   filteredProducts = result;
   currentPage = 1;
@@ -123,6 +127,17 @@ function applyFilters() {
   if (searchQuery2) {
     const banner = document.querySelector('[data-banner-subtitle]');
     if (banner) banner.textContent = 'Search results for "' + searchQuery2 + '"';
+  }
+}
+
+function applyUrlCategory() {
+  const params = new URLSearchParams(window.location.search);
+  const categoryId = params.get('category');
+  if (!categoryId) return;
+  const radio = document.querySelector(`input[name="category"][value="${categoryId}"]`);
+  if (radio) {
+    radio.checked = true;
+    applyFilters();
   }
 }
 
@@ -166,7 +181,7 @@ function displayProducts(products) {
             <h3>${product.name}</h3>
             <div class="product-card-category">${category}</div>
             <div class="product-card-footer">
-              <span class="product-card-price">$${price}</span>
+              <span class="product-card-price" data-price="${price}">${window.CURRENCY_SYMBOL || '$'}${price}</span>
               <button class="btn btn-primary btn-sm" onclick="event.preventDefault(); addToCartHandler('${product.id}')">Add to Cart</button>
             </div>
           </div>
@@ -272,9 +287,13 @@ function setupEventListeners() {
 
   const priceSlider = document.getElementById('price-range');
   const priceLabel = document.getElementById('price-max-label');
+  const priceMinLabel = document.getElementById('price-min-label');
   if (priceSlider) {
+    const sym = window.CURRENCY_SYMBOL || '$';
+    if (priceMinLabel) priceMinLabel.textContent = `${sym}0`;
+    if (priceLabel) priceLabel.textContent = `${sym}${priceSlider.value}`;
     priceSlider.addEventListener('input', () => {
-      if (priceLabel) priceLabel.textContent = `$${priceSlider.value}`;
+      if (priceLabel) priceLabel.textContent = `${window.CURRENCY_SYMBOL || '$'}${priceSlider.value}`;
       applyFilters();
     });
   }

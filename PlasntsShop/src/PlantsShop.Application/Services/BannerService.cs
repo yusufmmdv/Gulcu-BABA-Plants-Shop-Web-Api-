@@ -55,7 +55,6 @@ namespace PlantsShop.Application.Services
             var banner = await _bannerRepository.GetByIdAsync(id)
                 ?? throw new NotFoundException($"Banner with ID {id} not found");
 
-            await _bannerRepository.DeactivateAllAsync();
             banner.IsActive = true;
             banner.UpdatedAt = DateTime.UtcNow;
             await _bannerRepository.UpdateAsync(banner);

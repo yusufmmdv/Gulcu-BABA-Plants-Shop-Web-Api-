@@ -230,6 +230,18 @@
           } else {
             alert.style.display = 'none';
           }
+
+          const tbody = document.getElementById('recent-orders-body');
+          const recent = stats.recentOrders || [];
+          tbody.innerHTML = recent.length === 0
+            ? '<tr><td colspan="3" style="text-align:center;padding:20px">No orders yet</td></tr>'
+            : recent.map(o => `
+                <tr>
+                  <td class="td-bold">#${o.id}</td>
+                  <td class="td-bold">$${(o.totalAmount || 0).toFixed(2)}</td>
+                  <td><span class="badge badge-${(o.statusName || 'pending').toLowerCase()}">${o.statusName || 'Pending'}</span></td>
+                </tr>
+              `).join('');
         } else {
           // Fallback: load separately
           const [products, orders] = await Promise.all([

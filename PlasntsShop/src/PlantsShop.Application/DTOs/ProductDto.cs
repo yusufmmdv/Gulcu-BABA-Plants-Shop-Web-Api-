@@ -4,7 +4,11 @@
     {
         public int Id { get; set; } // для обновления
         public string Name { get; set; } = default!;
+        public string? NameRu { get; set; }
+        public string? NameAz { get; set; }
         public string? Description { get; set; }
+        public string? DescriptionRu { get; set; }
+        public string? DescriptionAz { get; set; }
         public decimal Price { get; set; }
         public string? ImageUrl { get; set; }
         public int Stock { get; set; }

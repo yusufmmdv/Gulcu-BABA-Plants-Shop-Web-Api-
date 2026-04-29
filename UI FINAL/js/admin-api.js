@@ -1,6 +1,5 @@
 // ==================== ADMIN API - UPDATED FOR PLANTSSHOP ====================
-// This file contains all admin-specific API calls
-// Requires api.js and config.js to be loaded first
+// apiCall is defined in admin.js and loaded before this file
 
 // ==================== PRODUCTS MANAGEMENT ====================
 
@@ -34,7 +33,7 @@ async function adminUploadProductImage(productId, file) {
   const formData = new FormData();
   formData.append('file', file);
 
-  const token = localStorage.getItem('authToken');
+  const token = API.getToken();
 
   const response = await fetch(`${API_CONFIG.baseURL}/products/${productId}/image`, {
     method: 'POST',
@@ -242,194 +241,6 @@ async function adminMarkMessageAsRead(messageId) {
   return apiCall(`/contact/${messageId}/mark-read`, 'PATCH');
 }
 
-// ==================== WISHLIST (for viewing user wishlists) ====================
-
-/**
- * Get user's wishlist (requires user ID)
- */
-async function adminGetUserWishlist(userId) {
-  // This would need authentication as that user or admin endpoint
-  return apiCall('/wishlist');
-}
-
-// ==================== HELPER FUNCTIONS ====================
-
-/**
- * Format product data for API
- */
-function formatProductForApi(productData) {
-  return {
-    name: productData.name,
-    description: productData.description || '',
-    price: parseFloat(productData.price),
-    categoryId: parseInt(productData.categoryId),
-    imageUrl: productData.imageUrl || '',
-    stock: parseInt(productData.stock) || 0,
-    isActive: productData.isActive !== false,
-    careLight: productData.careLight || '',
-    careWater: productData.careWater || '',
-    careTemperature: productData.careTemperature || '',
-    careDifficulty: productData.careDifficulty || '',
-    size: productData.size || ''
-  };
-}
-
-/**
- * Format category data for API
- */
-function formatCategoryForApi(categoryData) {
-  return {
-    name: categoryData.name,
-    description: categoryData.description || ''
-  };
-}
-
-/**
- * Format order status for API
- */
-function formatOrderStatus(status) {
-  // Map string status to enum values
-  const statusMap = {
-    'Pending': 0,
-    'Processing': 1,
-    'Shipped': 2,
-    'Delivered': 3,
-    'Cancelled': 4
-  };
-  
-  return typeof status === 'number' ? status : (statusMap[status] || 0);
-}
-
-/**
- * Get order status name from enum value
- */
-function getOrderStatusName(statusValue) {
-  const statusNames = ['Pending', 'Processing', 'Shipped', 'Delivered', 'Cancelled'];
-  return statusNames[statusValue] || 'Unknown';
-}
-
-/**
- * Validate product data before sending to API
- */
-function validateProductData(productData) {
-  const errors = [];
-  
-  if (!productData.name || productData.name.trim().length === 0) {
-    errors.push('Product name is required');
-  }
-  
-  if (!productData.price || isNaN(productData.price) || productData.price <= 0) {
-    errors.push('Valid price is required');
-  }
-  
-  if (!productData.categoryId || isNaN(productData.categoryId)) {
-    errors.push('Category is required');
-  }
-  
-  if (productData.stock && (isNaN(productData.stock) || productData.stock < 0)) {
-    errors.push('Stock must be a positive number');
-  }
-  
-  return {
-    isValid: errors.length === 0,
-    errors: errors
-  };
-}
-
-/**
- * Validate category data before sending to API
- */
-function validateCategoryData(categoryData) {
-  const errors = [];
-  
-  if (!categoryData.name || categoryData.name.trim().length === 0) {
-    errors.push('Category name is required');
-  }
-  
-  return {
-    isValid: errors.length === 0,
-    errors: errors
-  };
-}
-
-// ==================== DASHBOARD STATS ====================
-
-/**
- * Get dashboard statistics
- */
-async function adminGetDashboardStats() {
-  try {
-    const [products, orders, categories, messages] = await Promise.all([
-      apiCall('/products').catch(() => []),
-      apiCall('/orders/all').catch(() => []),
-      apiCall('/categories').catch(() => []),
-      apiCall('/contact').catch(() => [])
-    ]);
-
-    const orderStats = calculateOrderStats(orders);
-
-    return {
-      totalProducts: products.length || 0,
-      totalCategories: categories.length || 0,
-      totalOrders: orderStats.totalOrders,
-      totalRevenue: orderStats.totalRevenue,
-      pendingOrders: orderStats.pendingOrders,
-      completedOrders: orderStats.completedOrders,
-      unreadMessages: messages.filter(m => !m.isRead).length || 0,
-      recentOrders: orders.slice(0, 5),
-      lowStockProducts: products.filter(p => p.stock < 10).length || 0
-    };
-  } catch (error) {
-    console.error('Error getting dashboard stats:', error);
-    return {
-      totalProducts: 0,
-      totalCategories: 0,
-      totalOrders: 0,
-      totalRevenue: 0,
-      pendingOrders: 0,
-      completedOrders: 0,
-      unreadMessages: 0,
-      recentOrders: [],
-      lowStockProducts: 0
-    };
-  }
-}
-
-// ==================== BLOG MANAGEMENT ====================
-
-async function adminGetBlogPosts(page = 1, pageSize = 10) {
-  try {
-    const response = await apiCall('/blog');
-    const posts = Array.isArray(response) ? response : (response.items || response.data || []);
-    const start = (page - 1) * pageSize;
-    const paginated = posts.slice(start, start + pageSize);
-    return {
-      data: paginated,
-      totalPages: Math.ceil(posts.length / pageSize) || 1,
-      totalCount: posts.length
-    };
-  } catch (error) {
-    console.error('Error fetching blogs:', error);
-    throw error;
-  }
-}
-
-async function adminGetBlogPost(blogId) {
-  return apiCall(`/blog/${blogId}`);
-}
-
-async function adminCreateBlogPost(blogData) {
-  return apiCall('/blog', 'POST', blogData);
-}
-
-async function adminUpdateBlogPost(blogId, blogData) {
-  return apiCall(`/blog/${blogId}`, 'PUT', blogData);
-}
-
-async function adminDeleteBlogPost(blogId) {
-  return apiCall(`/blog/${blogId}`, 'DELETE');
-}
-
 // ==================== USERS MANAGEMENT ====================
 
 async function adminGetUsers(page = 1, pageSize = 10, filters = {}) {
@@ -475,7 +286,6 @@ async function adminGetUsers(page = 1, pageSize = 10, filters = {}) {
 }
 
 async function adminChangeUserRole(userId, newRole) {
-  // Role change not supported via current API — show message
   throw new Error('Role change not supported via API');
 }
 
@@ -483,39 +293,80 @@ async function adminDeleteUser(userId) {
   throw new Error('User deletion not supported via API');
 }
 
-// Export functions if using modules
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = {
-    adminGetProducts,
-    adminGetProduct,
-    adminCreateProduct,
-    adminUpdateProduct,
-    adminDeleteProduct,
-    adminGetCategories,
-    adminGetCategory,
-    adminCreateCategory,
-    adminUpdateCategory,
-    adminDeleteCategory,
-    adminGetOrders,
-    adminGetOrder,
-    adminUpdateOrderStatus,
-    adminGetOrderStats,
-    adminGetContactMessages,
-    adminMarkMessageAsRead,
-    adminGetDashboardStats,
-    formatProductForApi,
-    formatCategoryForApi,
-    validateProductData,
-    validateCategoryData,
-    getOrderStatusName,
-    formatOrderStatus,
-    adminGetBlogPosts,
-    adminGetBlogPost,
-    adminCreateBlogPost,
-    adminUpdateBlogPost,
-    adminDeleteBlogPost,
-    adminGetUsers,
-    adminChangeUserRole,
-    adminDeleteUser
-  };
+// ==================== BLOG MANAGEMENT ====================
+
+async function adminGetBlogPosts(page = 1, pageSize = 10) {
+  try {
+    const response = await apiCall('/blog');
+    const posts = Array.isArray(response) ? response : (response.items || response.data || []);
+    const start = (page - 1) * pageSize;
+    const paginated = posts.slice(start, start + pageSize);
+    return {
+      data: paginated,
+      totalPages: Math.ceil(posts.length / pageSize) || 1,
+      totalCount: posts.length
+    };
+  } catch (error) {
+    console.error('Error fetching blogs:', error);
+    throw error;
+  }
+}
+
+async function adminGetBlogPost(blogId) {
+  return apiCall(`/blog/${blogId}`);
+}
+
+async function adminCreateBlogPost(blogData) {
+  return apiCall('/blog', 'POST', blogData);
+}
+
+async function adminUpdateBlogPost(blogId, blogData) {
+  return apiCall(`/blog/${blogId}`, 'PUT', blogData);
+}
+
+async function adminDeleteBlogPost(blogId) {
+  return apiCall(`/blog/${blogId}`, 'DELETE');
+}
+
+// ==================== DASHBOARD STATS ====================
+
+/**
+ * Get dashboard statistics
+ */
+async function adminGetDashboardStats() {
+  try {
+    const [products, orders, categories, messages] = await Promise.all([
+      apiCall('/products').catch(() => []),
+      apiCall('/orders/all').catch(() => []),
+      apiCall('/categories').catch(() => []),
+      apiCall('/contact').catch(() => [])
+    ]);
+
+    const orderStats = calculateOrderStats(orders);
+
+    return {
+      totalProducts: products.length || 0,
+      totalCategories: categories.length || 0,
+      totalOrders: orderStats.totalOrders,
+      totalRevenue: orderStats.totalRevenue,
+      pendingOrders: orderStats.pendingOrders,
+      completedOrders: orderStats.completedOrders,
+      unreadMessages: messages.filter(m => !m.isRead).length || 0,
+      recentOrders: orders.slice(0, 5),
+      lowStockProducts: products.filter(p => p.stock < 10).length || 0
+    };
+  } catch (error) {
+    console.error('Error getting dashboard stats:', error);
+    return {
+      totalProducts: 0,
+      totalCategories: 0,
+      totalOrders: 0,
+      totalRevenue: 0,
+      pendingOrders: 0,
+      completedOrders: 0,
+      unreadMessages: 0,
+      recentOrders: [],
+      lowStockProducts: 0
+    };
+  }
 }

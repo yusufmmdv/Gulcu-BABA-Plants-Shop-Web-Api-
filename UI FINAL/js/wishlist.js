@@ -64,7 +64,7 @@ function displayWishlist(items) {
             <h3>${item.name}</h3>
             <div class="product-card-category">${cat}</div>
             <div class="product-card-footer">
-              <span class="product-card-price">$${price}</span>
+              <span class="product-card-price">${window.CURRENCY_SYMBOL || '$'}${price}</span>
               <button class="btn btn-primary btn-sm" onclick="event.preventDefault(); addToCartHandler(${item.id})">Add to Cart</button>
             </div>
           </div>

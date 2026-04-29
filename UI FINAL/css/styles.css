@@ -1,4 +1,6 @@
-﻿/* ============================================
+﻿@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+/* ============================================
    VERDANT - Online Plant Shop
    Clean, Minimal, Modern Design
    Soft Green Color Palette
@@ -23,7 +25,7 @@
   --font-heading: 'Georgia', 'Times New Roman', serif;
   --font-body: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   --max-width: 1200px;
-  --header-height: 96px;
+  --header-height: 112px;
   --radius: 8px;
   --shadow-sm: 0 1px 3px rgba(45,51,25,0.06);
   --shadow-md: 0 4px 12px rgba(45,51,25,0.08);
@@ -227,17 +229,27 @@ p {
   align-items: center;
   justify-content: space-between;
   height: 100%;
-  gap: 24px;
+  gap: 28px;
 }
 
 .header-logo a {
   display: flex;
   align-items: center;
+  gap: 14px;
 }
 
 .header-logo img {
-  height: 88px;
+  height: 102px;
   width: auto;
+}
+
+.header-brand-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.5rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  color: #0f4d1a;
+  white-space: nowrap;
 }
 
 .header-nav {
@@ -2396,6 +2408,14 @@ p {
 
   .mobile-toggle { display: flex; }
 
+  .header-brand-text {
+    font-size: 1.9rem;
+  }
+
+  .header-logo img {
+    height: 84px;
+  }
+
   .header-nav {
     display: none;
     position: absolute;
@@ -2677,8 +2697,57 @@ p {
   flex-shrink: 0;
 }
 
-@media (max-width: 500px) {
-  .payment-tabs { flex-direction: column; }
-  .card-number-preview { font-size: 1.1rem; }
-  .card-preview { padding: 18px 20px; }
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* --- Disabled state --- */
+.btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* --- Language Switcher --- */
+#lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  margin-right: 6px;
+}
+
+.lang-switch-btn {
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 3px 7px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--color-text-light);
+  letter-spacing: 0.05em;
+  transition: all 0.15s;
+  font-family: var(--font-body);
+}
+
+.lang-switch-btn:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  background: var(--color-accent);
+}
+
+.lang-switch-btn.lang-active {
+  color: var(--color-white);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* Hide Google Translate toolbar that appears at top of page */
+.goog-te-banner-frame,
+.skiptranslate {
+  display: none !important;
+}
+body {
+  top: 0 !important;
 }

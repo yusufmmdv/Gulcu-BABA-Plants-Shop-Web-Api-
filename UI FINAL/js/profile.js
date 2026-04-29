@@ -89,7 +89,7 @@ function displayOrders(orders) {
         </div>
         ${order.shippingAddress ? `<div style="font-size:0.8rem;color:var(--color-text-muted);">${order.shippingAddress}</div>` : ''}
       </div>
-      <div style="font-weight:600;">$${order.totalAmount != null ? order.totalAmount.toFixed(2) : '0.00'}</div>
+      <div style="font-weight:600;">${window.CURRENCY_SYMBOL || '$'}${order.totalAmount != null ? order.totalAmount.toFixed(2) : '0.00'}</div>
       <span class="order-status ${statusStr.toLowerCase()}">${statusStr}</span>
       <button class="btn btn-small" onclick="viewOrderDetails('${order.id}', ${order.id})">View Details</button>
     </div>
@@ -132,12 +132,12 @@ function showOrderModal(order, displayNum) {
             <img src="${resolveImg(item.productImageUrl || item.image)}" alt="${item.productName || item.name}" style="width:60px;height:60px;object-fit:cover;border-radius:4px;" onerror="this.src='assets/images/plant-1.jpg'">
             <div>
               <strong>${item.productName || item.name}</strong>
-              <p>Qty: ${item.quantity} | $${((item.unitPrice || item.price || 0) * item.quantity).toFixed(2)}</p>
+              <p>Qty: ${item.quantity} | ${window.CURRENCY_SYMBOL || '$'}${((item.unitPrice || item.price || 0) * item.quantity).toFixed(2)}</p>
             </div>
           </div>
         `).join('')}
       </div>
-      <p><strong>Total:</strong> $${order.totalAmount != null ? order.totalAmount.toFixed(2) : '0.00'}</p>
+      <p><strong>Total:</strong> ${window.CURRENCY_SYMBOL || '$'}${order.totalAmount != null ? order.totalAmount.toFixed(2) : '0.00'}</p>
       <p><strong>Status:</strong> ${statusStr}</p>
     </div>
   `;

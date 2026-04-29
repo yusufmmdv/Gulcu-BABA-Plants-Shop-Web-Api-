@@ -61,7 +61,7 @@ function displayCart(cart) {
           <span class="qty-value">${item.quantity}</span>
           <button class="qty-plus" aria-label="Increase quantity" onclick="changeQty(${item.productId}, ${item.quantity + 1})">+</button>
         </div>
-        <div class="cart-item-price">$${subtotal}</div>
+        <div class="cart-item-price">${window.CURRENCY_SYMBOL || '$'}${subtotal}</div>
         <button class="cart-item-remove" aria-label="Remove item" onclick="removeFromCartHandler(${item.productId})">
           <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -82,11 +82,12 @@ function updateSummary(subtotal) {
   const ship = document.querySelector('[data-shipping]');
   const taxEl = document.querySelector('[data-tax]');
   const tot = document.querySelector('[data-total]');
+  const sym = window.CURRENCY_SYMBOL || '$';
 
-  if (sub) sub.textContent = `$${subtotal.toFixed(2)}`;
-  if (ship) ship.textContent = subtotal > 0 ? `$${shipping.toFixed(2)}` : 'Free';
-  if (taxEl) taxEl.textContent = `$${tax.toFixed(2)}`;
-  if (tot) tot.textContent = `$${total.toFixed(2)}`;
+  if (sub) sub.textContent = `${sym}${subtotal.toFixed(2)}`;
+  if (ship) ship.textContent = subtotal > 0 ? `${sym}${shipping.toFixed(2)}` : 'Free';
+  if (taxEl) taxEl.textContent = `${sym}${tax.toFixed(2)}`;
+  if (tot) tot.textContent = `${sym}${total.toFixed(2)}`;
 
   window.cartTotal = total;
 }

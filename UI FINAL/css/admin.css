@@ -460,14 +460,21 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 4rem;
-  padding: 0 1.25rem;
+  min-height: 7rem;
+  padding: 0.625rem 0.875rem 0.5rem 1rem;
+  position: relative;
 }
 
 .sidebar-logo {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
+  display: block;
+  width: 5rem;
+  height: 5rem;
+  background-image: url("../assets/images/admin-sidebar-logo.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  border-radius: 50%;
+  overflow: hidden;
 }
 
 .sidebar-logo-img {
@@ -478,7 +485,7 @@ img {
 }
 
 .sidebar-logo-icon {
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   width: 2.25rem;
@@ -498,13 +505,14 @@ img {
 }
 
 .sidebar-logo span {
-  font-family: var(--font-heading);
-  font-size: 1.125rem;
-  font-weight: 700;
+  display: none;
 }
 
 .sidebar-close {
   display: flex;
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
   padding: 0.25rem;
   border-radius: 0.5rem;
   color: rgba(255,255,255,0.7);

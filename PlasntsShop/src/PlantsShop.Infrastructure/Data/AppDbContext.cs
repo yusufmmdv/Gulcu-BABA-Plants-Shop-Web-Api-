@@ -48,6 +48,14 @@ namespace PlantsShop.Infrastructure.Data
                       .HasColumnType("decimal(18,4)");
             });
 
+            modelBuilder.Entity<SiteSettings>(entity =>
+            {
+                entity.Property(s => s.FlatRateShipping)
+                      .HasColumnType("decimal(18,4)");
+                entity.Property(s => s.FreeShippingThreshold)
+                      .HasColumnType("decimal(18,4)");
+            });
+
             modelBuilder.Entity<ProductReview>(entity =>
             {
                 entity.HasOne(r => r.Product)
@@ -70,5 +78,6 @@ namespace PlantsShop.Infrastructure.Data
         public DbSet<ProductReview> ProductReviews => Set<ProductReview>();
         public DbSet<ChatMessage> ChatMessages => Set<ChatMessage>();
         public DbSet<Banner> Banners => Set<Banner>();
+        public DbSet<SiteSettings> SiteSettings => Set<SiteSettings>();
     }
 }

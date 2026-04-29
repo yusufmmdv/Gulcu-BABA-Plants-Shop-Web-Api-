@@ -64,7 +64,7 @@ async function loadProducts() {
           </div>
         </td>
         <td class="td-bold">${p.name || ''}</td>
-        <td class="hide-md td-muted">${p.categoryName || '—'}</td>
+        <td class="hide-md td-muted">${p.categoryName || 'ï¿½'}</td>
         <td class="td-bold">$${parseFloat(p.price || 0).toFixed(2)}</td>
         <td class="hide-sm td-muted">${p.stock ?? 0}</td>
         <td><span class="badge ${p.isActive ? 'badge-active' : 'badge-inactive'}">${p.isActive ? 'Active' : 'Inactive'}</span></td>
@@ -164,7 +164,7 @@ function buildProductEditModal() {
           <div id="pedit-upload-zone" style="border:2px dashed var(--border);border-radius:var(--radius);padding:1rem;text-align:center;cursor:pointer;transition:border-color 0.2s,background 0.2s;background:var(--bg);">
             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--muted-fg);margin-bottom:0.35rem;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             <p style="margin:0 0 0.2rem;font-size:0.8125rem;font-weight:500;">Click to upload or drag & drop</p>
-            <p style="margin:0;font-size:0.75rem;color:var(--muted-fg);">JPG, PNG, WEBP — max 5 MB</p>
+            <p style="margin:0;font-size:0.75rem;color:var(--muted-fg);">JPG, PNG, WEBP ï¿½ max 5 MB</p>
             <input type="file" id="pedit-file-input" accept=".jpg,.jpeg,.png,.webp" style="display:none;">
           </div>
           <div id="pedit-image-preview" style="display:none;margin-top:0.625rem;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;">
@@ -187,7 +187,7 @@ function buildProductEditModal() {
             <div class="form-group">
               <label>Light Requirement</label>
               <select class="form-select" id="pedit-careLight">
-                <option value="">— Select —</option>
+                <option value="">ï¿½ Select ï¿½</option>
                 <option value="Bright Indirect">Bright Indirect</option>
                 <option value="Low Light">Low Light</option>
                 <option value="Direct Sun">Direct Sun</option>
@@ -196,9 +196,9 @@ function buildProductEditModal() {
             <div class="form-group">
               <label>Difficulty</label>
               <select class="form-select" id="pedit-careDifficulty">
-                <option value="">— Select —</option>
+                <option value="">ï¿½ Select ï¿½</option>
                 <option value="Easy">Easy</option>
-                <option value="Moderate">Moderate</option>
+                <option value="Medium">Medium</option>
                 <option value="Hard">Hard</option>
               </select>
             </div>
@@ -210,13 +210,13 @@ function buildProductEditModal() {
             </div>
             <div class="form-group" style="margin-bottom:0;">
               <label>Temperature</label>
-              <input class="form-input form-input-sm" type="text" id="pedit-careTemperature" placeholder="e.g. 60-75°F">
+              <input class="form-input form-input-sm" type="text" id="pedit-careTemperature" placeholder="e.g. 60-75ï¿½F">
             </div>
           </div>
           <div class="form-group" style="margin-top:0.75rem;margin-bottom:0;">
             <label>Size</label>
             <select class="form-select" id="pedit-size">
-              <option value="">— Select —</option>
+              <option value="">ï¿½ Select ï¿½</option>
               <option value="Small">Small (4"-6")</option>
               <option value="Medium">Medium (8"-10")</option>
               <option value="Large">Large (12"+)</option>

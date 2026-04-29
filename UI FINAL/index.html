@@ -15,12 +15,14 @@
       <div class="header-logo">
         <a href="index.html" aria-label="GÜLÇÜ BABA Home">
           <img src="assets/images/GULCU BABAA green.jpg" alt="Gulcu baba" width="360" height="88">
+          <span class="header-brand-text" aria-hidden="true">Gülcü Baba</span>
         </a>
       </div>
       <nav class="header-nav" role="navigation" aria-label="Main navigation">
         <a href="index.html" class="active">Home</a>
         <a href="products.html">All Products</a>
         <a href="blog.html">Blog</a>
+        <a href="about.html">About Us</a>
         <a href="contact.html">Contact Us</a>
       </nav>
       <div class="header-actions">
@@ -81,24 +83,9 @@
   </div>
 
   <!-- Hero Section -->
-  <section class="hero" id="hero-slider" style="position:relative;overflow:hidden;">
-    <div id="hero-slides-wrap" style="display:flex;transition:transform 0.5s ease;height:100%;">
+  <section class="hero" id="hero-slider" style="position:relative;overflow:hidden;padding:0;min-height:400px;">
+    <div id="hero-slides-wrap" style="display:flex;transition:transform 0.5s ease;width:100%;">
       <!-- slides injected by site-settings.js -->
-      <div class="hero-slide" style="min-width:100%;flex-shrink:0;">
-        <div class="container hero-inner">
-          <div class="hero-image">
-            <img id="hero-slide-img" src="assets/images/hero-plant.jpg" alt="Hero plant">
-          </div>
-          <div class="hero-content">
-            <h1 data-banner-title>Bring Nature Into Your Home</h1>
-            <p data-banner-subtitle>Discover our curated collection of premium indoor plants, hand-picked to transform your living space into a lush, green sanctuary.</p>
-            <div class="hero-actions">
-              <a href="products.html" class="btn btn-primary btn-lg">Shop All Plants</a>
-              <a href="blog.html" class="btn btn-secondary btn-lg">Plant Care Guide</a>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
     <!-- dots and arrows injected by site-settings.js -->
   </section>
@@ -164,7 +151,7 @@
           <ul>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="contact.html">Contact Us</a></li>
-            <li><a href="#">About Us</a></li>
+            <li><a href="about.html">About Us</a></li>
             <li><a href="#">Shipping</a></li>
             <li><a href="#">Returns</a></li>
           </ul>
@@ -199,10 +186,12 @@
 
   <script src="js/api.js?v=5"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+  <script src="js/site-settings.js?v=4"></script>
+  <script src="js/i18n.js"></script>
   <script src="js/chat.js"></script>
-  <script src="js/main.js?v=2"></script>
+  <script src="js/main.js?v=3"></script>
+  <script src="js/products.js"></script>
   <script src="js/auth-navigation.js"></script>
-  <script src="js/site-settings.js?v=3"></script>
   <script>
     document.addEventListener('DOMContentLoaded', async function () {
       // Mobile nav toggle
@@ -235,46 +224,8 @@
         });
       }
 
-      // Load featured products from API
-      const container = document.getElementById('featuredProducts');
-      if (container) {
-        try {
-          const products = await API.getProducts();
-          const list = Array.isArray(products) ? products : (products.data || []);
-          const featured = list.filter(p => p.isActive !== false).slice(0, 4);
-          if (featured.length === 0) {
-            container.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px;color:#6b7280;">No products available.</p>';
-          } else {
-            container.innerHTML = featured.map(p => {
-              const img = (p.imageUrl && p.imageUrl.startsWith('http')) ? p.imageUrl : (p.imageUrl ? 'http://localhost:5000' + p.imageUrl : 'assets/images/plant-1.jpg');
-              const cat = p.categoryName || p.category || 'Plant';
-              const price = p.price != null ? parseFloat(p.price).toFixed(2) : '0.00';
-              return `
-                <div class="product-card">
-                  <a href="product.html?id=${p.id}">
-                    <div class="product-card-image">
-                      <img src="${img}" alt="${p.name}" loading="lazy" onerror="this.src='assets/images/plant-1.jpg'">
-                      <button class="product-card-wishlist" aria-label="Add to wishlist" type="button" onclick="event.preventDefault(); API.addToWishlist(${p.id}).catch(()=>{})">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                      </button>
-                    </div>
-                    <div class="product-card-body">
-                      <h3>${p.name}</h3>
-                      <div class="product-card-category">${cat}</div>
-                      <div class="product-card-footer">
-                        <span class="product-card-price">$${price}</span>
-                        <button class="btn btn-primary btn-sm" onclick="event.preventDefault(); API.addToCart(${p.id}, 1).then(()=>API.showNotification('Added to cart!','success')).catch(e=>API.showNotification(e.message,'error'))">Add to Cart</button>
-                      </div>
-                    </div>
-                  </a>
-                </div>
-              `;
-            }).join('');
-          }
-        } catch (err) {
-          container.innerHTML = '<p style="grid-column:1/-1;text-align:center;padding:40px;color:#999;">Failed to load products.</p>';
-        }
-      }
+      // Load featured products — uses loadFeaturedProducts() from main.js (with data-price support)
+      // main.js DOMContentLoaded already calls loadFeaturedProducts(), nothing extra needed here
 
       // Load categories from API
       const categoryImages = {

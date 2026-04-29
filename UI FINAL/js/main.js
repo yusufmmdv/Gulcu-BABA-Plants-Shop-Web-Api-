@@ -83,7 +83,7 @@ document.addEventListener('DOMContentLoaded', function () {
       html += '<p>Plants</p>';
       products.slice(0, 4).forEach(function (p) {
         var img = resolveImageUrl(p.imageUrl || p.image);
-        var price = p.price != null ? '$' + parseFloat(p.price).toFixed(2) : '';
+        var price = p.price != null ? (window.CURRENCY_SYMBOL || '$') + parseFloat(p.price).toFixed(2) : '';
         html += '<a href="product.html?id=' + p.id + '" class="search-result-item">' +
           '<img src="' + img + '" alt="' + p.name + '" onerror="this.src=\'assets/images/plant-1.jpg\'">' +
           '<div><span>' + p.name + '</span><small>' + price + '</small></div>' +
@@ -191,6 +191,7 @@ function loadFeaturedProducts() {
 
       featured.forEach(function (product) {
         const imageUrl = resolveImageUrl(product.imageUrl || product.image);
+        const price = product.price != null ? parseFloat(product.price) : 0;
         const productCard = document.createElement('div');
         productCard.className = 'product-card';
         productCard.innerHTML = `
@@ -202,7 +203,7 @@ function loadFeaturedProducts() {
               <h3>${product.name}</h3>
               <div class="product-card-category">${product.categoryName || product.category || ''}</div>
               <div class="product-card-footer">
-                <span class="product-card-price">$${product.price?.toFixed(2) || '0.00'}</span>
+                <span class="product-card-price" data-price="${price}">${window.CURRENCY_SYMBOL || '$'}${price.toFixed(2)}</span>
                 <span class="btn btn-primary btn-sm">Add to Cart</span>
               </div>
             </div>
